@@ -1,0 +1,63 @@
+{
+ "page": "6",
+ "content_ids": [
+  "BSP-002",
+  "BSP-003",
+  "BSP-001",
+  "EDT-007",
+  "LTR-010",
+  "LTR-002",
+  "LTR-009",
+  "LTR-019",
+  "POL-013"
+ ],
+ "metrics": {
+  "modules": 18,
+  "occupancy": 0.938,
+  "type_scales": 8
+ },
+ "fit": [
+  {
+   "t": "",
+   "size": 12.5,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 10.5,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "GREAT LOST BEAR",
+   "size": 12,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "THE CRUST BUCKET",
+   "size": 12,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "BUY LOCAL",
+   "size": 12,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "LETTERS FROM THE COUNTER",
+   "size": 11.5,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "READER POLL",
+   "size": 11,
+   "fill": 1,
+   "over": false
+  }
+ ]
+}
