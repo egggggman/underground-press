@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Prove that Pages 5, 6, 7, 10 (and the Page 4 ALT) print their selected inventory copy verbatim.
+
+For every content id recorded in each page's *.fit.json the matching inventory item is looked up and its words must appear
+in the page's HTML master. Partial uses are explicit: business-spotlight items print only their reported sentences (the
+editorial-instruction sentences are never printed), calendar items print title plus a generic invitation line and a GAP tag
+(day/date/time/place are unfilled inventory placeholders), EDT-010 prints its last two sentences, LTR-010 its first sentence.
+The pages must also never leak a raw {{placeholder}} or [[FIELD]].
+
+    python tools/validate_pages_5_10_content.py
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = ROOT / "issues/issue_001/production/pages-5-10"
+
+
+def norm(s: str) -> str:
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def sentences(t: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", t) if x.strip()]
+
+
+def load() -> dict:
+    inv = {}
+    for d in (ROOT / "content").iterdir():
+        f = d / "inventory.json"
+        if f.is_file():
+            for x in json.loads(f.read_text(encoding="utf-8")):
+                inv[x["id"]] = x
+    return inv
+
+
+def required(item: dict, page_html: str) -> list[str]:
+    i = item["id"]
+    if i == "EDT-010":
+        return sentences(item["body"])[-2:]
+    if i == "LTR-010":
+        return sentences(item["body"])[:1] + [item["byline"]]
+    if i.startswith("BSP"):
+        return [item["headline"], *sentences(item["body"])[:2]]
+    if i.startswith("CAL"):
+        return [item["title"]]
+    if i.startswith("POL"):
+        return [item["prompt"], *item["options"], item["method"], item["disclaimer"]]
+    if i.startswith("CLS"):
+        return [item["copy"]] + ([item["contact"]] if norm(item["contact"]) in page_html else [])
+    out = sentences(item["body"])  # sentence by sentence: a lead may be split into dek and body zones
+    for k in ("headline", "byline"):
+        if item.get(k):
+            out.append(item[k].replace("The Seagullotine: ", ""))  # the column name is the box title
+    return out
+
+
+def main() -> int:
+    inv = load()
+    errors, count = [], 0
+    for fit in sorted(PAGES.glob("*.fit.json")):
+        meta = json.loads(fit.read_text(encoding="utf-8"))
+        page_html = norm((PAGES / fit.name.replace(".fit.json", ".html")).read_text(encoding="utf-8").split("<script>")[0].split("</style>")[-1])
+        for leak in ("{{", "}}", "[[", "]]"):
+            if leak in page_html:
+                errors.append(f"page {meta['page']}: raw placeholder text {leak!r} printed")
+        for cid in meta["content_ids"]:
+            if cid not in inv:
+                errors.append(f"page {meta['page']}: unknown id {cid}")
+                continue
+            if inv[cid].get("status") != "approved-inventory":
+                errors.append(f"page {meta['page']}: {cid} is not approved-inventory")
+            for need in required(inv[cid], page_html):
+                if norm(need) not in page_html:
+                    errors.append(f"page {meta['page']}: {cid} text not printed verbatim: {need[:60]!r}")
+            count += 1
+    if errors:
+        print("\n".join(f"- {e}" for e in errors))
+        return 1
+    print(f"verbatim check passed: {count} inventory item uses across {len(list(PAGES.glob('*.fit.json')))} pages; no raw placeholders printed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

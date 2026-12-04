@@ -50,3 +50,7 @@ Desktop.ini
 *.woff
 *.woff2
 *.eot
+
+# Page build output (full-size PNG/PDF proofs); masters, fit reports and JPEG previews are tracked
+issues/issue_001/production/pages-5-10/_generated/
+issues/issue_001/production/proof/_generated/

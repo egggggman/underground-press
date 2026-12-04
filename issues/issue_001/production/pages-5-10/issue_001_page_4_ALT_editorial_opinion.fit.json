@@ -1,0 +1,68 @@
+{
+ "page": "4alt",
+ "content_ids": [
+  "EDT-003",
+  "EDT-004",
+  "EDT-002",
+  "EDT-009",
+  "EDT-001",
+  "EDT-005",
+  "EDT-010",
+  "LTR-001",
+  "LTR-015",
+  "LTR-007",
+  "LTR-014",
+  "LTR-018",
+  "LTR-006",
+  "POL-006"
+ ],
+ "metrics": {
+  "modules": 14,
+  "occupancy": 0.917,
+  "type_scales": 9
+ },
+ "fit": [
+  {
+   "t": "",
+   "size": 19,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 10.5,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "THE SEAGULLOTINE",
+   "size": 12.4,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 17.9941,
+   "fill": 1.02,
+   "over": false
+  },
+  {
+   "t": "LETTERS TO THE EDITOR",
+   "size": 11.2,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "THE EDITORIAL BOARD",
+   "size": 12.4,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "READER POLL",
+   "size": 12,
+   "fill": 1,
+   "over": false
+  }
+ ]
+}

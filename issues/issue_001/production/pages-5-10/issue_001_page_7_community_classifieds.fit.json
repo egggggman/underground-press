@@ -1,0 +1,92 @@
+{
+ "page": "7",
+ "content_ids": [
+  "EDT-002",
+  "CLS-018",
+  "CLS-001",
+  "CLS-002",
+  "CLS-004",
+  "CLS-006",
+  "CLS-008",
+  "CLS-012",
+  "CLS-013",
+  "CLS-021",
+  "CLS-022",
+  "CLS-024",
+  "CLS-026",
+  "CLS-028",
+  "CLS-042",
+  "CLS-046",
+  "CAL-001",
+  "CAL-002",
+  "CAL-011",
+  "POL-017"
+ ],
+ "metrics": {
+  "modules": 21,
+  "occupancy": 0.915,
+  "type_scales": 10
+ },
+ "fit": [
+  {
+   "t": "",
+   "size": 17,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 10.5,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "MARKETPLACE",
+   "size": 10.0019,
+   "fill": 1.01,
+   "over": false
+  },
+  {
+   "t": "HELP WANTED",
+   "size": 11.3144,
+   "fill": 1.01,
+   "over": false
+  },
+  {
+   "t": "SERVICES",
+   "size": 11.3144,
+   "fill": 1.01,
+   "over": false
+  },
+  {
+   "t": "LOST & FOUND",
+   "size": 10.1633,
+   "fill": 1.01,
+   "over": false
+  },
+  {
+   "t": "ODDITIES",
+   "size": 11.5,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "WANTED & FREE",
+   "size": 11.5,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "COMMUNITY CALENDAR",
+   "size": 11,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "THIS WEEK",
+   "size": 8.97069,
+   "fill": 1.01,
+   "over": false
+  }
+ ]
+}
