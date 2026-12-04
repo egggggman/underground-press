@@ -381,6 +381,14 @@
   "UP-004 (2026-11-06): Pages 2-3 visual direction accepted provisionally (spacing, colour, density, presentation); not final artwork or print approval. PR #33.",
   "UP-004: Page 1 reconstruction deferred. The approved benchmark PNG stays locked; the editable-source fidelity gap is documented, not resolved by redesign.",
   "UP-004: Page 4 authorized for prototype development; copy selection proposed for HQ approval. PR #34.",
-  "UP-002 / UP-004: Pages 5, 6 and 10 assigned (see page_plan_source)."
- ]
+  "UP-002 / UP-004: Pages 5, 6 and 10 assigned (see page_plan_source).",
+  "UP-005 (2026-12-04): 10-page plan confirmed for Prototype v0.1 (PAGE_PLAN.md, D-010); Pages 2-3 direction accepted; Pages 5, 6, 7 and 10 to be built in order after Page 4; Page One benchmark stays a documented proof-grade source; Snapper's regeneration, golden-skin, v2 fonts, Pizza Cipher, Puzzle Grinder and print-vendor prep deferred."
+ ],
+ "page_plan_decision": {
+  "directive": "HQ UP-005",
+  "date": "2026-12-04",
+  "record": "issues/issue_001/production/PAGE_PLAN.md",
+  "ledger": "docs/DECISIONS.md#d-010",
+  "historical_audit": "issues/issue_001/production/history/UP-001_issue_001_manifest.json"
+ }
 }
