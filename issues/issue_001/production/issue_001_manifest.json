@@ -304,7 +304,7 @@
     {
      "path": "issues/issue_001/production/puzzle-dojo/issue_001_pages_8_9.svg",
      "location": "main",
-     "sha256": "e7f82d40a2e3176d904f1ca34c9cdd7b03be02cb1f1e9966ce1b004454fb07e9"
+     "sha256": "6f4613516f3336ca61bd6ca2b654df3a00f755e9c80b766c0299f9c5f02cc12d"
     },
     {
      "path": "issues/issue_001/assets/puzzle-dojo/composition.json",
@@ -382,5 +382,12 @@
   "UP-004: Page 1 reconstruction deferred. The approved benchmark PNG stays locked; the editable-source fidelity gap is documented, not resolved by redesign.",
   "UP-004: Page 4 authorized for prototype development; copy selection proposed for HQ approval. PR #34.",
   "UP-002 / UP-004: Pages 5, 6 and 10 assigned (see page_plan_source)."
- ]
+ ],
+ "page_plan_decision": {
+  "directive": "HQ UP-005",
+  "date": "2026-12-04",
+  "record": "issues/issue_001/production/PAGE_PLAN.md",
+  "ledger": "docs/DECISIONS.md#d-010",
+  "historical_audit": "issues/issue_001/production/history/UP-001_issue_001_manifest.json"
+ }
 }

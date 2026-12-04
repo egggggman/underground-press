@@ -47,3 +47,12 @@ Font stacks are documented as tokens. Font binaries remain outside the repositor
 **Reason:** Issue testing keeps promising ideas flexible until readers and editors have seen them function in the newspaper.
 
 **Status:** **LOCKED**
+
+## D-010: Issue 001 Prototype v0.1 page plan confirmed
+
+**Decision:** Issue 001 Prototype v0.1 uses a 10-page plan: 1 Front Page; 2 City Beat; 3 Crime & Neighborhood Watch; 4 Editorial & Opinion; 5 Arts, Music & Entertainment; 6 Business & Neighborhood Life; 7 Community & Classifieds; 8-9 Puzzle Dojo; 10 Back Page (Sewer Cap & Community Features).
+
+**Reason:** HQ Directive UP-005 (2026-12-04) confirmed the working plan authorized under UP-002 and UP-004, resolving the page-assignment question raised by the UP-001 audit. The audit is preserved as history.
+
+**Status:** **LOCKED** for Prototype v0.1. See `issues/issue_001/production/PAGE_PLAN.md`.
+
