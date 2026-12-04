@@ -1,0 +1,648 @@
+{
+ "manifest": "Issue 001 Prototype v0.1 page manifest",
+ "version": 1,
+ "issue": 1,
+ "audited_at": "2026-11-03",
+ "main_commit": "ed58b0b0048de1e212e86b6c10b5c271521bdf47",
+ "page_size_pt": [
+  792,
+  1224
+ ],
+ "page_plan_source": "HQ-approved 10-page plan (HQ Directive UP-002, confirmed in UP-004): 1 Front Page; 2 City Beat; 3 Crime & Neighborhood Watch; 4 Editorial & Opinion; 5 Arts, Music & Entertainment; 6 Business & Neighborhood Life; 7 Community & Classifieds; 8-9 Puzzle Dojo; 10 Back Page — Sewer Cap & Community Features.",
+ "rules": [
+  "Status definitions: READY = source layout on main, content populated, artwork placed, validators pass; PARTIAL = some of that exists; MISSING = nothing usable exists.",
+  "Sources with location 'unmerged' live only on a draft PR branch and are recorded by SHA-256 so they can be recovered; they must land on main before assembly.",
+  "No content is invented here: MISSING means MISSING.",
+  "READY is not print approval."
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "department": "Front Page",
+   "status": "PARTIAL",
+   "template": "Approved Page One (execution benchmark, locked)",
+   "source_layouts": [
+    {
+     "path": "issues/issue_001/production/page-one/issue_001_page_one.svg",
+     "location": "unmerged",
+     "pr": "#13 and #14 (identical page sources on both branches)",
+     "ref": "feature/issue-001-art-style-lock",
+     "sha256": "13348c7f8784ce7b6ea9fd3f7a6e860406856826ce6f5992c2de6ddfb0832908"
+    },
+    {
+     "path": "scripts/build_page_one.py",
+     "location": "unmerged",
+     "pr": "#13 and #14 (identical page sources on both branches)",
+     "ref": "feature/issue-001-art-style-lock",
+     "sha256": "6cef48153b2962b738094cd8ee891d55fc85f5d9fe4fe06931cde9c229794743"
+    }
+   ],
+   "benchmark": {
+    "path": "issues/issue_001/production/page-one/issue_001_page_one_polished_press_v3.png",
+    "location": "unmerged",
+    "pr": "#13 and #14 (identical page sources on both branches)",
+    "ref": "feature/issue-001-art-style-lock",
+    "sha256": "07d4e8332880a23b947d49ea4ea813ae558f4ada220529d63e5d37cd5bc43691"
+   },
+   "content": {
+    "source": "embedded in the builder script and SVG master (no separate copy file)",
+    "state": "populated; lead keeps the 'Foot Clan' rumor unconfirmed"
+   },
+   "artwork": [
+    {
+     "path": "issues/issue_001/assets/page-one/art/waterfront-night-watch-halftone-v2.png",
+     "location": "unmerged",
+     "pr": "#13 and #14 (identical page sources on both branches)",
+     "ref": "feature/issue-001-art-style-lock",
+     "sha256": "8673b40189fe29cf7c6b07801b08390d52005bf4ef4799b8c453b7a50555372a"
+    }
+   ],
+   "outstanding": [
+    "The editable SVG master does not reproduce the approved benchmark: rendered at 11x17 in the title is clipped at the right edge and the lead headline overlaps the Crust Bucket box. The approved Page One exists only as the 1009x1559 raster, so it has no usable editable source yet.",
+    "Editable SVG master, builder and approved benchmark are not on main (only in draft PRs #13/#14; #15 carries the PNG).",
+    "Benchmark PNG is 1009 x 1559 px, about 92 ppi at 11 x 17 in: proof-grade only, not print resolution.",
+    "Index box says Editorial p4, Community/Classifieds p7, Puzzle Dojo p8-9; pages 5, 6 and 10 are not indexed.",
+    "HQ UP-004: reconstruction deferred; benchmark protected. The SVG master's fidelity gap (title clipped, lead overlaps Crust Bucket box) is documented, not fixed."
+   ],
+   "blockers": [
+    "Editable source that matches the benchmark",
+    "Land page sources on main",
+    "Print-resolution master"
+   ]
+  },
+  {
+   "page": 2,
+   "department": "City Beat",
+   "status": "PARTIAL",
+   "template": "Pages 2-3 HTML-master system (templates/newspaper-pages/press_pages.py), visual direction accepted provisionally by HQ (UP-004)",
+   "source_layouts": [
+    {
+     "path": "issues/issue_001/production/pages-2-3/issue_001_page_2_city_beat.html",
+     "location": "unmerged",
+     "pr": "#33",
+     "ref": "pages/issue-001-pages-2-3",
+     "sha256": "b43bc329082d78a56699093acc350a354f5702afdd97e9fa40ce6b730f354d13"
+    },
+    {
+     "path": "templates/newspaper-pages/press_pages.py",
+     "location": "unmerged",
+     "pr": "#33",
+     "ref": "pages/issue-001-pages-2-3",
+     "sha256": "1012b0d6aee38c7fa84b7a63efd3786f9b5d4f5d6041e03d40225a93bf8ba359"
+    },
+    {
+     "path": "templates/newspaper-pages/build_pages_2_3.py",
+     "location": "unmerged",
+     "pr": "#33",
+     "ref": "pages/issue-001-pages-2-3",
+     "sha256": "29ed2bf476f8d7d00ae132d288bea4a7700b8727d9ceb5b71a2d4838084303d7"
+    }
+   ],
+   "content": {
+    "path": "issues/issue_001/production/city-beat/COPY.md",
+    "location": "unmerged",
+    "pr": "#33",
+    "ref": "pages/issue-001-pages-2-3",
+    "sha256": "9db73dda7a978498ef5fe1c4fab665f0f3359742032ea40fab2a959642cf6edb",
+    "state": "populated"
+   },
+   "artwork": [
+    {
+     "path": "issues/issue_001/assets/art-style-studies/city-beat-fog-lead-study-v1.png",
+     "location": "unmerged",
+     "pr": "#33",
+     "ref": "pages/issue-001-pages-2-3",
+     "sha256": "0b9c9fd7d9065b4c6154752b3814284d3741481ce0b64d0b3977af46d45f8b32",
+     "note": "art-style study placed as lead art; not final"
+    }
+   ],
+   "outstanding": [
+    "Not on main (PR #33, stacked on #27/#25).",
+    "Placeholder art only; final artwork not commissioned.",
+    "Known formatting issues listed in PR #33 (drop-cap collision, underfilled modules, production-note phrasing in copy)."
+   ],
+   "blockers": [
+    "Not on main"
+   ],
+   "superseded_sources": "SVG masters in draft PRs #13/#14 are superseded by the PR #33 HTML masters."
+  },
+  {
+   "page": 3,
+   "department": "Crime & Neighborhood Watch",
+   "status": "PARTIAL",
+   "template": "Pages 2-3 HTML-master system (templates/newspaper-pages/press_pages.py), visual direction accepted provisionally by HQ (UP-004)",
+   "source_layouts": [
+    {
+     "path": "issues/issue_001/production/pages-2-3/issue_001_page_3_neighborhood_watch.html",
+     "location": "unmerged",
+     "pr": "#33",
+     "ref": "pages/issue-001-pages-2-3",
+     "sha256": "c1c95d8ea525c22d3c22bee3388b71ad8a4fa5ca4c6b228f224437d65a9b83e6"
+    },
+    {
+     "path": "templates/newspaper-pages/press_pages.py",
+     "location": "unmerged",
+     "pr": "#33",
+     "ref": "pages/issue-001-pages-2-3",
+     "sha256": "1012b0d6aee38c7fa84b7a63efd3786f9b5d4f5d6041e03d40225a93bf8ba359"
+    },
+    {
+     "path": "templates/newspaper-pages/build_pages_2_3.py",
+     "location": "unmerged",
+     "pr": "#33",
+     "ref": "pages/issue-001-pages-2-3",
+     "sha256": "29ed2bf476f8d7d00ae132d288bea4a7700b8727d9ceb5b71a2d4838084303d7"
+    }
+   ],
+   "content": {
+    "path": "issues/issue_001/production/neighborhood-watch/COPY.md",
+    "location": "unmerged",
+    "pr": "#33",
+    "ref": "pages/issue-001-pages-2-3",
+    "sha256": "7cd81cd0d23c54ca91e8248ab74d71a3276f3a718d7d6212e27e3519c9d8de1c",
+    "state": "populated"
+   },
+   "artwork": [],
+   "outstanding": [
+    "Not on main (PR #33, stacked on #27/#25).",
+    "Placeholder art only; final artwork not commissioned.",
+    "Known formatting issues listed in PR #33 (drop-cap collision, underfilled modules, production-note phrasing in copy)."
+   ],
+   "blockers": [
+    "Not on main"
+   ],
+   "superseded_sources": "SVG masters in draft PRs #13/#14 are superseded by the PR #33 HTML masters."
+  },
+  {
+   "page": 4,
+   "department": "Editorial & Opinion",
+   "status": "PARTIAL",
+   "template": "Pages 2-3 HTML-master system with an opinion-page composition (templates/newspaper-pages/press_page4.py)",
+   "source_layouts": [
+    {
+     "path": "issues/issue_001/production/page-4/issue_001_page_4_editorial_opinion.html",
+     "location": "unmerged",
+     "pr": "#34",
+     "ref": "pages/issue-001-page-4",
+     "sha256": "ced8d6b8533b9e163b630d18bbf2676f178623a3ded05b92491a3af08254ad37"
+    },
+    {
+     "path": "templates/newspaper-pages/press_page4.py",
+     "location": "unmerged",
+     "pr": "#34",
+     "ref": "pages/issue-001-page-4",
+     "sha256": "8f9ebfec06eee2ff9800caa050f751ff86bdafb6f5a269a7bbfc9b03c7d54497"
+    },
+    {
+     "path": "templates/newspaper-pages/build_page_4.py",
+     "location": "unmerged",
+     "pr": "#34",
+     "ref": "pages/issue-001-page-4",
+     "sha256": "6bd656b9ec34c4494eabf2ef845895013aebcfb10a282b0524ff9742bcece35f"
+    }
+   ],
+   "content": {
+    "path": "issues/issue_001/production/editorial/SELECTION.json",
+    "location": "unmerged",
+    "pr": "#34",
+    "ref": "pages/issue-001-page-4",
+    "sha256": "7634799f5a072d934602761bcef1dc3b80e6b13026f02e9de4e49cdbb2a51613",
+    "state": "proposed selection of 11 inventory items, pending HQ approval"
+   },
+   "artwork": [
+    {
+     "path": "art/seagullotine/editorial_panel.svg",
+     "location": "main",
+     "sha256": "f191a32fb27c270850966311444815933ff8666b51b39147b8e5205c63cf5570",
+     "note": "existing Seagullotine editorial panel art"
+    }
+   ],
+   "outstanding": [
+    "HQ approval of the copy selection.",
+    "Lead dek: inventory has none; HQ to supply or waive.",
+    "Fog/lantern panel is placeholder art.",
+    "Not on main (PR #34, stacked on #33)."
+   ],
+   "blockers": [
+    "Selection not approved",
+    "Not on main"
+   ],
+   "alt_composition": {
+    "path": "issues/issue_001/production/pages-5-10/issue_001_page_4_ALT_editorial_opinion.html",
+    "location": "unmerged",
+    "pr": "#35",
+    "ref": "pages/issue-001-pages-5-10",
+    "sha256": "8d40ca00507960d2aa4160426906c0c8ddb1934a7ba8a3272f1c8ad82b8c388f",
+    "note": "preserved alternate Page 4 composition (not in the proof)"
+   }
+  },
+  {
+   "page": 5,
+   "department": "Arts, Music & Entertainment",
+   "status": "PARTIAL",
+   "template": "Pages 2-3 HTML-master system with its own composition (templates/newspaper-pages/press_pages_5_10.py)",
+   "source_layouts": [
+    {
+     "path": "issues/issue_001/production/pages-5-10/issue_001_page_5_arts_music_entertainment.html",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "6f52322bbc9850913ecbdb7cd2b4bba8c6e5cdbea75cac879410fa5ab8268ac1"
+    },
+    {
+     "path": "templates/newspaper-pages/press_pages_5_10.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "77109d9ba527dd913c6b74ee9c27105217ee9d051f92342b80da3e9363870008"
+    },
+    {
+     "path": "templates/newspaper-pages/press_props2.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "a361bb9162a433e086fbce482af9039ed5a6d9de28ab7104e594f776d52e77df"
+    },
+    {
+     "path": "templates/newspaper-pages/build_pages_5_10.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "2a79c39159703fe27295bece47f0f382c694a5c59baf29296646ae6d6a02fb10"
+    }
+   ],
+   "content": {
+    "path": "issues/issue_001/production/pages-5-10/SELECTIONS.md",
+    "location": "unmerged",
+    "pr": "#35",
+    "ref": "pages/issue-001-pages-5-10",
+    "sha256": "1bf476a5666a67a07a57b46bc5a40e04a1f067efcdb723437dd3bdcda96026f1",
+    "state": "selection proposed (inventory ids printed verbatim; gaps tagged); pending HQ approval"
+   },
+   "artwork": [
+    {
+     "path": "design-system/ad-library/approved_v2/brine-grinder-v2.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "abe32d507857b42df94894dacc13555b3c9017272b1a0d1613a65fc85e2588de",
+     "note": "approved ad art, placed unchanged"
+    },
+    {
+     "path": "design-system/ad-library/approved_v2/maine-comics-v2.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "20887404b76aadaff8538617817f61fbdd55ee20ad365960c2875f3a832fdaf7",
+     "note": "approved ad art, placed unchanged"
+    },
+    {
+     "path": "design-system/ad-library/approved/foghorn-tapes.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "ef1f728879b2a8ca2c22fb4369cd837afd8ee74007a5eddf148b7538d36dd4e6",
+     "note": "approved ad art, placed unchanged"
+    }
+   ],
+   "outstanding": [
+    "Page 5 has no arts reporting in the inventory: the lead is a calendar listing (CAL-050). HQ/editorial decision on a real arts lead.",
+    "Calendar day/date/time/place unfilled (GAP tags); poll response window unfilled.",
+    "Dominant art (vinyl/cassette/mic) is original vector placeholder.",
+    "Not on main (PR #35, stacked on #34 / #33 / #27)."
+   ],
+   "blockers": [
+    "Selection not approved",
+    "Not on main"
+   ]
+  },
+  {
+   "page": 6,
+   "department": "Business & Neighborhood Life",
+   "status": "PARTIAL",
+   "template": "Pages 2-3 HTML-master system with its own composition (templates/newspaper-pages/press_pages_5_10.py)",
+   "source_layouts": [
+    {
+     "path": "issues/issue_001/production/pages-5-10/issue_001_page_6_business_neighborhood_life.html",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "3b1ebe004566135380d20232c7e64f0f4cb3558779550fc3db9c7f67c6ed01d7"
+    },
+    {
+     "path": "templates/newspaper-pages/press_pages_5_10.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "77109d9ba527dd913c6b74ee9c27105217ee9d051f92342b80da3e9363870008"
+    },
+    {
+     "path": "templates/newspaper-pages/press_props2.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "a361bb9162a433e086fbce482af9039ed5a6d9de28ab7104e594f776d52e77df"
+    },
+    {
+     "path": "templates/newspaper-pages/build_pages_5_10.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "2a79c39159703fe27295bece47f0f382c694a5c59baf29296646ae6d6a02fb10"
+    }
+   ],
+   "content": {
+    "path": "issues/issue_001/production/pages-5-10/SELECTIONS.md",
+    "location": "unmerged",
+    "pr": "#35",
+    "ref": "pages/issue-001-pages-5-10",
+    "sha256": "1bf476a5666a67a07a57b46bc5a40e04a1f067efcdb723437dd3bdcda96026f1",
+    "state": "selection proposed (inventory ids printed verbatim; gaps tagged); pending HQ approval"
+   },
+   "artwork": [
+    {
+     "path": "design-system/ad-library/approved/harbor-heights-hardware.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "1a3caf44d25781f0efeb41a21a393451699960f9cf1b48beec546595edc361e1",
+     "note": "approved ad art, placed unchanged"
+    },
+    {
+     "path": "design-system/ad-library/approved/gull-ladle.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "acc7698077f46cc91f1cb8393b8fefe4d886c927220d265fe8a6ea310f1386be",
+     "note": "approved ad art, placed unchanged"
+    },
+    {
+     "path": "design-system/ad-library/approved_v2/portland-pipe-drain-v2.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "e32cac0b7b80a88b34da52d3b3bd30531caf8e610215e4e08b10f77720c62c95",
+     "note": "approved ad art, placed unchanged"
+    },
+    {
+     "path": "design-system/ad-library/approved_v2/coastal-byte-v2.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "eae986fef8ae6bb7dac5adb2ad64dad6561784c278cff2a16d77caaaf7e31936",
+     "note": "approved ad art, placed unchanged"
+    }
+   ],
+   "outstanding": [
+    "Spotlight details (Quality Shop, Great Lost Bear, Crust Bucket) need verification before print per inventory notes.",
+    "BSP-001 Crust Bucket is also the Page 9 advertiser: HQ to confirm or swap the spotlight.",
+    "Dominant art (awning/sandwich) is original vector placeholder; Quality Shop has no approved art.",
+    "Poll response window unfilled.",
+    "Not on main (PR #35)."
+   ],
+   "blockers": [
+    "Selection not approved",
+    "Not on main"
+   ]
+  },
+  {
+   "page": 7,
+   "department": "Community & Classifieds",
+   "status": "PARTIAL",
+   "template": "Pages 2-3 HTML-master system with its own composition (templates/newspaper-pages/press_pages_5_10.py)",
+   "source_layouts": [
+    {
+     "path": "issues/issue_001/production/pages-5-10/issue_001_page_7_community_classifieds.html",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "1dd2ce690fae4d6fa2abebdf368d4028c96305a022bcb0fcf5d0dc6bd4f846dc"
+    },
+    {
+     "path": "templates/newspaper-pages/press_pages_5_10.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "77109d9ba527dd913c6b74ee9c27105217ee9d051f92342b80da3e9363870008"
+    },
+    {
+     "path": "templates/newspaper-pages/press_props2.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "a361bb9162a433e086fbce482af9039ed5a6d9de28ab7104e594f776d52e77df"
+    },
+    {
+     "path": "templates/newspaper-pages/build_pages_5_10.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "2a79c39159703fe27295bece47f0f382c694a5c59baf29296646ae6d6a02fb10"
+    }
+   ],
+   "content": {
+    "path": "issues/issue_001/production/pages-5-10/SELECTIONS.md",
+    "location": "unmerged",
+    "pr": "#35",
+    "ref": "pages/issue-001-pages-5-10",
+    "sha256": "1bf476a5666a67a07a57b46bc5a40e04a1f067efcdb723437dd3bdcda96026f1",
+    "state": "selection proposed (inventory ids printed verbatim; gaps tagged); pending HQ approval"
+   },
+   "artwork": [
+    {
+     "path": "design-system/ad-library/approved/alice-alterations.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "898e3e6ebaa217bc12805fba5384858d5a1ca2eb3f804feaab04d4ed35f8df55",
+     "note": "approved ad art, placed unchanged"
+    },
+    {
+     "path": "design-system/ad-library/approved/quality-cuts.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "fd39cc7165ccd0a266c8feaecdfb40f231d99fa9e642c9dd4ca6c9f62e9cf9c7",
+     "note": "approved ad art, placed unchanged"
+    },
+    {
+     "path": "design-system/ad-library/approved/myrtle-suds.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "b71b279fa49a95b437d3d89100242d9463f76db835377d8f187d260b4b7131d1",
+     "note": "approved ad art, placed unchanged"
+    },
+    {
+     "path": "design-system/ad-library/approved/gull-taxi.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "023365b3d708ade74bcf1bd7a27184d86e648ea878b7024d07b355f660a88f69",
+     "note": "approved ad art, placed unchanged"
+    }
+   ],
+   "outstanding": [
+    "Lead is EDT-002 (Seagullotine opinion) on a community page: HQ to confirm.",
+    "Calendar day/date/time/place unfilled (GAP tags); poll response window unfilled.",
+    "Dominant art (noticeboard) is original vector placeholder.",
+    "Not on main (PR #35)."
+   ],
+   "blockers": [
+    "Selection not approved",
+    "Not on main"
+   ]
+  },
+  {
+   "page": "8-9",
+   "department": "Puzzle Dojo",
+   "status": "READY",
+   "template": "templates/puzzle-dojo/v1 (approved); golden-skin proposal in PRs #25/#27",
+   "source_layouts": [
+    {
+     "path": "issues/issue_001/production/puzzle-dojo/issue_001_pages_8_9.svg",
+     "location": "main",
+     "sha256": "e7f82d40a2e3176d904f1ca34c9cdd7b03be02cb1f1e9966ce1b004454fb07e9"
+    },
+    {
+     "path": "issues/issue_001/assets/puzzle-dojo/composition.json",
+     "location": "main",
+     "sha256": "28c191adc997576fcc66679f55b0de6ea7602c2f335061584fcd4491681f5266"
+    },
+    {
+     "path": "templates/puzzle-dojo/v1/compose.py",
+     "location": "main",
+     "sha256": "ac0e63b2682bee9a248b1ade5ddcc946c27416d47c5d35a187f4f5ae4494ec18"
+    }
+   ],
+   "content": {
+    "source": "issues/issue_001/assets/puzzle-dojo/",
+    "state": "crossword, sudoku, Pizza Cipher and Neighborhood Search present and hash-locked in validation_manifest.json; Neighborhood Search answer data in neighborhood-search.json"
+   },
+   "artwork": [
+    {
+     "path": "issues/issue_001/assets/puzzle-dojo/art/tonys-pizza-issue-001.png",
+     "location": "main",
+     "sha256": "ad3153499e15f575218911eff9092c3887cfaf333c68c9d0afefbd8a4b3265d5"
+    },
+    {
+     "path": "issues/issue_001/assets/puzzle-dojo/art/sewer-cap-001.png",
+     "location": "main",
+     "sha256": "653a7376d50eeb08cf25c4b755102bde87d1d27c4bfe7c96903303866574f9cc"
+    },
+    {
+     "path": "issues/issue_001/assets/puzzle-dojo/art/seagullotine-issue-001.png",
+     "location": "main",
+     "sha256": "ffedc48bf4eae625daf1df85edefd2fc87a31b9129750f2c72c9772e98773759"
+    }
+   ],
+   "outstanding": [
+    "READY means source-complete and validators pass, not visually or print approved.",
+    "Pending HQ decision: adopt the golden skin (PR #25/#27) and v2 puzzle fonts.",
+    "Answer keys for crossword, sudoku and Pizza Cipher are not stored in the repository (Issue 2 must print them).",
+    "Pizza Cipher plaintext unrecorded (plan in PR #29)."
+   ],
+   "blockers": []
+  },
+  {
+   "page": 10,
+   "department": "Back Page: Sewer Cap & Community Features",
+   "status": "PARTIAL",
+   "template": "Pages 2-3 HTML-master system with its own composition (templates/newspaper-pages/press_pages_5_10.py)",
+   "source_layouts": [
+    {
+     "path": "issues/issue_001/production/pages-5-10/issue_001_page_10_back_page.html",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "3cbd46467ba22c7d1ce203c0363cf5dad2f1846f3c2da6ab322cd09e21b7eab8"
+    },
+    {
+     "path": "templates/newspaper-pages/press_pages_5_10.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "77109d9ba527dd913c6b74ee9c27105217ee9d051f92342b80da3e9363870008"
+    },
+    {
+     "path": "templates/newspaper-pages/press_props2.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "a361bb9162a433e086fbce482af9039ed5a6d9de28ab7104e594f776d52e77df"
+    },
+    {
+     "path": "templates/newspaper-pages/build_pages_5_10.py",
+     "location": "unmerged",
+     "pr": "#35",
+     "ref": "pages/issue-001-pages-5-10",
+     "sha256": "2a79c39159703fe27295bece47f0f382c694a5c59baf29296646ae6d6a02fb10"
+    }
+   ],
+   "content": {
+    "path": "issues/issue_001/production/pages-5-10/SELECTIONS.md",
+    "location": "unmerged",
+    "pr": "#35",
+    "ref": "pages/issue-001-pages-5-10",
+    "sha256": "1bf476a5666a67a07a57b46bc5a40e04a1f067efcdb723437dd3bdcda96026f1",
+    "state": "selection proposed (inventory ids printed verbatim; gaps tagged); pending HQ approval"
+   },
+   "artwork": [
+    {
+     "path": "design-system/ad-library/approved/cassiopeia-books.png",
+     "location": "unmerged",
+     "pr": "#27",
+     "ref": "ads/approved-art-import",
+     "sha256": "f382aab4053cf0c1a7ebc2b519bedd01bf5f24be4ede8b67dba834776f316557",
+     "note": "approved ad art, placed unchanged"
+    },
+    {
+     "path": "issues/issue_001/assets/puzzle-dojo/art/sewer-cap-portland-001.svg",
+     "location": "unmerged",
+     "pr": "#25",
+     "ref": "puzzle-dojo-golden-skin",
+     "sha256": "1c7ef3a3943494326dd220ac785ad8a395928e558f4e0a1c97220479e26cff92",
+     "note": "approved Sewer Cap No. 001 art"
+    }
+   ],
+   "outstanding": [
+    "The Portland 001 sewer cap is already on Page 9 (locked): HQ to keep the repeat or supply a second cap.",
+    "Collector's-file lore note, next-issue date/teaser/price and poll response windows unfilled (GAP tags).",
+    "Not on main (PR #35)."
+   ],
+   "blockers": [
+    "Selection not approved",
+    "Not on main"
+   ]
+  }
+ ],
+ "gate": {
+  "all_10_pages_have_source_layouts": true,
+  "every_required_content_field_populated": false,
+  "approved_artwork_and_ads_placed": false,
+  "puzzle_dojo_complete_and_verified": true,
+  "repository_validation_passes": true,
+  "reproducible_10_page_pdf_proof_exists": false
+ },
+ "return_status": "BLOCKED",
+ "updated_at": "2026-12-04",
+ "hq_decisions": [
+  "UP-004 (2026-11-06): Pages 2-3 visual direction accepted provisionally (spacing, colour, density, presentation); not final artwork or print approval. PR #33.",
+  "UP-004: Page 1 reconstruction deferred. The approved benchmark PNG stays locked; the editable-source fidelity gap is documented, not resolved by redesign.",
+  "UP-004: Page 4 authorized for prototype development; copy selection proposed for HQ approval. PR #34.",
+  "UP-002 / UP-004: Pages 5, 6 and 10 assigned (see page_plan_source).",
+  "UP-005 (2026-12-04): 10-page plan confirmed for Prototype v0.1 (PAGE_PLAN.md, D-010); Pages 2-3 direction accepted; Pages 5, 6, 7 and 10 to be built in order after Page 4; Page One benchmark stays a documented proof-grade source; Snapper's regeneration, golden-skin, v2 fonts, Pizza Cipher, Puzzle Grinder and print-vendor prep deferred.",
+  "UP-005: build Pages 5, 6, 7, 10 in order; delivered as PR #35 (selections proposed, gaps tagged)."
+ ],
+ "page_plan_decision": {
+  "directive": "HQ UP-005",
+  "date": "2026-12-04",
+  "record": "issues/issue_001/production/PAGE_PLAN.md",
+  "ledger": "docs/DECISIONS.md#d-010",
+  "historical_audit": "issues/issue_001/production/history/UP-001_issue_001_manifest.json"
+ },
+ "proof": {
+  "state": "10-page proof PDF assembled 2026-12-04 by tools/assemble_issue_proof.py (PR #35); raster, proof-grade, generated output not committed; Page One is the protected 1009x1559 benchmark (~92 ppi); Pages 8-9 render the locked main-skin spread.",
+  "not_print_approved": true
+ }
+}
