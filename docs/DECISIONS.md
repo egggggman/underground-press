@@ -47,3 +47,12 @@ Font stacks are documented as tokens. Font binaries remain outside the repositor
 **Reason:** Issue testing keeps promising ideas flexible until readers and editors have seen them function in the newspaper.
 
 **Status:** **LOCKED**
+
+## D-011: Puzzles must clear functional acceptance gates before approval
+
+**Decision:** Every puzzle must pass source-data validation, independent solution verification, answer-key verification, printed-content fidelity, instruction completeness, physical legibility and human playtesting (`docs/PUZZLE_ACCEPTANCE_GATES.md`). Functional validation, visual approval and print approval are tracked as separate statuses. Issue 001 Prototype v0.1 Pages 8-9 are preserved as evidence; corrections live in the separately versioned `functional-v1` set.
+
+**Reason:** Prototype v0.1 passed every existing validator, yet the editor could not solve the puzzles. Hashes and zone checks do not prove solvability.
+
+**Status:** **LOCKED** (gates); functional-v1 content awaits editorial approval.
+
