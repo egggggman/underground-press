@@ -56,3 +56,7 @@ Font stacks are documented as tokens. Font binaries remain outside the repositor
 
 **Status:** **LOCKED** (gates); functional-v1 content awaits editorial approval.
 
+## D-012 - Puzzle Dojo originals are generated, seeded and independently validated (UP-009)
+
+Status: proposed for HQ acceptance. Recurring Puzzle Dojo features use original, deterministic puzzles built from project vocabulary and canon, never an unidentified published puzzle. The repaired v0.1 crossword and sample Sudoku stay as regression fixtures. Acceptance gates G8 (provenance), G9 (originality) and G10 (difficulty assessment) are added to `docs/PUZZLE_ACCEPTANCE_GATES.md`. Automated validation never substitutes for human playtesting, and no puzzle is visually, print or publication approved by this decision.
+
