@@ -1,0 +1,173 @@
+{
+ "seed": 1991,
+ "rows": 12,
+ "cols": 15,
+ "message": "FOUNDYOURWAY",
+ "rule": "Find and circle all 16 words. Then read the letters that are NOT part of any word: in each row, the first unused letter (reading left to right) is one letter of the answer. Read the rows top to bottom.",
+ "grid": [
+  "UFDEPQUALITYTAC",
+  "NHARBOROEECEKBR",
+  "DUPIZZALAATSDWU",
+  "ENRLATLRILUUNES",
+  "RDPRFNEEEEEORFT",
+  "GSOYACNAPULHEON",
+  "REROEONYOTETOGR",
+  "OATUCFURIUWHRIE",
+  "UGLRIFTRSNEGAYH",
+  "NUAWLELESOLIHGM",
+  "DLNAAETFADFLITN",
+  "YLDKADTRCKFTNLM"
+ ],
+ "words": [
+  "UNDERGROUND",
+  "CASSIOPEIA",
+  "LIGHTHOUSE",
+  "PORTLAND",
+  "QUALITY",
+  "SEAGULL",
+  "HARBOR",
+  "COFFEE",
+  "MYRTLE",
+  "TUNNEL",
+  "FERRY",
+  "CRUST",
+  "DONUT",
+  "PIZZA",
+  "ALICE",
+  "FOG"
+ ],
+ "placements": {
+  "UNDERGROUND": {
+   "row": 1,
+   "col": 1,
+   "dir": "S"
+  },
+  "CASSIOPEIA": {
+   "row": 12,
+   "col": 9,
+   "dir": "N"
+  },
+  "LIGHTHOUSE": {
+   "row": 11,
+   "col": 12,
+   "dir": "N"
+  },
+  "PORTLAND": {
+   "row": 5,
+   "col": 3,
+   "dir": "S"
+  },
+  "QUALITY": {
+   "row": 1,
+   "col": 6,
+   "dir": "E"
+  },
+  "SEAGULL": {
+   "row": 6,
+   "col": 2,
+   "dir": "S"
+  },
+  "HARBOR": {
+   "row": 2,
+   "col": 2,
+   "dir": "E"
+  },
+  "COFFEE": {
+   "row": 6,
+   "col": 6,
+   "dir": "S"
+  },
+  "MYRTLE": {
+   "row": 10,
+   "col": 15,
+   "dir": "NW"
+  },
+  "TUNNEL": {
+   "row": 9,
+   "col": 7,
+   "dir": "N"
+  },
+  "FERRY": {
+   "row": 11,
+   "col": 8,
+   "dir": "N"
+  },
+  "CRUST": {
+   "row": 1,
+   "col": 15,
+   "dir": "S"
+  },
+  "DONUT": {
+   "row": 11,
+   "col": 10,
+   "dir": "N"
+  },
+  "PIZZA": {
+   "row": 3,
+   "col": 3,
+   "dir": "E"
+  },
+  "ALICE": {
+   "row": 11,
+   "col": 5,
+   "dir": "N"
+  },
+  "FOG": {
+   "row": 5,
+   "col": 14,
+   "dir": "S"
+  }
+ },
+ "message_cells": [
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   8,
+   4
+  ],
+  [
+   9,
+   4
+  ],
+  [
+   10,
+   4
+  ],
+  [
+   11,
+   4
+  ],
+  [
+   12,
+   1
+  ]
+ ],
+ "unused_cell_count": 76,
+ "premarked_letters": false
+}

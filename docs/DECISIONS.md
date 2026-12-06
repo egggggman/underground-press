@@ -47,3 +47,16 @@ Font stacks are documented as tokens. Font binaries remain outside the repositor
 **Reason:** Issue testing keeps promising ideas flexible until readers and editors have seen them function in the newspaper.
 
 **Status:** **LOCKED**
+
+## D-011: Puzzles must clear functional acceptance gates before approval
+
+**Decision:** Every puzzle must pass source-data validation, independent solution verification, answer-key verification, printed-content fidelity, instruction completeness, physical legibility and human playtesting (`docs/PUZZLE_ACCEPTANCE_GATES.md`). Functional validation, visual approval and print approval are tracked as separate statuses. Issue 001 Prototype v0.1 Pages 8-9 are preserved as evidence; corrections live in the separately versioned `functional-v1` set.
+
+**Reason:** Prototype v0.1 passed every existing validator, yet the editor could not solve the puzzles. Hashes and zone checks do not prove solvability.
+
+**Status:** **LOCKED** (gates); functional-v1 content awaits editorial approval.
+
+## D-012 - Puzzle Dojo originals are generated, seeded and independently validated (UP-009)
+
+Status: proposed for HQ acceptance. Recurring Puzzle Dojo features use original, deterministic puzzles built from project vocabulary and canon, never an unidentified published puzzle. The repaired v0.1 crossword and sample Sudoku stay as regression fixtures. Acceptance gates G8 (provenance), G9 (originality) and G10 (difficulty assessment) are added to `docs/PUZZLE_ACCEPTANCE_GATES.md`. Automated validation never substitutes for human playtesting, and no puzzle is visually, print or publication approved by this decision.
+
