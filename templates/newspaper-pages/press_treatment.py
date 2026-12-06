@@ -67,7 +67,9 @@ def art_rects(html: Path, scale: float = 2.0):
     return out
 
 
-def treat(src: Image.Image, profile: str, seed: int = 1991, rects=None) -> Image.Image:
+def treat(src: Image.Image, profile: str, seed: int = 1991, rects=None, paper_zones=None) -> Image.Image:
+    """paper_zones: optional [(x0,y0,x1,y1) px] bare-paper strips used ONLY to estimate paper tone (pages whose panels are
+    lighter than the sheet would otherwise be graded to the panel colour)."""
     P = PROFILES[profile]
     rng = np.random.default_rng(seed)
     orig = np.asarray(src.convert("RGB")).astype(np.float32)
@@ -99,7 +101,13 @@ def treat(src: Image.Image, profile: str, seed: int = 1991, rects=None) -> Image
         surf = ndi.zoom(surf, (H / surf.shape[0], W / surf.shape[1]), order=1)[:H, :W]
         a = a * np.clip(np.median(L[m]) / surf, 0.85, 1.25)[..., None]
     target = np.array(GOLDEN["paper_rgb"], np.float32)
-    cur = np.median(a[m], axis=0)
+    if paper_zones:
+        zm = np.zeros((H, W), bool)
+        for x0, y0, x1, y1 in paper_zones:
+            zm[y0:y1, x0:x1] = True
+        cur = np.median(a[zm], axis=0)
+    else:
+        cur = np.median(a[m], axis=0)
     tone = (1 - P["tone"]) + P["tone"] * (target / cur)
     a = a * tone
     mott = ndi.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 55)
@@ -170,8 +178,7 @@ def treat(src: Image.Image, profile: str, seed: int = 1991, rects=None) -> Image
         a = a * (1 - soil[..., None] * np.array([0.7, 1.0, 1.5], np.float32))
 
     # ---- ART: approved ads are restored to their original pixels -------------------------------
-    pm = ndi.binary_dilation(protect, iterations=0) if protect.any() else protect
-    a = np.where(pm[..., None], orig, a)
+    a = np.where(protect[..., None], orig, a)  # (scipy: iterations=0 would flood the whole image)
     return Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8), "RGB")
 
 
