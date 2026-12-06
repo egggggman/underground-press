@@ -1,0 +1,28 @@
+{
+ "title": "Pizza Cipher",
+ "shift": 3,
+ "direction": "each coded letter is moved three letters BACKWARD in the alphabet to decode",
+ "ciphertext_lines": [
+  "PHHW PH EHORZ",
+  "WKH JUHHQ ODPS"
+ ],
+ "plaintext_lines": [
+  "MEET ME BELOW",
+  "THE GREEN LAMP"
+ ],
+ "wheel": {
+  "order": "A-Z clockwise, A at top",
+  "decode": "move each letter 3 slices counterclockwise (back 3)",
+  "example": {
+   "coded": "S",
+   "plain": "P"
+  }
+ },
+ "worked_example": "S -> P, K -> H (as printed on Page 9 Cipher Corner)",
+ "provenance": {
+  "destination": "THE GREEN LAMP",
+  "source": "content/classifieds/inventory.json: 'Meet beneath the green lamp at seven'",
+  "canon_note": "Replaces 'CANAL STREET', which has no support in docs/CANON.md, DECISIONS.md or world/ (legacy NYC placeholder). 'The green lamp' is an existing approved classified and makes no real-geography claim.",
+  "editorial_decision_open": "HQ may prefer a different destination; regenerate with tools/ (shift 3)."
+ }
+}
