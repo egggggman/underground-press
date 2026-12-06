@@ -23,6 +23,7 @@ D = ROOT / "issues/issue_001/assets/puzzle-dojo/original-v1/data"
 COMP = ROOT / "templates/puzzle-dojo/golden-skin/components"
 OUT = ROOT / "issues/issue_001/production/puzzle-dojo/styled-v1"
 INK, RED, GREEN, BOX, MUSTARD = P.INK, P.RED, P.GREEN, P.BOX, P.MUSTARD
+INK = "#0b0b08"   # UP-012A: solving ink darkened from #171812 toward Page One's near-black
 CELL_FILL = "#f6ecc9"
 xw, su, ns, pc = (json.loads((D / f"{n}.json").read_text()) for n in ("crossword", "sudoku", "neighborhood_search", "pizza_cipher"))
 
@@ -36,7 +37,8 @@ html:not(.ink) .pz *{visibility:hidden}
 .pz{font-family:'PT Sans Narrow',sans-serif}
 .bx{position:absolute;background:%(box)s;border:2.2pt solid %(ink)s;box-shadow:3pt 3pt 0 rgba(23,24,18,.85)}
 .bx .hd{height:22pt;color:#fff8df;font-family:Bangers,sans-serif;font-size:16pt;letter-spacing:1.2pt;display:flex;justify-content:space-between;align-items:center;padding:1pt 9pt 0}
-.bx .hd small{font-family:'Bebas Neue',sans-serif;font-size:10pt;letter-spacing:1.2pt;opacity:.95}
+.bx .hd small{background:#f6ecc9;border:1pt solid #0b0b08;padding:0 6pt 2pt;line-height:12pt;height:12pt;box-sizing:border-box;display:inline-block;overflow:hidden}
+.bx .hd small .pz{font-family:'Bebas Neue',sans-serif;font-size:10.5pt;letter-spacing:1.2pt;color:#0b0b08}
 .sub8{font-family:'PT Serif',serif;font-style:italic;font-size:9.6pt}
 .clues .h{font-family:Bangers,sans-serif;font-size:13pt;letter-spacing:1pt;color:%(red)s;margin:0 0 2pt}
 .clues p{margin:0 0 1.4pt;line-height:1.16}
@@ -57,7 +59,7 @@ def comp(name, x, y, w, h):
 
 def panel(x, y, w, h, colour, title, tag="", body="", extra=""):
     return (f"<div class='bx' style='left:{x}pt;top:{y}pt;width:{w}pt;height:{h}pt' data-panel='{escape(title)}'>"
-            f"<div class='hd' style='background:{colour}'><span>{escape(title)}</span><small>{escape(tag)}</small></div>{body}{extra}</div>")
+            f"<div class='hd' style='background:{colour}'><span>{escape(title)}</span>{('<small><b class="pz" data-pz="hdr-tag" style="font-weight:400">'+escape(tag)+'</b></small>') if tag else ''}</div>{body}{extra}</div>")
 
 
 # ---------------------------------------------------------------- crossword (inside panel, local coords)

@@ -1,0 +1,10 @@
+{
+ "note": "UP-012A overlay. Records the clue corrections recommended in UP-009 and carried forward by HQ ('complete previously authorized historical clue corrections'). The historical functional-v1 crossword.json and its answer keys are intentionally left byte-identical (no historical overwrite); apply this overlay when the functional edition is next regenerated. Answers, grid, numbering and solutions are unchanged. Editorial acceptance of the wording is still pending.",
+ "source_report": "issues/issue_001/production/puzzle-dojo/original-v1/UP-009_RETURN_REPORT.md",
+ "corrections": [
+  {"id": "14A", "answer": "GORT", "previous_clue": "Cold War-era robot in a helmet", "corrected_clue": "Robot with a visor in a 1951 film", "reason": "Gort wears a visor, not a helmet."},
+  {"id": "19D", "answer": "ERLE", "previous_clue": "Singer and actress ___ Jolson", "corrected_clue": "Al Jolson's fourth wife ___ Galbraith", "reason": "Erle Galbraith was an X-ray technician and occasional actress; Jolson was the singer."},
+  {"id": "42A", "answer": "EDH", "previous_clue": "Old English letter resembling a thorn", "corrected_clue": "Old English letter for 'th', also spelled eth", "reason": "Eth (edh) and thorn are distinct letters."},
+  {"id": "31D", "answer": "IDLE", "previous_clue": "Free of obligations", "corrected_clue": "Not busy", "reason": "Optional tightening recommended in UP-009.", "optional": true}
+ ]
+}

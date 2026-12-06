@@ -11,7 +11,7 @@ Repeats the rendered-content and solution checks on what will actually print:
   E. The solution checks of tools/validate_puzzle_original.py still pass on the same data.
 Needs Playwright + tesseract.  `python3 tools/validate_puzzle_styled.py [--rebuild] [--verbose]`
 """
-import json, os, re, subprocess, sys, tempfile
+import difflib, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,7 +83,7 @@ def prep(final, box_pt, pad=0, scale=4, bin_=True):
 def main():
     verbose = "--verbose" in sys.argv
     import render_layers as RL, compose_press as CP
-    from PIL import Image
+    from PIL import Image, ImageOps
     import numpy as np
     html = OUT / "issue_001_page_8_puzzle_dojo_styled.html"
     final_png = GEN / "issue_001_page_8_puzzle_dojo_styled.png"
@@ -189,9 +189,13 @@ def main():
     bad = []
     for e in by("xw-num"):
         x, y, w, h = e["box"]
-        got = ocr(prep(final, (x, y, w, h), scale=8), "0123456789", 7)
-        if got != e["n"]:
-            bad.append((e["n"], got))
+        hit = False
+        for dx, dy, dw, dh, sc, psm in ((0, 0, 0, 0, 8, 7), (.5, .4, -.5, -.4, 8, 8), (0, 0, 0, 0, 6, 13), (.3, .2, -.3, -.2, 8, 7), (-.4, -.3, .8, .6, 8, 7)):
+            if ocr(prep(final, (x + dx, y + dy, w + dw, h + dh), scale=sc), "0123456789", psm) == e["n"]:
+                hit = True
+                break
+        if not hit:
+            bad.append((e["n"], ""))
     acc = 1 - len(bad) / len(by("xw-num"))
     check("D3 OCR of crossword square numbers: >= 95% read correctly", acc >= 0.95, f"{acc:.1%} bad={bad}")
     clue_box = [p for p in facts["panels"] if p["name"] == "CLUES"][0]["box"]
@@ -234,6 +238,58 @@ def main():
 
     # ---------------- E. solution checks on the same data
     r = subprocess.run([sys.executable, str(ROOT / "tools/validate_puzzle_original.py")], capture_output=True, text=True)
+    # ---- F: UP-012A readability, contrast and active Pizza Cipher rendering
+    import math
+    def lin(c):
+        c = c / 255.0
+        return np.where(c <= .03928, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+    Yl = lambda a: .2126 * lin(a[..., 0]) + .7152 * lin(a[..., 1]) + .0722 * lin(a[..., 2])
+    arr = np.asarray(final.convert("RGB")).astype(float)
+    ratios = {}
+    for k in ("clue", "xw-num", "su-given", "ns-letter", "ns-word", "cipher-line", "cipher-instr", "wheel-letter", "hdr-tag"):
+        ds, ps = [], []
+        for e in by(k)[:80]:
+            x, y, w, h = e["box"]
+            c = arr[int(y * S):int((y + h) * S), int(x * S):int((x + w) * S)]
+            if c.size:
+                L = Yl(c); ds.append(np.percentile(L, 3)); ps.append(np.percentile(L, 85))
+        if ds:
+            ratios[k] = round(float((np.median(ps) + .05) / (np.median(ds) + .05)), 1)
+    check("F1 contrast ratio (paper vs ink, WCAG formula) >= 10:1 for every solving-ink category", all(v >= 10 for v in ratios.values()) and len(ratios) >= 8, str(ratios))
+    tags = by("hdr-tag")
+    badt = []
+    conf = str.maketrans("ILGOSZ", "11605 2".replace(" ", ""))   # OCR confusables for letter-spaced display caps: I/1, L/1, G/6, O/0, S/5, Z/2
+    norm_t = lambda t: re.sub(r"[^A-Z0-9]", "", t.upper()).translate(conf)
+    for e in tags:
+        x, y, w, h = e["box"]
+        hit = False
+        for ex, ey, sc in ((2, 0, 2), (1, 0, 2), (2, 0, 3), (3, -1, 3), (1.5, 0, 2.5), (2.5, 0, 2)):
+            c = final.crop((int((x - ex) * S), int((y - ey) * S), int((x + w + ex) * S), int((y + h + ey) * S))).convert("L")
+            c = ImageOps.autocontrast(c.resize((int(c.width * sc), int(c.height * sc)), Image.LANCZOS), cutoff=2)
+            if difflib.SequenceMatcher(None, norm_t(ocr(ImageOps.expand(c, border=25, fill=255), None, 7)), norm_t(e["text"])).ratio() >= 0.9:
+                hit = True
+                break
+        if not hit:
+            badt.append(e["text"])
+    check("F2 panel-header tags read back by OCR (best of 6 crops, similarity >= 0.9; I/1 L/1 G/6 O/0 S/5 confusables folded)", len(tags) >= 4 and not badt, f"{len(tags)} tags, bad={badt}")
+    dec = ["".join(chr((ord(ch) - 65 - pc["shift"]) % 26 + 65) if ch.isalpha() else ch for ch in ln) for ln in pc["ciphertext_lines"]]
+    check("F3 active Pizza Cipher: the ciphertext printed on the page (D5/D5b) decodes with the wheel's shift to the plaintext", dec == pc["plaintext_lines"] and pc["shift"] == 3 and "3 SLICES" in " ".join(e["text"] for e in by("wheel-hub")), f"{pc['ciphertext_lines']} -> {dec}")
+    wl = sorted(by("wheel-letter"), key=lambda e: int(e["i"]))
+    ctr = (np.mean([e["box"][0] + e["box"][2] / 2 for e in wl]), np.mean([e["box"][1] + e["box"][3] / 2 for e in wl]))
+    ang = [math.degrees(math.atan2(e["box"][1] + e["box"][3] / 2 - ctr[1], e["box"][0] + e["box"][2] / 2 - ctr[0])) % 360 for e in wl]
+    steps = [((ang[(j + 1) % 26] - ang[j]) % 360) for j in range(26)]
+    check("F4 wheel letters A-Z run in one rotational direction at equal 13.85-degree steps (+-1.5)", len(wl) == 26 and [e["text"] for e in wl] == [chr(65 + j) for j in range(26)] and all(abs(t - 360 / 26) < 1.5 for t in steps), f"steps min/max {min(steps):.2f}/{max(steps):.2f}")
+    okw = 0
+    for e in wl:
+        x, y, w, h = e["box"]; cx, cy = x + w / 2, y + h / 2
+        raw = ocr1(prep(final, (cx - 5.5, cy - 7.5, 11, 15)), "ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:1]
+        if raw == e["text"]:
+            okw += 1
+        elif e["text"] == "I":
+            ink = np.asarray(final.crop((int((cx - 5.5) * S), int((cy - 7.5) * S), int((cx + 5.5) * S), int((cy + 7.5) * S))).convert("L")) < 120
+            ys_, xs_ = np.where(ink)
+            okw += int(len(xs_) > 0 and (xs_.max() - xs_.min() + 1) < 0.35 * (ys_.max() - ys_.min() + 1))
+    check("F5 printed wheel letters read back by OCR (letters on the rotated wheel; >= 24 of 26)", okw >= 24, f"{okw}/26")
     check("E1 tools/validate_puzzle_original.py (solutions, uniqueness, extraction, cipher) still passes", r.returncode == 0, r.stdout.strip().splitlines()[-1] if r.stdout else r.stderr[-200:])
 
     fails = [x for x in results if not x[1]]

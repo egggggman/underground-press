@@ -31,11 +31,11 @@ def ink_light(img: Image.Image, seed: int) -> np.ndarray:
     rng = np.random.default_rng(seed)
     a = np.asarray(img.convert("RGB")).astype(np.float32) / 255
     ink = 1 - a
-    ink = np.stack([ndi.gaussian_filter(ink[..., c], 0.55) for c in range(3)], -1)
+    ink = np.stack([ndi.gaussian_filter(ink[..., c], 0.45) for c in range(3)], -1)
     H, W = ink.shape[:2]
     low = ndi.gaussian_filter(rng.normal(size=(H, W)), 7); low /= low.std()
     hi = ndi.gaussian_filter(rng.normal(size=(H, W)), 0.8); hi /= hi.std()
-    ink = np.clip(ink * (1 + 0.045 * low + 0.035 * hi)[..., None] * 1.03, 0, 1)
+    ink = np.clip(ink * (1 + 0.045 * low + 0.035 * hi)[..., None] * 1.07, 0, 1)
     return 1 - ink
 
 
