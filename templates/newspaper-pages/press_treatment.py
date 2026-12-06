@@ -16,7 +16,7 @@ Layers (kept separate on purpose; the Golden Image shows them as different pheno
 
 Page One is never an input. Same input + same profile + same seed -> byte-identical output.
 
-    press_treatment.py IN.png OUT.png --profile restrained|stronger [--html page.html] [--seed N]
+    press_treatment.py IN.png OUT.png --profile restrained|stronger|restrained_b2 [--html page.html] [--seed N]
 """
 import argparse
 import json
@@ -36,6 +36,11 @@ PROFILES = {
                        dropout=0.012, density=0.05, blur=0.35, warp=0.22, reg=0, edge=0.02),
     "stronger":   dict(tone=1.00, flatten=True, mottle=2.2, grain=0.053, flecks=0.80, black=10,
                        dropout=0.028, density=0.09, blur=0.45, warp=0.35, reg=2, edge=0.04),
+    # UP-013: Revised B = restrained + paper tone trim toward Golden (R,G down, B up: measured B overshoots R,G and lacks blue) + display-black pinholes cut to 25%.
+    # Candidate for editorial review only; not selected, not propagated.
+    "restrained_b2": dict(tone=0.65, flatten=True, mottle=1.6, grain=0.033, flecks=0.35, black=6,
+                          dropout=0.012, density=0.05, blur=0.35, warp=0.22, reg=0, edge=0.02,
+                          lift=(0.985, 0.980, 1.011), dropout_black=0.25),
 }
 
 
@@ -110,6 +115,8 @@ def treat(src: Image.Image, profile: str, seed: int = 1991, rects=None, paper_zo
         cur = np.median(a[m], axis=0)
     tone = (1 - P["tone"]) + P["tone"] * (target / cur)
     a = a * tone
+    if P.get("lift"):
+        a = np.clip(a * np.array(P["lift"], np.float32), 0, 255)
     mott = ndi.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 55)
     a = a * (1 + P["mottle"] / 190.0 * _unit(mott))[..., None]
 
@@ -135,6 +142,9 @@ def treat(src: Image.Image, profile: str, seed: int = 1991, rects=None, paper_zo
         field = 1.0 * n + 0.25 * big + 0.50 * wear
         thr = np.quantile(field[interior], 1 - P["dropout"])
         alpha = np.clip((field - thr) / 0.7, 0, 1) * 0.88 * interior
+        if P.get("dropout_black") is not None:   # heavy black display type keeps its solidity (Page One reference)
+            near_black = (L1 < 70) & (sat < 0.35)
+            alpha = alpha * np.where(near_black, P["dropout_black"], 1.0)
         a = a + (paper_ref * (1 + 0.04 * n[..., None]) - a) * alpha[..., None]
     # soft ink edge + small edge roughness
     if P["blur"] > 0:

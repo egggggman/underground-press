@@ -1,6 +1,6 @@
 """UP-012A calibration gate: Golden Image vs three Page 2 treatments at identical scale.
 Writes comparison images + measurements to issues/issue_001/production/calibration/up-012/.
-Treatments: A current (untreated render), B restrained, C stronger. Nothing here is applied to any other page."""
+Treatments: A current (untreated render), B restrained, B2 revised B (UP-013 candidate), C stronger. Nothing here is applied to any other page."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -25,7 +25,7 @@ def build():
     src = Image.open(P2).convert("RGB")
     rects = PT.art_rects(P2H)
     paths = {"A_current": P2}
-    for name, prof in (("B_restrained", "restrained"), ("C_stronger", "stronger")):
+    for name, prof in (("B_restrained", "restrained"), ("B2_revised", "restrained_b2"), ("C_stronger", "stronger")):
         t = PT.treat(src, prof, 1991, rects, paper_zones=ZONES)
         p = GEN / f"page2_{name}.png"; t.save(p); paths[name] = p
     return paths
@@ -70,16 +70,16 @@ def main():
     (OUT / "measurements.json").write_text(json.dumps(meas, indent=1))
     # full-page identical scale: 4 panels, same width, top aligned
     H = max(i.height for i in ims.values())
-    sheet = Image.new("RGB", (4 * W + 5 * 24, H + 90), (30, 30, 30)); d = ImageDraw.Draw(sheet)
+    sheet = Image.new("RGB", (len(ims) * W + (len(ims) + 1) * 24, H + 90), (30, 30, 30)); d = ImageDraw.Draw(sheet)
     for n, (k, im) in enumerate(ims.items()):
         x = 24 + n * (W + 24); sheet.paste(im, (x, 60)); d.text((x, 20), f"{k}  ({W}px wide, identical scale)", fill=(240, 240, 240))
     sheet.save(OUT / "full_page_comparison.jpg", quality=90)
     # detail crops, 3x nearest-preserving upscale of the 1009-wide renders
     def crop_row(name, boxes, scale=3):
         cw = max(b[2] - b[0] for b in boxes.values()); ch = max(b[3] - b[1] for b in boxes.values())
-        row = Image.new("RGB", (4 * (cw * scale) + 5 * 16, ch * scale + 60), (30, 30, 30)); dd = ImageDraw.Draw(row)
+        row = Image.new("RGB", (len(ims) * (cw * scale) + (len(ims) + 1) * 16, ch * scale + 60), (30, 30, 30)); dd = ImageDraw.Draw(row)
         for n, (k, im) in enumerate(ims.items()):
-            b = boxes[k]; c = im.crop(b).resize(((b[2] - b[0]) * scale, (b[3] - b[1]) * scale), Image.LANCZOS)
+            b = boxes[k]; dx = max(0, b[2] - im.width); b = (b[0] - dx, b[1], b[2] - dx, b[3]); c = im.crop(b).resize(((b[2] - b[0]) * scale, (b[3] - b[1]) * scale), Image.LANCZOS)
             x = 16 + n * (cw * scale + 16); row.paste(c, (x, 50)); dd.text((x, 18), f"{name}: {k}", fill=(240, 240, 240))
         row.save(OUT / f"detail_{name}.jpg", quality=92)
     g = "GOLDEN (Page One)"; kk = list(ims)[1:]

@@ -23,3 +23,6 @@ Distance to Golden: paper colour A 12.7, **B 6.6**, C 9.6 (C overshoots blue, i.
 ## Recommendation
 Adopt **B restrained** as the base treatment, with two follow-up tweaks to be reviewed before propagation: (1) lift paper luminance about 3-4 points and warm it slightly toward Golden's cream; (2) reduce ink dropout on large display type so heavy black stays solid as on Page One. Reject C (coarse, cooler, over-speckled). Do not keep A (flat, yellow).
 Awaiting editorial selection: A / B / B with tweaks / other.
+
+## UP-013 addendum: Revised B (`restrained_b2`) candidate
+Same as B plus a tone trim and display-black pinholes reduced to 25% (`press_treatment.py`, profile `restrained_b2`). Panel 4 of every comparison image. Measured with the same estimator: paper 215.4 / 193.6 / 162.2 against Golden 214.9 / 192.7 / 162.2 (B was 218.7 / 197.7 / 160.4); grain 5.42 against Golden 5.99 (B 5.51); ink floor 6.2 / 7.6 / 6.8 (B 6.3 / 7.8 / 6.6, unchanged). The earlier note to 'lift' the paper was wrong by the numbers: B overshoots R and G and lacks blue, so the trim lowers R/G and raises B. Visually the black display type is slightly cleaner; ink edge sharpness (Golden edge gradient 863 vs 745) is not recovered by any variant. Still a candidate: **no selection made, nothing propagated**; Page 2 only.

@@ -1,0 +1,19 @@
+legacy (076dafe) - contains: ndi.binary_dilation(protect, iterations=0)
+  PASSED  test_output_is_a_sane_page_not_nan_or_black
+  PASSED  test_protected_pixels_are_byte_identical
+  PASSED  test_plate_rects_are_treated_not_protected
+  FAILED  test_treatment_is_not_a_noop_outside_the_protected_region
+  FAILED  test_protect_mask_is_not_dilated
+  FAILED  test_deterministic_and_seed_sensitive
+  FAILED  test_paper_zones_ignore_panels_in_the_tone_grade
+current working tree
+  PASSED  test_output_is_a_sane_page_not_nan_or_black
+  PASSED  test_protected_pixels_are_byte_identical
+  PASSED  test_treatment_is_not_a_noop_outside_the_protected_region
+  PASSED  test_protect_mask_is_not_dilated
+  PASSED  test_plate_rects_are_treated_not_protected
+  PASSED  test_deterministic_and_seed_sensitive
+  PASSED  test_paper_zones_ignore_panels_in_the_tone_grade
+REPRODUCED + VERIFIED
+
+Note: of the four legacy failures, three are the flood-the-image dilation bug (no-op, ring, determinism: output equals source for every seed). test_paper_zones fails on legacy only because that module has no paper_zones parameter (TypeError), a feature added later.

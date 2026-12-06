@@ -6,7 +6,8 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "templates", "newspaper-pages"))
+# PRESS_TREATMENT_DIR lets tools/repro_dilation_failure.py run these same tests against the historical (buggy) module.
+sys.path.insert(0, os.environ.get("PRESS_TREATMENT_DIR") or os.path.join(ROOT, "templates", "newspaper-pages"))
 import press_treatment as PT
 
 W, H = 520, 700
@@ -81,3 +82,15 @@ def test_paper_zones_ignore_panels_in_the_tone_grade():
     margin = out[120:600, 5:30].reshape(-1, 3).mean(0)
     tgt = np.array(PT.GOLDEN["paper_rgb"])
     assert np.abs(margin - tgt).max() < 14, margin
+
+
+def test_revised_b_keeps_display_black_solid_and_protects_art():
+    """UP-013 'restrained_b2': same protection guarantees; fewer pinholes inside heavy black than 'restrained'."""
+    src = page()
+    a = np.asarray(src).astype(np.float32).copy(); a[40:130, 40:480] = (14, 14, 12)       # big black display-type bar
+    src = Image.fromarray(a.astype(np.uint8))
+    r = arr(PT.treat(src, "restrained", 3, rects())); b2 = arr(PT.treat(src, "restrained_b2", 3, rects()))
+    assert (b2[BOX[1]:BOX[3], BOX[0]:BOX[2]] == arr(src)[BOX[1]:BOX[3], BOX[0]:BOX[2]]).all()
+    holes = lambda x: ((x[50:120, 50:470].mean(-1)) > 120).mean()
+    assert holes(b2) <= holes(r)
+    assert (b2 == arr(PT.treat(src, "restrained_b2", 3, rects()))).all()
