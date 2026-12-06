@@ -60,3 +60,17 @@ Font stacks are documented as tokens. Font binaries remain outside the repositor
 
 Status: proposed for HQ acceptance. Recurring Puzzle Dojo features use original, deterministic puzzles built from project vocabulary and canon, never an unidentified published puzzle. The repaired v0.1 crossword and sample Sudoku stay as regression fixtures. Acceptance gates G8 (provenance), G9 (originality) and G10 (difficulty assessment) are added to `docs/PUZZLE_ACCEPTANCE_GATES.md`. Automated validation never substitutes for human playtesting, and no puzzle is visually, print or publication approved by this decision.
 
+
+## D-013 — UP-014 editorial closure (HQ, 2026-12-06)
+
+**Accepted decisions, not publication approval.** Preserve UP-013A at `8aee7b93b00590485634790d223b61b34f60b316`, UP-012A, UP-011 and every earlier prototype. Accept the reported legacy dilation failure and corrected regression results as engineering closure; no further treatment architecture absent a concrete visual defect.
+
+- Sewer Cap numbering is continuous across issues; retain No. 001 PORTLAND unchanged. No. 002 uses Portland maritime and municipal inspiration and is fictional collectible art, not a documented infrastructure object. Do not infer approval of special-edition suffix rules.
+- Seagullotine AD-P09-01: preserve composition and character; correct all three unsupported NYC signs and replace subway-style map with fictional Portland utility/service tunnels. Retain Mystery Chamber headline unchanged. Preserve original raster and SVG.
+- Preserve historical crossword clue correction overlay `issues/issue_001/assets/puzzle-dojo/functional-v1/data/clue_corrections.json`; do not modify retired masters.
+- Retain Crust Bucket secondary spotlight (BSP-001) on Page 6 and advertisement on Page 9.
+- Retain Quality Shop in development; withhold unsupported Shamos-family claims before publication. Apply [real-world editorial policy](EDITORIAL_REAL_WORLD_POLICY.md).
+- B2 (`restrained_b2`) preferred, not visually accepted. Preserve all comparison samples; no whole-issue propagation until editor accepts.
+- Six commissions may enter artwork production; integration requires separate approved version and proof. See [integration register](../issues/issue_001/art-desk/INTEGRATION_UP014.md).
+
+PR #38 stays draft/unmerged; no publication or print approval.

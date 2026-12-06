@@ -1,18 +1,18 @@
-# Remaining editorial verification (UP-013)
+# Active editorial verification — UP-014
 
-Status of each open item. "Verified" means checked against a named source in this session; nothing here is publication approval.
+Supersedes the unresolved-item list in UP-013A (preserved at `8aee7b93b00590485634790d223b61b34f60b316`). See [D-013](../../../docs/DECISIONS.md) for resolved decisions; do not reopen them as questions.
 
-| Item | Result | Evidence / what is still needed |
-|---|---|---|
-| Page 6 lead identity | **Verified (repo)**: lead is Quality Shop BSP-002; Crust Bucket BSP-001 is a secondary spotlight | Built Page 6 text and SELECTIONS.md lines 27-28 (see ART_DESK_REGISTER.md). |
-| Quality Shop existence, place, product | **Partly verified (web, 2026-12-06)**: a real Quality Shop sells ready-to-go sandwiches at 473 Stevens Ave, Deering Center, Portland, ME (Airbnb local listing); a Press Herald reader letter lists the Quality Shop (Stevens Avenue) among places for Italian sandwiches on Botto's rolls | Sources below. |
-| 'The Shamos family runs' Quality Shop | **NOT verified**: none of the searched sources names the Shamos family. Needs a human to confirm with the business or a 1991-era source before print; do not alter the copy meanwhile. |
-| Real business in a fictional 1991 paper | **Decision for HQ**: Quality Shop is a real, current business. The commission asks for no logo, signage or identifiable people. HQ should confirm the paper is comfortable naming a real shop and whether to seek its consent. |
-| Crust Bucket spotlight vs Page 9 ad | **Open (HQ)**: BSP-001 is both a spotlight and the large advertiser; SELECTIONS.md suggests HQ may prefer another business. |
-| Seagullotine flags (subway-style map, 'Mystery Chamber' headline) | **Open (HQ)**: left unchanged in AD-P09-01 pending a decision. |
-| Sewer cap numbering and No. 002 motif | **Open (HQ)**: proposal in ART_DESK_REGISTER.md; motif (a), (b) or (c) in AD-P10-01. |
-| Crossword lore provenance | **Verified (repo)**: all 29 printed entries traced; one unused lore entry still NOT LOCATED (not to be used). |
-| Functional-v1 clue overlay | **Open (HQ)**: apply to the fixture or keep as overlay. |
-| Page 2 treatment | **Open (editorial selection)**: A, B, B-revised (B2) or C; B2 is now rendered as a candidate. |
+| Remaining item | Status / next evidence |
+|---|---|
+| Quality Shop existence and sandwiches | Prior UP-013A report partly verified current business/location/product via Airbnb local listing and Press Herald reader letter; does not prove historical ownership or 1991 operation. |
+| Quality Shop Shamos-family and operating claims | WITHHELD. Original copy remains evidence, not approved print copy. Obtain reliable dated sources or direct confirmation with permission to attribute; otherwise prepare separately reviewed copy omitting unsupported assertions. |
+| Quality Shop illustration | Development permitted: generic sandwich counter, no real logo/signage, no identifiable family or assertion of ownership. |
+| Real businesses and locations | Apply [editorial policy](../../../docs/EDITORIAL_REAL_WORLD_POLICY.md); no invented endorsement or factual claims. |
+| Page 2 B2 treatment | Preferred, awaiting editor visual acceptance. No propagation. |
+| Six artwork commissions | Await separate artwork versions, review and placement proof. |
+| Crossword provenance | UP-013A reports 29 printed entries traced; unused unresolved lore entry must remain quarantined, not selected. |
+| Human puzzle testing / physical proof | Pending; publication remains blocked. |
 
-Sources: https://www.airbnb.com/things-to-do/places/543826 ; https://www.pressherald.com/?p=794276
+Prior source links (reported by UP-013A, not newly verified here): https://www.airbnb.com/things-to-do/places/543826 ; https://www.pressherald.com/?p=794276 .
+
+Resolved by D-013: continuous cap numbering, No. 002 maritime/municipal inspiration, Seagullotine utility map and Mystery Chamber headline, historical clue overlay, Crust Bucket spotlight plus ad. Preserve the old verification record in Git history.
