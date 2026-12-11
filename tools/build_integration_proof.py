@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""UP-016: unified ten-page integration proof (interim: Figma layout refinements not yet applied) + contact sheet + page-by-page change report.
+Page 1 = locked Golden Image, resampled ONLY for the proof (original untouched). Pages 2-10 = current generated renders. Outputs git-ignored in up-016/_generated; the change report is tracked."""
+import hashlib, subprocess, sys, json
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1]; P = ROOT / "issues/issue_001/production"; OUT = P / "up-016"; GEN = OUT / "_generated"; GEN.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(ROOT / "tools"))
+import export_figma_sources as E
+GOLD = ROOT / "design-system/references/the-underground-press-golden-image.png"
+OLD = P / "puzzle-dojo/styled-v1/_generated/issue_001_complete_proof_up012a.pdf"
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+paths = {1: GOLD}
+p2 = P / "pages-2-3/issue_001_page_2_city_beat.png"; paths[2] = p2
+for n in range(3, 11): paths[n] = E.proof_png(n)
+imgs = {}
+for n, f in paths.items():
+    im = Image.open(f).convert("RGB")
+    imgs[n] = im.resize((2112, 3264), Image.LANCZOS) if im.size != (2112, 3264) else im
+# change report vs the UP-015 baseline (page files as handed to Figma, built from commit edc079f)
+import csv
+base = {}
+for r in csv.DictReader(open(ROOT / "issues/issue_001/figma-handoff/MANIFEST.csv")):
+    m = r["path"]
+    if m.startswith("02_Existing_Issue_001/pages_png/p"): base[int(m.split("/")[-1][1:3])] = (m, r["sha256"])
+rows = []
+for n in range(1, 11):
+    same = sha(paths[n]) == base[n][1]; bb = None; pc = 0.0
+    if not same:
+        o = Image.open(ROOT / "issues/issue_001/figma-handoff/_generated/UP-015_FIGMA_HANDOFF" / base[n][0]).convert("RGB")
+        d = np.abs(np.asarray(o, np.int16) - np.asarray(imgs[n], np.int16)).max(axis=2); ys, xs = np.where(d > 40); pc = float((d > 40).mean() * 100)
+        if len(xs): bb = (int(xs.min() / 2112 * 792), int(ys.min() / 3264 * 1224), int(xs.max() / 2112 * 792), int(ys.max() / 3264 * 1224))
+    rows.append((n, same, pc, bb))
+pdf = GEN / "issue_001_integration_proof_up016_interim.pdf"
+imgs[1].save(pdf, "PDF", resolution=192.0, save_all=True, append_images=[imgs[i] for i in range(2, 11)], quality=95)
+W, H = 400, 620; sheet = Image.new("RGB", (W * 5 + 60, H * 2 + 50), (30, 28, 24)); dr = ImageDraw.Draw(sheet)
+for n in range(1, 11):
+    t = imgs[n].resize((W, H), Image.LANCZOS); x = 10 + ((n - 1) % 5) * (W + 10); y = 10 + ((n - 1) // 5) * (H + 20); sheet.paste(t, (x, y)); dr.text((x + 4, y + H + 3), f"PAGE {n}", fill=(230, 220, 190))
+sheet.save(GEN / "issue_001_integration_proof_up016_contact_sheet.jpg", quality=88)
+names = {1: "Front Page (Golden Image, locked)", 2: "City Beat", 3: "Crime & Neighborhood Watch", 4: "Editorial & Opinion", 5: "Arts, Music & Entertainment", 6: "Business & Neighborhood Life", 7: "Community & Classifieds", 8: "Puzzle Dojo (styled)", 9: "Puzzle Dojo (styled)", 10: "Back Page"}
+changed = {6: "Lead dek: Shamos-family/institution/Italian-sandwich claim and the ownership/reputation sentence removed (subtractive, pending editorial approval; content/business_spotlights/revisions/BSP-002.up016.json). Nothing else on the page changed."}
+L = ["# UP-016 page-by-page change report (INTERIM integration proof)", "", "**Interim:** the consolidated Figma handoff (ten-page contact sheet, layout refinements, editable candidates) and the accepted Zory's Donuts wording were NOT received, so refinements for Pages 2-10 and the Page 2 wording are not applied. This proof is the current production state plus the one nonblocked editorial correction. It is not a final-edition proof, not print-ready and not a publication approval.", "",
+     "Method: SHA-256 of each page file is compared with the UP-015 baseline (the page files handed to Figma, built from commit edc079f); pages whose hash differs are pixel-compared (share of pixels differing by more than 40/255).", "",
+     "| Page | Department | File identical to UP-015 baseline | Area changed | Changed region (pt) | Change |", "|---|---|---|---|---|---|"]
+for n, same, pc, bb in rows:
+    L.append(f"| {n} | {names[n]} | {'YES' if same else 'NO'} | {pc:.2f}% | {bb if bb else 'none'} | {changed.get(n, 'No change. Figma refinements pending receipt.' if n not in (1,) else 'None. Page One locked (resampled for the proof only).')} |")
+L += ["", "Page 1 is resampled from 1024x1536 to the 2112x3264 proof size (stretch to fit, as in UP-012A); the Golden Image file is untouched.", "Pages 8-9 are the current styled renders (validators below); Page 2 is unchanged (B2 remains provisional; fog illustration remains a proof crop).", "",
+      "Output files (git-ignored build output, regenerate with tools/build_integration_proof.py): " + ", ".join(f"`{p.name}`" for p in (pdf, GEN / 'issue_001_integration_proof_up016_contact_sheet.jpg')) + f". Proof PDF SHA-256 `{sha(pdf)}`."]
+(OUT / "CHANGE_REPORT.md").write_text("\n".join(L) + "\n"); print("\n".join(L))

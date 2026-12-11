@@ -60,6 +60,9 @@ def inv(name):
 
 
 EDT, LTR, POL, CLS, BSP, CAL = (inv(n) for n in ("editorials", "letters", "polls", "classifieds", "business_spotlights", "community_calendar"))
+# UP-016: versioned copy revisions (originals stay in inventory.json as evidence). Subtractive/pending editorial approval.
+for _rp in sorted((CONTENT / "business_spotlights" / "revisions").glob("*.json")) if (CONTENT / "business_spotlights" / "revisions").exists() else []:
+    _r = json.loads(_rp.read_text(encoding="utf-8")); BSP[_r["id"]] = dict(BSP[_r["id"]], body=_r["body"], revision=_r["revision"])
 AD_LIB = {a["id"]: a for a in json.loads((LIB / "ad_library.json").read_text(encoding="utf-8"))["ads"]}
 
 
@@ -264,7 +267,7 @@ def page6():
     body += stack(352, 808, 210, [(140, adb("portland-pipe-drain")), (140, adb("coastal-byte"))])
     body += bx("green", "READER POLL", poll_html("POL-013"), pp.cloud(24), mx=11)(570, 808, 208, 288)
     ld = lead_head(q["headline"].upper(), "QUALITY SHOP", BROWN, 46) if False else lead_one(q["headline"].upper(), BROWN, 66)
-    dk = dek(e(qs[0] + " " + qs[1]), 214, 44, 12.5)
+    dk = dek(e(" ".join(qs[:2])), 214, 44, 12.5)
     ids = ["BSP-002", "BSP-003", "BSP-001", "EDT-007", "LTR-010", "LTR-002", "LTR-009", "LTR-019", "POL-013"]
     return page("6", "BUSINESS & NEIGHBORHOOD LIFE", BROWN, ["BUSINESS &", "NEIGHBORHOOD LIFE"], ["BUSINESS SPOTLIGHT", "LETTERS"], ld, dk, body,
                 sentences(LTR["LTR-002"]["body"])[-1], ids=ids)

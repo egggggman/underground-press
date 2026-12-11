@@ -614,7 +614,7 @@
  "8": [
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/masthead-p8.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/masthead-p8.svg",
    "alt": "",
    "cls": "abs",
    "x": 22,
@@ -674,7 +674,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/puzzle-tip.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/puzzle-tip.svg",
    "alt": "",
    "cls": "abs",
    "x": 22,
@@ -686,7 +686,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/seagullotine-says.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/seagullotine-says.svg",
    "alt": "",
    "cls": "abs",
    "x": 232,
@@ -746,7 +746,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/scorecard.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/scorecard.svg",
    "alt": "",
    "cls": "abs",
    "x": 524,
@@ -758,7 +758,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/footer-p8.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/footer-p8.svg",
    "alt": "",
    "cls": "abs",
    "x": 22,
@@ -784,7 +784,7 @@
  "9": [
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/masthead-p9.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/masthead-p9.svg",
    "alt": "",
    "cls": "abs",
    "x": 22,
@@ -796,7 +796,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/ad-slot.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/ad-slot.svg",
    "alt": "",
    "cls": "abs",
    "x": 22,
@@ -808,7 +808,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/sewer-cap.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/sewer-cap.svg",
    "alt": "",
    "cls": "abs",
    "x": 510,
@@ -820,7 +820,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/puzzle-bench.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/puzzle-bench.svg",
    "alt": "",
    "cls": "abs",
    "x": 22,
@@ -832,7 +832,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/cipher-corner.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/cipher-corner.svg",
    "alt": "",
    "cls": "abs",
    "x": 510,
@@ -844,7 +844,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/seagullotine-panel.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/seagullotine-panel.svg",
    "alt": "",
    "cls": "abs",
    "x": 22,
@@ -856,7 +856,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/mini-slot.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/mini-slot.svg",
    "alt": "",
    "cls": "abs",
    "x": 510,
@@ -868,7 +868,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/portland-memory.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/portland-memory.svg",
    "alt": "",
    "cls": "abs",
    "x": 22,
@@ -880,7 +880,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/last-solutions.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/last-solutions.svg",
    "alt": "",
    "cls": "abs",
    "x": 510,
@@ -892,7 +892,7 @@
   },
   {
    "tag": "img",
-   "src": "file:///home/claude/underground-press/templates/puzzle-dojo/golden-skin/components/footer-p9.svg",
+   "src": "templates/puzzle-dojo/golden-skin/components/footer-p9.svg",
    "alt": "",
    "cls": "abs",
    "x": 22,

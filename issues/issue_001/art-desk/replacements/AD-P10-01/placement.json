@@ -1,0 +1,26 @@
+{
+ "commission": "AD-P10-01",
+ "page": 10,
+ "seam": "collector frame in templates/newspaper-pages/press_pages_5_10.py",
+ "slot_pt": {
+  "x": 19.5,
+  "y": 283.5,
+  "w": 289,
+  "h": 303
+ },
+ "reserved_file": "replacements/AD-P10-01/v001/cap-002.png",
+ "target_px": [
+  1204,
+  1262
+ ],
+ "intake_mode": "alpha",
+ "clipping": "Continuous No. 002 PORTLAND; transparent cut-out cap about 215 pt inside the frame; fictional maritime/municipal-inspired; No. 001 unchanged; frame text unchanged.",
+ "packet": "issues/issue_001/art-desk/packets/AD-P10-01.md",
+ "existing_art_reference": "issues/issue_001/art-desk/packets/AD-P10-01.existing.jpg",
+ "status": "awaiting approved art; do not generate or substitute",
+ "required_with_candidate": [
+  "note.md with source, tool, date, author",
+  "SHA-256",
+  "editor approval of the art alone (separate from press treatment)"
+ ]
+}

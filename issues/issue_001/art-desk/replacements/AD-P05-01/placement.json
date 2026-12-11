@@ -1,0 +1,26 @@
+{
+ "commission": "AD-P05-01",
+ "page": 5,
+ "seam": "music_scene in templates/newspaper-pages/press_pages_5_10.py",
+ "slot_pt": {
+  "x": 14,
+  "y": 262,
+  "w": 470,
+  "h": 300
+ },
+ "reserved_file": "replacements/AD-P05-01/v001/art.png",
+ "target_px": [
+  1958,
+  1250
+ ],
+ "intake_mode": "slot",
+ "clipping": "Clip to the slot rectangle; no bleed.",
+ "packet": "issues/issue_001/art-desk/packets/AD-P05-01.md",
+ "existing_art_reference": "issues/issue_001/art-desk/packets/AD-P05-01.existing.jpg",
+ "status": "awaiting approved art; do not generate or substitute",
+ "required_with_candidate": [
+  "note.md with source, tool, date, author",
+  "SHA-256",
+  "editor approval of the art alone (separate from press treatment)"
+ ]
+}

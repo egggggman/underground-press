@@ -38,6 +38,8 @@ def load() -> dict:
         if f.is_file():
             for x in json.loads(f.read_text(encoding="utf-8")):
                 inv[x["id"]] = x
+    for r in sorted((ROOT / "content").glob("*/revisions/*.json")):   # UP-016 versioned copy revisions (originals stay in inventory.json)
+        rv = json.loads(r.read_text(encoding="utf-8")); inv[rv["id"]] = dict(inv[rv["id"]], body=rv["body"])
     return inv
 
 

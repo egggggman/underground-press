@@ -1,0 +1,26 @@
+{
+ "commission": "AD-P09-01",
+ "page": 9,
+ "seam": "seagullotine-panel.svg via templates/puzzle-dojo/styled-v1/build_html.py",
+ "slot_pt": {
+  "x": 22,
+  "y": 676,
+  "w": 476,
+  "h": 248
+ },
+ "reserved_file": "replacements/AD-P09-01/v001/source_raster.png",
+ "target_px": [
+  1536,
+  1024
+ ],
+ "intake_mode": "exact",
+ "clipping": "Edit the 1536x1024 source at native geometry; the panel clips it; do not distort aspect. Corrections per D-013: three NYC signs, fictional Portland utility-tunnel map, keep 'Mystery Chamber'. Preserve composition and character identity.",
+ "packet": "issues/issue_001/art-desk/packets/AD-P09-01.md",
+ "existing_art_reference": "issues/issue_001/art-desk/packets/AD-P09-01.existing.jpg",
+ "status": "awaiting approved art; do not generate or substitute",
+ "required_with_candidate": [
+  "note.md with source, tool, date, author",
+  "SHA-256",
+  "editor approval of the art alone (separate from press treatment)"
+ ]
+}

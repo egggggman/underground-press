@@ -49,7 +49,7 @@ def main():
                 it["crop"] = name
             out[n] = items
         b.close()
-    (ROOT / "issues/issue_001/art-desk/scan.json").write_text(json.dumps(out, indent=1))
+    (ROOT / "issues/issue_001/art-desk/scan.json").write_text(json.dumps(out, indent=1).replace(ROOT.as_uri() + "/", ""))
     for n, items in out.items():
         print(n, len(items))
         for it in items:
