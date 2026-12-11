@@ -21,6 +21,13 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ROOT / "issues/issue_001/production/pages-5-10"
 
 
+_P = json.loads((ROOT / "issues/issue_001/production/up-018/revisions/polls.up018.json").read_text(encoding="utf-8"))
+UP18_POLL = [_P["instruction"], _P["drop_box"], _P["disclaimer"]]
+
+
+_CAL = json.loads((ROOT / "issues/issue_001/production/up-018/revisions/calendar.up018.json").read_text(encoding="utf-8"))["entries"]
+
+
 def norm(s: str) -> str:
     s = html.unescape(re.sub(r"<[^>]+>", " ", s))
     s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
@@ -52,9 +59,9 @@ def required(item: dict, page_html: str) -> list[str]:
     if i.startswith("BSP"):
         return [item["headline"], *sentences(item["body"])[:2]]
     if i.startswith("CAL"):
-        return [item["title"]]
+        return [item["title"], *_CAL[i].values()]
     if i.startswith("POL"):
-        return [item["prompt"], *item["options"], item["method"], item["disclaimer"]]
+        return [item["prompt"], *item["options"], *UP18_POLL]   # UP-018: shared instruction/drop box/disclaimer replace the original method/disclaimer
     if i.startswith("CLS"):
         return [item["copy"]] + ([item["contact"]] if norm(item["contact"]) in page_html else [])
     out = sentences(item["body"])  # sentence by sentence: a lead may be split into dek and body zones

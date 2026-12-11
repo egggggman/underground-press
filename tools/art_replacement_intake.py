@@ -89,7 +89,14 @@ def recovered(s):
     if not r: return None
     f = ROOT / r["path"]
     ok = f.exists() and sha(f) == r["sha256"]
-    return f"{s['id']} | `{r['path']}` | {r['px'][0]}x{r['px'][1]} | `{r['sha256'][:16]}…` | {'SHA-256 verified' if ok else 'MISSING OR CHANGED'} | {r['first_committed']} | {r['status']}"
+    ap = RP / s["id"] / "source_approval.json"      # UP-018: art-only approval bound to the recovered source checksum
+    state = r["status"]
+    if ap.exists():
+        a = json.loads(ap.read_text())
+        good = (ok and a.get("sha256") == r["sha256"] and a.get("art_approved") is True and a.get("scope") == "art-only"
+                and not any(a.get(k) for k in ("press_approved", "print_approved", "publication_approved")))
+        state = ("ART-ONLY APPROVED by " + a.get("approved_by", "?") + " on " + a.get("approved_on", "?") + "; authorship/tool/date UNKNOWN; print suitability subject to physical proof") if good else "SOURCE APPROVAL INVALID"
+    return f"{s['id']} | `{r['path']}` | {r['px'][0]}x{r['px'][1]} | `{r['sha256'][:16]}…` | {'SHA-256 verified' if ok else 'MISSING OR CHANGED'} | {r['first_committed']} | {state}"
 
 
 def main():
@@ -110,7 +117,7 @@ def main():
          "| Commission | Page | Slot pt (x,y,w,h) | Reserved file | Target px | State | Detail |", "|---|---|---|---|---|---|---|"]
     for s, r in rows: L.append(f"| {s['id']} | {s['page']} | {','.join(str(v) for v in s['slot_pt'])} | replacements/{s['id']}/v001/{s['file']} | {s['target_px'][0]}x{s['target_px'][1]} | {r['state']} | {r['detail']} |")
     rec = [x for x in (recovered(s) for s in SLOTS) if x]
-    if rec: L += ["", "## Recovered source assets (retained, not approved)", "", "| Commission | Path | Pixels | SHA-256 | Check | Provenance | Status |", "|---|---|---|---|---|---|---|"] + [f"| {x} |" for x in rec]
+    if rec: L += ["", "## Recovered source assets", "", "| Commission | Path | Pixels | SHA-256 | Check | Provenance | Status |", "|---|---|---|---|---|---|---|"] + [f"| {x} |" for x in rec]
     (RP / "STATUS.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
     return 0
 

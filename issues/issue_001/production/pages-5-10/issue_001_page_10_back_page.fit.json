@@ -5,18 +5,11 @@
   "LTR-012",
   "LTR-008",
   "LTR-006",
-  "POL-001",
-  "POL-003",
-  "POL-008",
-  "CAL-044",
-  "CAL-046",
-  "CAL-049",
-  "CAL-020",
-  "LTR-008"
+  "POL-008"
  ],
  "metrics": {
-  "modules": 15,
-  "occupancy": 0.914,
+  "modules": 14,
+  "occupancy": 0.907,
   "type_scales": 9
  },
  "fit": [
@@ -28,13 +21,7 @@
   },
   {
    "t": "COLLECTOR",
-   "size": 12,
-   "fill": 1,
-   "over": false
-  },
-  {
-   "t": "NEXT ISSUE",
-   "size": 12,
+   "size": 13,
    "fill": 1,
    "over": false
   },
@@ -45,14 +32,8 @@
    "over": false
   },
   {
-   "t": "THE READER POLLS",
-   "size": 11,
-   "fill": 1,
-   "over": false
-  },
-  {
-   "t": "COMMUNITY CALENDAR",
-   "size": 11.5,
+   "t": "THE READER POLL",
+   "size": 12,
    "fill": 1,
    "over": false
   },

@@ -1,0 +1,71 @@
+{
+ "page": "1-candidate",
+ "version": "v001",
+ "metrics": {
+  "modules": 21,
+  "occupancy": 0.906,
+  "type_scales": 11
+ },
+ "fit": [
+  {
+   "t": "TODAY",
+   "size": 11,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "TRANSIT WATCH",
+   "size": 8.73578,
+   "fill": 1.01,
+   "over": false
+  },
+  {
+   "t": "PRESS STATUS",
+   "size": 12,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 16,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 11.1375,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "WHAT WE KNOW / WHAT WE DO NOT",
+   "size": 11.5,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "INSIDE THIS ISSUE",
+   "size": 8.73833,
+   "fill": 1.01,
+   "over": false
+  },
+  {
+   "t": "PUZZLE DOJO",
+   "size": 11.5,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "READER POLLS",
+   "size": 11,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "TINY ADS. BIG CITY.",
+   "size": 12,
+   "fill": 1,
+   "over": false
+  }
+ ]
+}

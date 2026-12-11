@@ -1,0 +1,91 @@
+{
+ "revision": "UP-018-cal-r1",
+ "status": "PROPOSED editorial wording - awaiting editor approval; relative in-world scheduling, no real-world schedules",
+ "locations_source": "Established fictional Page 2 canon: green-lamp community room, volunteer repair table, press drop workbench, Harbor Steps notice board",
+ "originals": "content/community_calendar/inventory.json unchanged (placeholders preserved)",
+ "entries": {
+  "CAL-001": {
+   "when": "Saturday, one bell before noon",
+   "where": "Green-lamp community room"
+  },
+  "CAL-002": {
+   "when": "Tuesday, after the evening bell",
+   "where": "Volunteer repair table, green-lamp community room"
+  },
+  "CAL-011": {
+   "when": "Thursday, two bells after noon",
+   "where": "Green-lamp community room"
+  },
+  "CAL-020": {
+   "when": "First day of the week, morning bell",
+   "where": "Harbor Steps notice board"
+  },
+  "CAL-046": {
+   "when": "Wednesday, at lamp-lighting",
+   "where": "Harbor Steps notice board"
+  },
+  "CAL-014": {
+   "when": "Wednesday, after the evening bell",
+   "where": "Green-lamp community room"
+  },
+  "CAL-017": {
+   "when": "Friday, after the evening bell",
+   "where": "Press drop workbench"
+  },
+  "CAL-010": {
+   "when": "Saturday, one bell after noon",
+   "where": "Green-lamp community room"
+  },
+  "CAL-032": {
+   "when": "Sunday, two bells after noon",
+   "where": "Press drop workbench"
+  },
+  "CAL-038": {
+   "when": "Thursday, after the evening bell",
+   "where": "Green-lamp community room"
+  },
+  "CAL-050": {
+   "when": "Saturday, at closing time",
+   "where": "Green-lamp community room"
+  }
+ },
+ "page_assignment": {
+  "7_principal_community_calendar": [
+   "CAL-001",
+   "CAL-002",
+   "CAL-011",
+   "CAL-020"
+  ],
+  "5_arts_listings": [
+   "CAL-050(lead)",
+   "CAL-014",
+   "CAL-017",
+   "CAL-010",
+   "CAL-032",
+   "CAL-038"
+  ],
+  "2_retained_unchanged": [
+   "CAL-030",
+   "CAL-007",
+   "CAL-018",
+   "CAL-009"
+  ],
+  "10_removed": [
+   "CAL-044",
+   "CAL-046",
+   "CAL-049",
+   "(CAL-020 moved to p7)"
+  ]
+ },
+ "page2_review": {
+  "CAL-030": "retain: city-beat fog-safety follow-up, unique",
+  "CAL-007": "retain: storm-drain cleanup tied to Page 2 reporting, unique",
+  "CAL-018": "retain: lantern repair, neighborhood-specific, no duplicate elsewhere",
+  "CAL-009": "retain: local history listening hour, distinct"
+ },
+ "removed_from_print": {
+  "CAL-044": "Lost-and-found amnesty (Page 10) - redundant, overlaps Page 7 classified Lost & Found",
+  "CAL-049": "Community calendar planning (Page 10) - self-referential, redundant",
+  "CAL-046": "Porch-light check (Page 10) - dropped for Page 7 space; inventory and revision preserved"
+ }
+}

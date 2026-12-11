@@ -78,3 +78,7 @@ PR #38 stays draft/unmerged; no publication or print approval.
 ## D-014 — UP-016C Figma integration closed (HQ directive, 2026-12-10)
 
 Figma design integration is **complete**: the native `.fig` was decoded (UP-016B) and the only accepted design deltas not already in production — Page 8–9 lower masthead rule `#8C2118` and footer strip `#143F2C` — are applied through `templates/puzzle-dojo/styled-v1/build_decor_up016c.py`. GitHub production sources are the sole authoritative implementation foundation; Figma is an archived visual-design reference (`issues/issue_001/figma-archive/`). Native-file reading is preserved in [FIGMA_NATIVE_RECOVERY.md](FIGMA_NATIVE_RECOVERY.md). Remaining work is tracked in `issues/issue_001/production/up-016c/PRODUCTION_REGISTER.md`. Not print approval, not publication approval; PR #38 stays draft.
+
+## D-015 — UP-018 editorial closure (HQ directive, 2026-12-10)
+
+HQ decisions on ER-01..ER-16 are recorded in `issues/issue_001/production/up-018/editorial_decisions.json` with separate fields for HQ decision, implementation, verification and creative status. Recording a decision does not resolve it. The Golden Image remains permanently locked; a separate Portland Front Page candidate needs HQ visual approval. Issue 001 / First Edition / 50¢ / no printed date. Quality Shop quotation (LTR-010) stays on hold and publication is blocked while unresolved. PR #38 stays draft; no merge, print approval or publication authorization.
