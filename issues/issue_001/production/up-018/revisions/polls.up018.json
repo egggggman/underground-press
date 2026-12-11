@@ -1,0 +1,29 @@
+{
+ "revision": "UP-018-poll-r1",
+ "status": "PROPOSED editorial wording - awaiting editor approval",
+ "retained": [
+  "POL-010",
+  "POL-012",
+  "POL-013",
+  "POL-017",
+  "POL-008"
+ ],
+ "dropped_from_print": {
+  "POL-001": "generic duplicate on Page 10 (inventory preserved)",
+  "POL-003": "generic duplicate on Page 10 (inventory preserved)"
+ },
+ "rationale": {
+  "POL-010": "Page 4 opinion page; one poll tied to the editorial board",
+  "POL-012": "Page 5 arts: sound/music theme",
+  "POL-013": "Page 6 business/counter life",
+  "POL-017": "Page 7 classifieds: reads the page it sits on",
+  "POL-008": "Page 10 back page: closing community poll, ties to underground/basement canon"
+ },
+ "instruction": "Mark one choice and leave your ballot at the designated drop box before the next issue.",
+ "drop_box": "Drop box: green-lamp community room.",
+ "response_window": "Before the next issue (one shared window for all retained polls).",
+ "disclaimer": "Informal reader poll. Unofficial and nonbinding.",
+ "no_results_invented": true,
+ "write_ins_kept": true,
+ "originals": "content/polls/inventory.json unchanged (response_window/method/disclaimer originals preserved)"
+}

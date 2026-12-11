@@ -1,0 +1,249 @@
+{
+ "version": 1,
+ "directive": "UP-018",
+ "foundation": "91bf82f79d94c4fe65722becaa35cb174fb44167",
+ "recorded_on": "2026-12-10",
+ "note": "Recording a decision does not resolve the item. Four separate status fields are kept per decision: hq_decision, implementation_status, verification_status, creative_status.",
+ "decisions": [
+  {
+   "id": "ER-01",
+   "title": "Locked Page One carries non-Portland text (canon discrepancy)",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Build a separate Portland-canon Front Page candidate; Golden Image stays permanently locked (UP-018 sec.2).",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented-as-candidate (v001)",
+   "verification_status": "HQ visual approval required before promotion",
+   "creative_status": "candidate copy is proposed material",
+   "notes": "Candidate at production/page-1-portland/v001; authoritative proof keeps the locked Golden Image.",
+   "resolved": false
+  },
+  {
+   "id": "ER-02",
+   "title": "Page 2 sentence points readers to Page One details",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Keep the Page 2 'Page One' reference only if the new Front Page carries the referenced reporting.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "dependent: retained only in candidate proof pairing",
+   "verification_status": "open: depends on HQ approval of candidate",
+   "creative_status": "n/a",
+   "notes": "Page 2 copy untouched. Supported only if the candidate is promoted; otherwise apply revisions/PAGE2.CONTINGENT.md (reference Page 3).",
+   "resolved": false
+  },
+  {
+   "id": "ER-03",
+   "title": "Page One index and page references do not match the production page map",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Front Page index must match the real ten-page map.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented-as-candidate",
+   "verification_status": "verified by validate_page1_candidate",
+   "creative_status": "n/a",
+   "notes": "Index: 2 City Beat, 3 Crime & Neighborhood Watch, 4 Editorial & Opinion, 5 Arts, 6 Business & Neighborhood Life, 7 Community & Classifieds, 8-9 Puzzle Dojo, 10 Back Page.",
+   "resolved": "implemented-pending-review"
+  },
+  {
+   "id": "ER-04",
+   "title": "Issue date, price, volume and edition",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Issue 001, First Edition, 50 cents, no printed calendar date.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented-as-candidate",
+   "verification_status": "n/a",
+   "creative_status": "n/a",
+   "notes": "Candidate prints no date; locked Golden Image still prints its historical date and is unchanged.",
+   "resolved": "implemented-pending-review"
+  },
+  {
+   "id": "ER-05",
+   "title": "Calendar entries with unfilled schedules (13 GAP entries) and Page 2's editor-written schedules",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Page 7 principal Community Calendar; Page 5 arts listings; remove Page 10 calendar; keep distinct Page 2 items; drop GAP tags.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented (revision rev1)",
+   "verification_status": "schedule/location wording is proposed editorial text awaiting editor approval",
+   "creative_status": "relative schedules proposed",
+   "notes": "Revisions in content/calendar/revisions/*.up018.json; originals untouched.",
+   "resolved": "implemented-pending-review"
+  },
+  {
+   "id": "ER-06",
+   "title": "Repeated tentative schedules (Pages 5, 7, 10)",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Remove printed GAP tags and unconfirmed schedule placeholders; relative scheduling at established fictional locations.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented (revision rev1)",
+   "verification_status": "same as ER-05",
+   "creative_status": "relative schedules proposed",
+   "notes": "No real-world event schedules invented.",
+   "resolved": "implemented-pending-review"
+  },
+  {
+   "id": "ER-07",
+   "title": "Poll response windows and the unlisted drop boxes",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Reduce polls to a meaningful selection; shared fictional drop box and one response window.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented (5 retained: POL-010, 012, 013, 017, 008)",
+   "verification_status": "drop-box/window wording is proposed",
+   "creative_status": "n/a",
+   "notes": "POL-001 and POL-003 not printed (inventory untouched).",
+   "resolved": "implemented-pending-review"
+  },
+  {
+   "id": "ER-08",
+   "title": "Poll instruction voice and disclaimers",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Instruction 'Mark one choice and leave your ballot at the designated drop box before the next issue.'; disclaimer 'Informal reader poll. Unofficial and nonbinding.'",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented (poll revisions)",
+   "verification_status": "n/a",
+   "creative_status": "n/a",
+   "notes": "No counts or results invented; write-ins kept.",
+   "resolved": "implemented-pending-review"
+  },
+  {
+   "id": "ER-09",
+   "title": "Page 10 next-issue box and cap lore note",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Back Page: remove redundant calendar and next-issue placeholders; no Issue 002 promise; in-world lore note for Cap No. 002; reserve collector space.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented",
+   "verification_status": "lore note is proposed copy",
+   "creative_status": "lore note proposed",
+   "notes": "No Issue 002 date, price or lead printed.",
+   "resolved": "implemented-pending-review"
+  },
+  {
+   "id": "ER-10",
+   "title": "Unsupported quotation: Page 6 caption naming Quality Shop (LTR-010, D. K.)",
+   "hq_decision": {
+    "status": "hold-maintained",
+    "text": "Quotation stays on historical-verification hold; do not fabricate or silently change; publication blocked while unresolved.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "NOT changed (printed text preserved)",
+   "verification_status": "UNRESOLVED - see up-018/LTR-010_VERIFICATION.md",
+   "creative_status": "safe alternative proposed for HQ only",
+   "notes": "Publication remains BLOCKED.",
+   "resolved": false
+  },
+  {
+   "id": "ER-11",
+   "title": "Reader letters and anonymous sources (in-world fiction)",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Letters, anonymous sources, neighborhood reporting may be treated as fictional in-world; record provenance; review exceptions individually.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented as provenance overlay",
+   "verification_status": "exceptions LTR-009 (Great Lost Bear), LTR-010 (Quality Shop) flagged",
+   "creative_status": "n/a",
+   "notes": "content/letters/provenance.up018.json; inventory.json untouched.",
+   "resolved": "implemented-pending-review"
+  },
+  {
+   "id": "ER-12",
+   "title": "Collector (Sewer Cap) numbering: three sources disagree",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Page 9 Cap No. 001 (existing art); Page 10 Cap No. 002 (new maritime/municipal fictional design); Tony's Pizza cap not numbered; numbering continues.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "implemented (labels, captions, briefs, inventory); No.002 art NOT produced",
+   "verification_status": "art pending Art Desk AD-P10-01",
+   "creative_status": "n/a",
+   "notes": "Page 10 shows a labelled placeholder, never the No. 001 art as No. 002.",
+   "resolved": false
+  },
+  {
+   "id": "ER-13",
+   "title": "Page 2 fog illustration: approve, accept resolution, or replace",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Accept city-beat-fog-lead-study-v1.png as intended Page 2 art at existing placement (~221 ppi); art-only; authorship/tool/date UNKNOWN.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "approval recorded (art-only, checksum-bound)",
+   "verification_status": "print suitability subject to physical proof",
+   "creative_status": "n/a",
+   "notes": "SHA-256 0b9c9fd7d9065b4c6154752b3814284d3741481ce0b64d0b3977af46d45f8b32. No upscale or regeneration.",
+   "resolved": false
+  },
+  {
+   "id": "ER-14",
+   "title": "Real businesses named in printed copy (Great Lost Bear, Crust Bucket, Quality Shop, Tony's Donuts/Zory's)",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Replace unsupported real-business features with clearly fictional Portland-inspired establishments; prioritise Great Lost Bear (BSP-003) and LTR-009.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "PROPOSALS prepared, NOT applied to pages",
+   "verification_status": "needs HQ naming approval",
+   "creative_status": "proposed names and copy",
+   "notes": "Does not override the ER-10 hold. Approved ads untouched.",
+   "resolved": false
+  },
+  {
+   "id": "ER-15",
+   "title": "Page 5 has no arts lead (content gap)",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Commission an original fictional arts feature for Page 5 from the Closing-Time Singalong concept.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "PROPOSAL prepared, NOT applied to pages",
+   "verification_status": "needs editorial approval",
+   "creative_status": "proposed copy",
+   "notes": "Coordinated with AD-P05-01.",
+   "resolved": false
+  },
+  {
+   "id": "ER-16",
+   "title": "Vector placeholder art awaiting commissions",
+   "hq_decision": {
+    "status": "approved",
+    "text": "Maintain the six commissions; update briefs only where required.",
+    "source": "UP-018 directive",
+    "date": "2026-12-10"
+   },
+   "implementation_status": "briefs updated (AD-P10-01, AD-P09-01 cap labelling)",
+   "verification_status": "checksum-bound approvals unchanged",
+   "creative_status": "n/a",
+   "notes": "Placement geometry and intake paths preserved.",
+   "resolved": false
+  }
+ ]
+}

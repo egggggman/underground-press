@@ -14,6 +14,7 @@ from html import escape
 
 import press_pages as P
 import press_props as pp
+import up018 as U
 from press_pages import INK, RED, GREEN, PAPER, BOX, MUSTARD
 
 SELECTION = P.PROD / "editorial/SELECTION.json"
@@ -61,11 +62,11 @@ EXTRA_CSS = """
 .ltr{break-inside:avoid;margin:0 0 9pt}
 .ltr b{font-family:'PT Sans Narrow',sans-serif;font-size:11.4pt;letter-spacing:.2pt;display:block}
 .ltr i{display:block;text-align:right;font-size:9.6pt}
-.ballot .q{font-family:'PT Sans Narrow',sans-serif;font-weight:bold;font-size:19pt;line-height:1.1;margin:4pt 0 12pt}
-.ballot .opt{display:flex;align-items:center;gap:9pt;font-family:'Bebas Neue',sans-serif;font-size:18pt;letter-spacing:1.2pt;margin:0 0 9pt}
+.ballot .q{font-family:'PT Sans Narrow',sans-serif;font-weight:bold;font-size:19pt;line-height:1.1;margin:3pt 0 8pt}
+.ballot .opt{display:flex;align-items:center;gap:9pt;font-family:'Bebas Neue',sans-serif;font-size:18pt;letter-spacing:1.2pt;margin:0 0 6pt}
 .ballot .sq{width:15pt;height:15pt;border:2pt solid %(ink)s;background:#fffaf0;flex:none}
 .ballot .wl{flex:1;border-bottom:1.2pt solid %(ink)s;height:13pt}
-.ballot .fine{font-style:italic;font-size:9.4pt;line-height:1.25;margin:9pt 0 0;border-top:1pt dashed rgba(23,24,18,.6);padding-top:6pt}
+.ballot .fine{font-style:italic;font-size:9.4pt;line-height:1.25;margin:6pt 0 0;border-top:1pt dashed rgba(23,24,18,.6);padding-top:4pt}
 .cut{border:2pt dashed %(ink)s !important}
 """
 
@@ -151,7 +152,7 @@ def page4(data: dict) -> str:
     opts = "".join(f"<div class='opt'><span class='sq'></span>{escape(o.upper())}"
                    + ("<span class='wl'></span>" if "write-in" in o else "") + "</div>" for o in poll["options"])
     ballot = (f"<div class='ballot'><p class='q'>{escape(poll['prompt'])}</p>{opts}"
-              f"<p class='fine'>{escape(poll['method'])} {escape(poll['disclaimer'])}</p></div>")
+              f"<p class='fine'>{escape(U.POLL['instruction'])} {escape(U.POLL['drop_box'])} {escape(U.POLL['disclaimer'])}</p></div>")
     body += P.box(522, 814, 256, 278, "green cut", "READER POLL", ballot, pp.bell(18))
 
     disc = inv[sel["discovery_from"]]

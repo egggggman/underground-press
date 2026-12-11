@@ -1,0 +1,21 @@
+Editorial inventory generator verified 10 collections.
+{
+  "counts": {
+    "classifieds": 50,
+    "advertisements": 20,
+    "letters": 20,
+    "corrections": 15,
+    "community_calendar": 50,
+    "weather": 30,
+    "polls": 20,
+    "transit_watch": 30,
+    "business_spotlights": 4,
+    "editorials": 10
+  },
+  "total": 249,
+  "unique_ids": 249,
+  "errors": []
+}
+Puzzle Dojo validation passed: 19 zones, 19 linked assets, 5 immutable puzzle sources. Golden skin: 20 zones (1 added), 20 assets.
+Parsed 65 JSON files and 104 SVG/XML files.
+Repository validation passed.

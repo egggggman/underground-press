@@ -1,0 +1,140 @@
+{
+ "_comment": "HQ fill template. Supply only values HQ approves; nothing is inferred. Applied later through versioned revision files.",
+ "issue_date": null,
+ "issue_price": null,
+ "edition_line": null,
+ "drop_box_list": [],
+ "calendar": {
+  "CAL-010": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-014": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-017": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-032": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-038": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-050": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-001": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-002": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-011": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-020": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-044": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-046": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  },
+  "CAL-049": {
+   "day": null,
+   "date": null,
+   "time": null,
+   "place": null,
+   "keep": null
+  }
+ },
+ "polls": {
+  "POL-010": {
+   "response_window": null,
+   "keep": null
+  },
+  "POL-012": {
+   "response_window": null,
+   "keep": null
+  },
+  "POL-013": {
+   "response_window": null,
+   "keep": null
+  },
+  "POL-017": {
+   "response_window": null,
+   "keep": null
+  },
+  "POL-001": {
+   "response_window": null,
+   "keep": null
+  },
+  "POL-003": {
+   "response_window": null,
+   "keep": null
+  },
+  "POL-008": {
+   "response_window": null,
+   "keep": null
+  }
+ },
+ "poll_instruction_line": null,
+ "poll_disclaimer_addition": null,
+ "next_issue": {
+  "drops": null,
+  "lead_teaser": null,
+  "price": null,
+  "remove_box": null
+ },
+ "cap_lore_note": null,
+ "page6_caption": null
+}

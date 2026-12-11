@@ -20,12 +20,13 @@
   "CAL-001",
   "CAL-002",
   "CAL-011",
+  "CAL-020",
   "POL-017"
  ],
  "metrics": {
   "modules": 21,
   "occupancy": 0.915,
-  "type_scales": 10
+  "type_scales": 9
  },
  "fit": [
   {
@@ -78,14 +79,14 @@
   },
   {
    "t": "COMMUNITY CALENDAR",
-   "size": 11,
+   "size": 9.63747,
    "fill": 1,
    "over": false
   },
   {
    "t": "THIS WEEK",
-   "size": 8.97069,
-   "fill": 1.01,
+   "size": 8.42999,
+   "fill": 1,
    "over": false
   }
  ]

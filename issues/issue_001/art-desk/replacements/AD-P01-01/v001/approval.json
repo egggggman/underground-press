@@ -1,0 +1,13 @@
+{
+ "commission": "AD-P01-01",
+ "version": "v001",
+ "file": "art.png",
+ "sha256": "528db3762eadef40d3c3f36a1941057610038f00b3db72b54646d9eb391d9c54",
+ "art_approved": true,
+ "scope": "art-only",
+ "approved_by": "HQ (relayed by the user; AD-P01-01 HQ Art Acceptance)",
+ "approved_on": "2026-12-10",
+ "accepted_deviations": ["absence of ambiguous shadow figures accepted as a deliberate creative deviation", "additional maritime environmental details accepted", "ChatGPT ImageGen provenance accepted (see note.md)"],
+ "intake_commit": "8fabd6a2bfb4770c64e58c5cfbf82577bed303f9",
+ "not_approved": "press treatment, print and publication are NOT approved by this record"
+}

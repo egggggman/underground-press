@@ -1,0 +1,16 @@
+{
+ "revision": "UP-018-p10-r1",
+ "status": "PROPOSED copy",
+ "cap_no": "002",
+ "cap_no_001": "Page 9 existing approved art (unchanged)",
+ "tab": "NO. 002",
+ "file_head": "#002 \u2014 PORTLAND HARBOR (working title).",
+ "lore": "In-world collectible: a fictional maritime-and-municipal cover, drawn from invented harbor lore. It is not a record of any real utility cover. Numbering continues from No. 001.",
+ "placeholder_label": "ART DESK COMMISSION AD-P10-01 \u2014 No. 002 ARTWORK PENDING",
+ "removed": [
+  "COMMUNITY CALENDAR box (CAL-044/046/020/049)",
+  "NEXT ISSUE box (date/lead/price placeholders)",
+  "POL-001, POL-003"
+ ],
+ "reserved": "Space reserved for the collector feature and any approved next-issue material (no Issue 002 date, price or lead promised)."
+}

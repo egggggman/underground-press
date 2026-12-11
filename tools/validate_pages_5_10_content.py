@@ -21,6 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ROOT / "issues/issue_001/production/pages-5-10"
 
 
+_P = json.loads((ROOT / "issues/issue_001/production/up-018/revisions/polls.up018.json").read_text(encoding="utf-8"))
+UP18_POLL = [_P["instruction"], _P["drop_box"], _P["disclaimer"]]
+
+
+sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
+import up018 as _U   # merged UP-018 + UP-019 calendar/poll revisions (single source of truth)
+_CAL = _U.CAL
+
+
 def norm(s: str) -> str:
     s = html.unescape(re.sub(r"<[^>]+>", " ", s))
     s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
@@ -38,6 +47,8 @@ def load() -> dict:
         if f.is_file():
             for x in json.loads(f.read_text(encoding="utf-8")):
                 inv[x["id"]] = x
+    for r in sorted((ROOT / "content").glob("*/revisions/*.json")):   # UP-016 versioned copy revisions (originals stay in inventory.json)
+        rv = json.loads(r.read_text(encoding="utf-8")); inv[rv["id"]] = dict(inv[rv["id"]], **{k: rv[k] for k in ("body", "headline", "byline", "related_business", "dek") if k in rv})
     return inv
 
 
@@ -50,9 +61,9 @@ def required(item: dict, page_html: str) -> list[str]:
     if i.startswith("BSP"):
         return [item["headline"], *sentences(item["body"])[:2]]
     if i.startswith("CAL"):
-        return [item["title"]]
+        return [item["title"], *_CAL[i].values()]
     if i.startswith("POL"):
-        return [item["prompt"], *item["options"], item["method"], item["disclaimer"]]
+        return [item["prompt"], *item["options"], *UP18_POLL]   # UP-018: shared instruction/drop box/disclaimer replace the original method/disclaimer
     if i.startswith("CLS"):
         return [item["copy"]] + ([item["contact"]] if norm(item["contact"]) in page_html else [])
     out = sentences(item["body"])  # sentence by sentence: a lead may be split into dek and body zones

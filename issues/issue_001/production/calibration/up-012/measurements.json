@@ -1,0 +1,319 @@
+{
+ "GOLDEN (Page One)": {
+  "name": "GOLDEN (Page One)",
+  "size": [
+   1009,
+   1514
+  ],
+  "paper_rgb_mean": [
+   214.9,
+   192.7,
+   162.2
+  ],
+  "paper_rgb_p5_p95": [
+   [
+    202.0,
+    175.0,
+    141.0
+   ],
+   [
+    225.0,
+    207.0,
+    180.0
+   ]
+  ],
+  "paper_lum_std_total": 9.44,
+  "grain_hp_std": 5.99,
+  "tonal_mottle_std": 7.21,
+  "tonal_mottle_range": [
+   175.9,
+   206.1
+  ],
+  "edge_vs_center_lum": [
+   192.9,
+   198.6
+  ],
+  "lum_percentiles_1_5_50_95": [
+   0.0,
+   5.2,
+   167.2,
+   212.1
+  ],
+  "darkest2pct_rgb": [
+   0.1,
+   0.0,
+   0.2
+  ],
+  "pct_pixels_lum_lt_40": 29.48,
+  "strong_edge_grad_p99": 862.7,
+  "ink_dropout_frac_in_dark": 0.0,
+  "paper_saturation": 0.246,
+  "margin_strip": {
+   "rgb": [
+    211.4,
+    188.4,
+    158.1
+   ],
+   "grain_hp_std": 6.88,
+   "mottle_lf_std": 17.04
+  }
+ },
+ "A_current": {
+  "name": "A_current",
+  "size": [
+   1009,
+   1559
+  ],
+  "paper_rgb_mean": [
+   215.1,
+   196.3,
+   150.0
+  ],
+  "paper_rgb_p5_p95": [
+   [
+    204.0,
+    184.0,
+    137.0
+   ],
+   [
+    225.0,
+    209.0,
+    167.0
+   ]
+  ],
+  "paper_lum_std_total": 6.6,
+  "grain_hp_std": 2.85,
+  "tonal_mottle_std": 6.19,
+  "tonal_mottle_range": [
+   184.5,
+   208.2
+  ],
+  "edge_vs_center_lum": [
+   187.6,
+   197.1
+  ],
+  "lum_percentiles_1_5_50_95": [
+   11.9,
+   22.1,
+   184.6,
+   210.1
+  ],
+  "darkest2pct_rgb": [
+   9.7,
+   11.5,
+   9.5
+  ],
+  "pct_pixels_lum_lt_40": 11.25,
+  "strong_edge_grad_p99": 743.0,
+  "ink_dropout_frac_in_dark": 0.0,
+  "paper_saturation": 0.303,
+  "margin_strip": {
+   "rgb": [
+    199.7,
+    178.9,
+    131.7
+   ],
+   "grain_hp_std": 9.69,
+   "mottle_lf_std": 16.73
+  }
+ },
+ "B_restrained": {
+  "name": "B_restrained",
+  "size": [
+   1009,
+   1559
+  ],
+  "paper_rgb_mean": [
+   218.7,
+   197.7,
+   160.4
+  ],
+  "paper_rgb_p5_p95": [
+   [
+    207.0,
+    185.0,
+    145.0
+   ],
+   [
+    231.0,
+    212.0,
+    180.0
+   ]
+  ],
+  "paper_lum_std_total": 8.04,
+  "grain_hp_std": 5.51,
+  "tonal_mottle_std": 5.22,
+  "tonal_mottle_range": [
+   190.5,
+   212.4
+  ],
+  "edge_vs_center_lum": [
+   193.1,
+   199.0
+  ],
+  "lum_percentiles_1_5_50_95": [
+   7.7,
+   18.9,
+   186.0,
+   215.0
+  ],
+  "darkest2pct_rgb": [
+   6.3,
+   7.8,
+   6.6
+  ],
+  "pct_pixels_lum_lt_40": 11.39,
+  "strong_edge_grad_p99": 732.5,
+  "ink_dropout_frac_in_dark": 0.0,
+  "paper_saturation": 0.267,
+  "margin_strip": {
+   "rgb": [
+    204.9,
+    181.4,
+    141.1
+   ],
+   "grain_hp_std": 11.08,
+   "mottle_lf_std": 18.44
+  }
+ },
+ "B2_revised": {
+  "name": "B2_revised",
+  "size": [
+   1009,
+   1559
+  ],
+  "paper_rgb_mean": [
+   215.4,
+   193.6,
+   162.2
+  ],
+  "paper_rgb_p5_p95": [
+   [
+    204.0,
+    181.0,
+    147.0
+   ],
+   [
+    228.0,
+    207.0,
+    182.0
+   ]
+  ],
+  "paper_lum_std_total": 7.94,
+  "grain_hp_std": 5.42,
+  "tonal_mottle_std": 5.18,
+  "tonal_mottle_range": [
+   187.3,
+   209.0
+  ],
+  "edge_vs_center_lum": [
+   189.9,
+   195.8
+  ],
+  "lum_percentiles_1_5_50_95": [
+   7.4,
+   18.4,
+   183.0,
+   211.7
+  ],
+  "darkest2pct_rgb": [
+   6.2,
+   7.6,
+   6.8
+  ],
+  "pct_pixels_lum_lt_40": 11.57,
+  "strong_edge_grad_p99": 722.0,
+  "ink_dropout_frac_in_dark": 0.0,
+  "paper_saturation": 0.248,
+  "margin_strip": {
+   "rgb": [
+    201.7,
+    177.6,
+    142.8
+   ],
+   "grain_hp_std": 10.91,
+   "mottle_lf_std": 18.15
+  }
+ },
+ "C_stronger": {
+  "name": "C_stronger",
+  "size": [
+   1009,
+   1559
+  ],
+  "paper_rgb_mean": [
+   221.2,
+   198.8,
+   166.3
+  ],
+  "paper_rgb_p5_p95": [
+   [
+    206.0,
+    183.0,
+    149.0
+   ],
+   [
+    238.0,
+    216.0,
+    189.0
+   ]
+  ],
+  "paper_lum_std_total": 10.07,
+  "grain_hp_std": 7.77,
+  "tonal_mottle_std": 5.08,
+  "tonal_mottle_range": [
+   192.3,
+   214.5
+  ],
+  "edge_vs_center_lum": [
+   194.8,
+   201.1
+  ],
+  "lum_percentiles_1_5_50_95": [
+   4.9,
+   16.9,
+   184.6,
+   219.9
+  ],
+  "darkest2pct_rgb": [
+   5.4,
+   4.7,
+   3.6
+  ],
+  "pct_pixels_lum_lt_40": 11.25,
+  "strong_edge_grad_p99": 714.1,
+  "ink_dropout_frac_in_dark": 0.0,
+  "paper_saturation": 0.249,
+  "margin_strip": {
+   "rgb": [
+    206.1,
+    181.0,
+    144.7
+   ],
+   "grain_hp_std": 12.54,
+   "mottle_lf_std": 19.25
+  }
+ },
+ "clean_patch_xy": {
+  "GOLDEN (Page One)": [
+   930,
+   780
+  ],
+  "A_current": [
+   310,
+   50
+  ],
+  "B_restrained": [
+   310,
+   50
+  ],
+  "B2_revised": [
+   310,
+   50
+  ],
+  "C_stronger": [
+   310,
+   50
+  ]
+ }
+}
