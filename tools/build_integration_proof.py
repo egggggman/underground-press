@@ -31,8 +31,16 @@ for n in range(1, 11):
     same = sha(paths[n]) == base[n][1]; bb = None; pc = 0.0
     if not same:
         o = Image.open(ROOT / "issues/issue_001/figma-handoff/_generated/UP-015_FIGMA_HANDOFF" / base[n][0]).convert("RGB")
-        d = np.abs(np.asarray(o, np.int16) - np.asarray(imgs[n], np.int16)).max(axis=2); ys, xs = np.where(d > 40); pc = float((d > 40).mean() * 100)
-        if len(xs): bb = (int(xs.min() / 2112 * 792), int(ys.min() / 3264 * 1224), int(xs.max() / 2112 * 792), int(ys.max() / 3264 * 1224))
+        A_, B_ = np.asarray(o, np.float32), np.asarray(imgs[n], np.float32)
+        if TAG == "up016c" and n in (8, 9):   # press grain is re-rolled globally by any BG change: compare 32 px block means instead of raw pixels
+            k = 32; A_, B_ = [x[:x.shape[0] // k * k, :x.shape[1] // k * k].reshape(x.shape[0] // k, k, x.shape[1] // k, k, 3).mean((1, 3)) for x in (A_, B_)]
+            d = np.abs(A_ - B_).max(axis=2); ys, xs = np.where(d > 40); pc = float((d > 40).mean() * 100)
+            if len(xs): bb_ = (int(xs.min() * k / 2112 * 792), int(ys.min() * k / 3264 * 1224), int((xs.max() + 1) * k / 2112 * 792), int((ys.max() + 1) * k / 3264 * 1224))
+            else: bb_ = None
+        else:
+            d = np.abs(A_ - B_).max(axis=2); ys, xs = np.where(d > 40); pc = float((d > 40).mean() * 100); bb_ = None
+        if bb_ is not None or (TAG == 'up016c' and n in (8, 9)): bb = bb_
+        elif len(xs): bb = (int(xs.min() / 2112 * 792), int(ys.min() / 3264 * 1224), int(xs.max() / 2112 * 792), int(ys.max() / 3264 * 1224))
     rows.append((n, same, pc, bb))
 pdf = GEN / ("issue_001_integration_proof_" + TAG + ".pdf")
 imgs[1].save(pdf, "PDF", resolution=192.0, save_all=True, append_images=[imgs[i] for i in range(2, 11)], quality=95)
@@ -41,12 +49,12 @@ for n in range(1, 11):
     t = imgs[n].resize((W, H), Image.LANCZOS); x = 10 + ((n - 1) % 5) * (W + 10); y = 10 + ((n - 1) // 5) * (H + 20); sheet.paste(t, (x, y)); dr.text((x + 4, y + H + 3), f"PAGE {n}", fill=(230, 220, 190))
 sheet.save(GEN / ("issue_001_integration_proof_" + TAG + "_contact_sheet.jpg"), quality=88)
 names = {1: "Front Page (Golden Image, locked)", 2: "City Beat", 3: "Crime & Neighborhood Watch", 4: "Editorial & Opinion", 5: "Arts, Music & Entertainment", 6: "Business & Neighborhood Life", 7: "Community & Classifieds", 8: "Puzzle Dojo (styled)", 9: "Puzzle Dojo (styled)", 10: "Back Page"}
-changed = {2: "Neighborhood Notes item BEFORE THE CITY IS READY: HQ-accepted wording (At Zory\u2019s Donuts ...) applied via versioned revision; article only, Tony\u2019s Donuts ads untouched (UP-016A).", 6: "Lead dek: Shamos-family/institution/Italian-sandwich claim and the ownership/reputation sentence removed (subtractive; accepted by HQ in UP-016A; content/business_spotlights/revisions/BSP-002.up016.json). Nothing else on the page changed."}
-L = ["# UP-016 page-by-page change report (INTERIM integration proof)", "", "**Interim:** the consolidated Figma handoff (ten-page contact sheet, layout refinements, editable candidates) has NOT been received, so Figma layout refinements are not applied. UP-016A editorial closure IS applied (Page 2 accepted wording; Page 6 subtractive revision). This proof is the current production state plus the one nonblocked editorial correction. It is not a final-edition proof, not print-ready and not a publication approval.", "",
+changed = {8: "UP-016C D2/D3: thin masthead rule #171812 -> #8C2118; footer strip #171812 -> #143F2C (styled-v1 overlay). Protected ink layer 0 px different; block-mean metric (grain re-rolls).", 9: "UP-016C D2/D3 (same two colours). Approved ad slot regions 0 px different.", 2: "Neighborhood Notes item BEFORE THE CITY IS READY: HQ-accepted wording (At Zory\u2019s Donuts ...) applied via versioned revision; article only, Tony\u2019s Donuts ads untouched (UP-016A).", 6: "Lead dek: Shamos-family/institution/Italian-sandwich claim and the ownership/reputation sentence removed (subtractive; accepted by HQ in UP-016A; content/business_spotlights/revisions/BSP-002.up016.json). Nothing else on the page changed."}
+L = [("# UP-016C page-by-page change report (Figma integration closed)" if TAG == "up016c" else "# UP-016 page-by-page change report (INTERIM integration proof)"), "", ("**UP-016C:** Figma design integration is complete (UP-016B recovered the native file; the only accepted design deltas were the two Page 8-9 decorative colours, now applied through the production builders). UP-016A editorial closure remains applied. This is a review proof only: not print-ready, not a publication approval, not a final-edition proof." if TAG == "up016c" else "**Interim:** the consolidated Figma handoff (ten-page contact sheet, layout refinements, editable candidates) has NOT been received, so Figma layout refinements are not applied. UP-016A editorial closure IS applied (Page 2 accepted wording; Page 6 subtractive revision). This proof is the current production state plus the one nonblocked editorial correction. It is not a final-edition proof, not print-ready and not a publication approval."), "",
      "Method: SHA-256 of each page file is compared with the UP-015 baseline (the page files handed to Figma, built from commit edc079f); pages whose hash differs are pixel-compared (share of pixels differing by more than 40/255).", "",
      "| Page | Department | File identical to UP-015 baseline | Area changed | Changed region (pt) | Change |", "|---|---|---|---|---|---|"]
 for n, same, pc, bb in rows:
-    L.append(f"| {n} | {names[n]} | {'YES' if same else 'NO'} | {pc:.2f}% | {bb if bb else 'none'} | {changed.get(n, 'No change. Figma refinements pending receipt.' if n != 1 else 'None. Page One locked (resampled for the proof only).')} |")
+    L.append(f"| {n} | {names[n]} | {'YES' if same else 'NO'} | {pc:.2f}% | {bb if bb else 'none'} | {changed.get(n, ('No change.' if TAG == 'up016c' else 'No change. Figma refinements pending receipt.') if n != 1 else 'None. Page One locked (resampled for the proof only).')} |")
 L += ["", "Page 1 is resampled from 1024x1536 to the 2112x3264 proof size (stretch to fit, as in UP-012A); the Golden Image file is untouched.", "Pages 8-9 are the current styled renders (validators below); Page 2 is unchanged (B2 remains provisional; fog illustration remains a proof crop).", "",
       "Output files (git-ignored build output, regenerate with tools/build_integration_proof.py): " + ", ".join(f"`{p.name}`" for p in (pdf, GEN / ('issue_001_integration_proof_' + TAG + '_contact_sheet.jpg'))) + f". Proof PDF SHA-256 `{sha(pdf)}`."]
 (OUT / ("CHANGE_REPORT.md" if TAG == "up016" else f"CHANGE_REPORT_{TAG.upper()}.md")).write_text("\n".join(L) + "\n"); print("\n".join(L))

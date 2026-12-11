@@ -53,8 +53,12 @@ def deco(items):
             f"xmlns='http://www.w3.org/2000/svg'>{comic.layer(items)}</svg>")
 
 
+COMP_STYLED = ROOT / "templates/puzzle-dojo/styled-v1/components"   # UP-016C accepted decor overlay
+
+
 def comp(name, x, y, w, h):
-    return f"<img class='abs' src='{(COMP / name).as_uri()}' style='left:{x}pt;top:{y}pt;width:{w}pt;height:{h}pt'>"
+    src = COMP_STYLED / name if (COMP_STYLED / name).exists() else COMP / name
+    return f"<img class='abs' src='{src.as_uri()}' style='left:{x}pt;top:{y}pt;width:{w}pt;height:{h}pt'>"
 
 
 def panel(x, y, w, h, colour, title, tag="", body="", extra=""):
