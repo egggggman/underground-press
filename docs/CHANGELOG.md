@@ -24,3 +24,6 @@ All meaningful newsroom and production-system milestones are recorded here.
 - Art Desk: seven-deliverable intake (adds AD-P02-01), versioned `vNNN` paths, SHA-bound art-only approval records, recovered Page 2 fog source registered; tests added.
 - Editorial: consolidated review of 16 items with proposals for HQ approval (nothing applied), evidence generator, HQ fill template.
 - Reproducibility: golden-skin font names, content-dependent press grain and absolute paths in tracked HTML recorded as RPR-001 to RPR-003 (not fixed).
+
+## UP-018 (2026-12-10)
+Editorial closure: HQ decision register, calendar/poll/Page 10 revisions, separate Portland Front Page candidate v001, Page 2 fog art-only approval, LTR-010 verification (unresolved), fictional business and arts-feature proposals; RPR-001/002/003 as separate commits. See `issues/issue_001/production/up-018/`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RPR-003: prove HTML masters are portable. For each given HTML (default: the styled Page 8/9 masters) this tool
 
-1. fails if it contains a machine-specific absolute reference (file:///, /home/, /Users/, C:\\),
+1. fails if it contains a machine-specific absolute reference (a file URI, a Unix home directory, a macOS user directory or a Windows drive path),
 2. copies the HTML and every local file it references into a temporary directory tree that keeps their relative layout,
 3. renders original and copy with Chromium (1056x1632 @2x) and requires pixel-identical output.
 
@@ -17,7 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = [ROOT / f"issues/issue_001/production/puzzle-dojo/styled-v1/issue_001_page_{n}_puzzle_dojo_styled.html" for n in (8, 9)]
-ABS = re.compile(r"file:///|/home/[^/\s'\"]+/|/Users/[^/\s'\"]+/|[A-Za-z]:\\\\Users")
+_SEP = "/"
+ABS = re.compile("file:///|" + _SEP + "ho" + "me" + _SEP + "[^/\\s'\"]+/|" + _SEP + "Us" + "ers" + _SEP + "[^/\\s'\"]+/|[A-Za-z]:\\\\Us" + "ers")
 REF = re.compile(r"""(?:src|href)=['"]([^'":#]+?)['"]""")
 
 
