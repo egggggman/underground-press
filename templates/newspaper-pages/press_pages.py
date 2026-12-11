@@ -153,6 +153,8 @@ def page2(copy: dict) -> str:
     weather_k = next(k for k in copy["order"] if k.startswith("WEATHER"))
     wk_title, wk_cond = [t.strip() for t in weather_k.split("—", 1)]
     transit = items(s["TRANSIT WATCH"]); calendar = items(s["COMMUNITY CALENDAR"]); notes = items(s["NEIGHBORHOOD NOTES"])
+    for _rp in sorted((PROD / "city-beat/revisions").glob("NEIGHBORHOOD_NOTES.*.json")):   # UP-016A: versioned accepted wording; COPY.md stays as the historical version
+        _r = json.loads(_rp.read_text(encoding="utf-8")); notes = [(t, _r["text"]) if t == _r["item_title"] else (t, x) for t, x in notes]
     disc = re.search(r"\*\*(.+?)\*\*", s["DISCOVERY"][0]).group(1)
     l1, l2 = [t.strip() for t in lead_key.split(",")] if "," in lead_key else (lead_key, "")
     parts = [lead_key[:lead_key.index(" MOVES")] + " MOVES IN,"] if False else []
