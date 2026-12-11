@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PROD = ROOT / "issues/issue_001/production"
 H1 = PROD / "page-1-portland/v001/issue_001_page_1_portland_candidate.html"
+H3 = PROD / "page-1-portland/v003/issue_001_page_1_portland_candidate_v003.html"
 H2 = PROD / "page-1-portland/v002/issue_001_page_1_portland_candidate_v002.html"
 GOLD = ROOT / "design-system/references/the-underground-press-golden-image.png"
 GOLD_SHA = "d424a2885e763f6bd42e84603004b039931b9576df667eeb720bd996b95f39d9"   # blob committed in 85c3246 "Establish visual Golden Image" (never modified since). NOTE: page_contract.json benchmark_sha256 (07d4e833...) names a different artifact; flagged for HQ in UP-018 report.
@@ -46,8 +47,9 @@ def edited(name: str) -> str:
 
 
 def main() -> int:
+    v3 = "--v003" in sys.argv
     v2 = "--v001" not in sys.argv
-    H = H2 if v2 else H1
+    H = H3 if v3 else (H2 if v2 else H1)
     err = []
     raw = H.read_text(encoding="utf-8")
     page = norm(raw.split("</style>")[-1].split("<script>")[0])
@@ -67,6 +69,14 @@ def main() -> int:
     sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
     if v2:
         import press_page1_v002 as P1
+        if v3:
+            sys.path.insert(0, str(ROOT / "tools"))
+            ap = json.loads((ROOT / "issues/issue_001/art-desk/replacements/AD-P01-01/v001/approval.json").read_text())
+            art = ROOT / "issues/issue_001/art-desk/replacements/AD-P01-01/v001/art.png"
+            if hashlib.sha256(art.read_bytes()).hexdigest() != ap["sha256"] or ap["scope"] != "art-only" or not ap["art_approved"]:
+                err.append("AD-P01-01 approval/checksum mismatch")
+            if "AD-P01-01/v001/art.png" not in raw:
+                err.append("v003 does not reference the approved AD-P01-01 v001 art")
         src = {"city-beat": norm(edited("city-beat")), "neighborhood-watch": norm(edited("neighborhood-watch"))}
         for dev in ("fictional issue 001", "in-universe", "not a real", "working title", "placeholder", "confirmed for this"):
             if dev in page:
@@ -94,7 +104,7 @@ def main() -> int:
         err.append("GOLDEN IMAGE CHECKSUM CHANGED")
     if err:
         print("\n".join("- " + x for x in err)); return 1
-    print(f"Portland Front Page candidate {'v002' if v2 else 'v001'} valid; Golden Image checksum unchanged; index matches the ten-page map; no date; no GAP tags")
+    print(f"Portland Front Page candidate {'v003' if v3 else 'v002' if v2 else 'v001'} valid; Golden Image checksum unchanged; index matches the ten-page map; no date; no GAP tags")
     return 0
 
 
