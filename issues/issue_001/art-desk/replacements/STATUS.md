@@ -4,7 +4,7 @@ Seven outstanding deliverables (AD-P01-01, 03, 05, 06, 07, 09, 10); AD-P02-01 is
 
 | Commission | Page | Slot pt (x,y,w,h) | Reserved file | Target px | State | Detail |
 |---|---|---|---|---|---|---|
-| AD-P01-01 | 1 | 238,430,324,226 | replacements/AD-P01-01/v001/art.png | 1350x942 | AWAITING ART | not received: issues/issue_001/art-desk/replacements/AD-P01-01/v001/art.png |
+| AD-P01-01 | 1 | 238,430,324,226 | replacements/AD-P01-01/v001/art.png | 1350x942 | v001 CANDIDATE: passes intake (NOT approved) | dimensions/format OK |
 | AD-P02-01 | 2 | 14,278,468,296 | replacements/AD-P02-01/v001/art.png | 1950x1233 | AWAITING ART | not received: issues/issue_001/art-desk/replacements/AD-P02-01/v001/art.png |
 | AD-P03-01 | 3 | 14,278,470,300 | replacements/AD-P03-01/v001/art.png | 1958x1250 | AWAITING ART | not received: issues/issue_001/art-desk/replacements/AD-P03-01/v001/art.png |
 | AD-P05-01 | 5 | 14,262,470,300 | replacements/AD-P05-01/v001/art.png | 1958x1250 | AWAITING ART | not received: issues/issue_001/art-desk/replacements/AD-P05-01/v001/art.png |
