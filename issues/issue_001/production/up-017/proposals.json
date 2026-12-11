@@ -1,0 +1,314 @@
+[
+ {
+  "id": "ER-01",
+  "title": "Locked Page One carries non-Portland text (canon discrepancy)",
+  "pages": [
+   1
+  ],
+  "severity": "blocking publication",
+  "finding": "The locked Golden Image is both the benchmark and Page 1 of the ten-page proof, yet its printed text is New York: banner 'New York's most independent newspaper'; subway status (4, 5, A, B, Q); 'Lower Manhattan', 'Con Edison', 'Canal Street', 'Franklin Street', 'East River Ferry', 'Brooklyn', 'Columbus Park', 'Riverside Park', 'five boroughs', 'Midtown', 'Walker Gallery', a 212 phone number, 'Tony's Pizza, 2 Canal Street', and a next-issue line about 'Lower Manhattan's forgotten tunnels'. The word Portland does not appear. docs/STYLE_BIBLE.md says its location text, date, price, bylines and businesses are non-canonical, while docs/CANON.md rule 2 calls the approved Issue #1 front page the Gold Standard. Both documents are right about different things (look vs. words), but the issue needs one publishable Page 1.",
+  "options": [
+   "A. Keep the Golden Image untouched as the visual benchmark only; HQ separately authorises a new Portland-canon Page 1 build and explicitly states what the lock covers (the file and its look, not the text). Nothing is regenerated, recoloured or replaced until HQ says so.",
+   "B. Publish the Golden Image as Page 1 with a documented canon exception. This conflicts with STYLE_BIBLE and the Portland setting.",
+   "C. Reinterpret the text in-world (an earlier or other-city edition). This invents lore; not recommended."
+  ],
+  "recommendation": "A. Until HQ decides, label Page 1 in every proof as 'visual benchmark, text non-canonical' and treat ER-02 to ER-04 and ER-12 as dependent on this decision.",
+  "decision_needed": "Which option, and whether a new Page 1 build is authorised (a lock exception only HQ can grant).",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-02",
+  "title": "Page 2 sentence points readers to Page One details",
+  "pages": [
+   2,
+   1
+  ],
+  "severity": "depends on ER-01",
+  "finding": "City Beat prints: 'The reports resemble details on Page One, but they do not establish that a single group—or the rumored “Foot Clan”—was present.' Page One's story is a Manhattan warehouse fire (four unidentified figures helping firefighters) and a Canal Street utility closure. Page 3 echoes the 'four shadows' detail. The cross-reference only makes sense if Page One's details survive into the Portland front page.",
+  "options": [
+   "A. Hold the sentence unchanged until ER-01 is decided; keep it only if the Portland Page 1 carries the referenced details.",
+   "B. Replace it with a reference to Pages 3 (HQ supplies wording).",
+   "C. Cut the sentence (subtractive; the paragraph still reads)."
+  ],
+  "recommendation": "A, then C if the new Page 1 does not carry those details. No edit now.",
+  "decision_needed": "Confirm A.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-03",
+  "title": "Page One index and page references do not match the production page map",
+  "pages": [
+   1
+  ],
+  "severity": "depends on ER-01",
+  "finding": "Page One says: Heroes & Villains File p6, Tournament Report p5, 'Why we ask questions: Editorial, Page 2', news briefs 'Page 2' (ferry, water main, missing dog, street fair), 'Info on Page 6' for Dojo classes. Production: Page 2 City Beat (no such briefs), Page 3 Crime & Neighborhood Watch, Page 4 Editorial & Opinion, Page 5 Arts, Music & Entertainment, Page 6 Business & Neighborhood Life, Page 7 Community & Classifieds, Pages 8-9 Puzzle Dojo, Page 10 Back Page. Matching references: City Beat p2, Editorial p4, Classifieds p7, Puzzle Dojo 8-9, 'See TUNNELS/FIRE, Page 3' (partly).",
+  "options": [
+   "A. Resolve through ER-01 (a Portland Page 1 carries a correct index).",
+   "B. Change the production page map to fit Page One (a redesign; not recommended)."
+  ],
+  "recommendation": "A.",
+  "decision_needed": "Confirm A.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-04",
+  "title": "Issue date, price, volume and edition",
+  "pages": [
+   1,
+   10
+  ],
+  "severity": "blocking publication",
+  "finding": "Only the locked Page One states 'Vol. 1, No. 1', 'Monday, May 13, 1991', 'First Edition' and '50¢'; STYLE_BIBLE marks the date and price as non-canonical. No other page prints a date or price, and Page 10 prints 'Drops: DATE TO BE CONFIRMED' and 'Price: TO BE CONFIRMED' (a next-issue box). Calendar and poll windows cannot be filled without an issue date.",
+  "options": [
+   "A. HQ sets the canonical issue date, price and edition line (or states none is printed); the production pages and the Page 1 build use it.",
+   "B. Adopt Page One's values as canon (needs an explicit canon decision)."
+  ],
+  "recommendation": "A; B only if HQ wants those exact values.",
+  "decision_needed": "Issue date, price, edition wording.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-05",
+  "title": "Calendar entries with unfilled schedules (13 GAP entries) and Page 2's editor-written schedules",
+  "pages": [
+   5,
+   7,
+   10,
+   2
+  ],
+  "severity": "blocking publication",
+  "finding": "17 calendar entries are printed. Pages 5 (6 entries), 7 (3) and 10 (4) show a yellow 'DAY / DATE / TIME / PLACE: TO BE CONFIRMED' tag per entry (13). All 50 inventory records carry unfilled {{day}}, {{date}}, {{time}} and {{verified_location}} templates. Page 2's four entries (fog-safety talk, storm-drain cleanup, lantern repair hour, local history listening hour) already carry in-world schedules ('SATURDAY, TWO BELLS AFTER NOON', 'Green-lamp community room', 'fictional Harbor Steps notice board'); those are Page 2 copy rather than inventory data and have no revision record.",
+  "options": [
+   "A. HQ supplies a schedule and place for each printed entry in the same in-world style as Page 2, using the fill template; applied through a versioned revision file like UP-016A, originals untouched.",
+   "B. Keep only the entries HQ fills and drop the rest (see ER-06).",
+   "C. Leave the GAP tags (blocks print)."
+  ],
+  "recommendation": "A for the entries HQ keeps, B for the rest. Record Page 2's schedules in a revision file so every printed schedule has provenance.",
+  "decision_needed": "Schedules or cut list; fill template: hq_fill_template.json.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-06",
+  "title": "Repeated tentative schedules (Pages 5, 7, 10)",
+  "pages": [
+   5,
+   7,
+   10
+  ],
+  "severity": "editorial",
+  "finding": "Pages 5, 7 and 10 each carry a community calendar of identical generic entries ('Neighbors are invited. Newcomers are welcome.') whose schedules are all unconfirmed, and Page 2 carries a fourth, confirmed-style calendar. Readers see five calendars, thirteen of them empty.",
+  "options": [
+   "A. Keep one full 'Community Calendar' (Page 7) and a small 'On the bill' arts list (Page 5); remove the Page 10 calendar so the page gets room for the Next Issue and cap file.",
+   "B. Keep all, once filled (ER-05).",
+   "C. Consolidate with an explicit uncertainty line such as 'Dates are tentative until posted' (HQ approves wording)."
+  ],
+  "recommendation": "A or C. Any consolidation keeps uncertainty explicit. No layout change is made here; it would be a content selection change for HQ to approve.",
+  "decision_needed": "A, B or C.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-07",
+  "title": "Poll response windows and the unlisted drop boxes",
+  "pages": [
+   4,
+   5,
+   6,
+   7,
+   10
+  ],
+  "severity": "blocking publication",
+  "finding": "Seven polls are printed (POL-010 p4; 012 p5; 013 p6; 017 p7; 001, 003, 008 p10). Six show 'RESPONSE WINDOW: TO BE CONFIRMED'; Page 4's POL-010 prints no window at all (inconsistent). All seven say 'Paper ballots collected at listed neighborhood drop boxes', but no page lists any drop box. The inventory sample_size field ({{count_after_close}}) is correctly not printed.",
+  "options": [
+   "A. HQ supplies one response window per poll and one shared list of drop boxes, chosen from locations already in the issue (the press drop, the green-lamp community room, the Harbor Steps notice board) or new ones HQ names; printed once, referenced by every poll.",
+   "B. Reduce to the polls HQ can fill (for example one per page).",
+   "C. Keep GAP tags (blocks print)."
+  ],
+  "recommendation": "A plus B: fewer polls, one drop-box list, one consistent window line on every poll including Page 4.",
+  "decision_needed": "Windows, drop-box list, poll count.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-08",
+  "title": "Poll instruction voice and disclaimers",
+  "pages": [
+   4,
+   5,
+   6,
+   7,
+   10
+  ],
+  "severity": "editorial",
+  "finding": "The only instruction a reader gets is the passive method line. Nothing says how to mark a ballot, where to return it or by when; the disclaimer reads 'Informal reader poll; not a scientific sample.' The prior directive keeps the choices and 'unofficial/nonbinding' disclaimers; the current disclaimer says informal and unscientific but not 'unofficial' or 'nonbinding'. Each poll keeps its 'Other / write-in' option.",
+  "options": [
+   "A. Add one approved instruction line in the paper's voice, using fields HQ fills: 'Mark one. Leave your ballot at a listed box by {{close_date}}.' (proposed wording, not applied).",
+   "B. Leave the voice as printed and only fill ER-07 values.",
+   "C. Add 'Unofficial and nonbinding.' to the disclaimer."
+  ],
+  "recommendation": "A and C together, wording subject to HQ edit; choices and disclaimers otherwise unchanged.",
+  "decision_needed": "Approve or edit the wording.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-09",
+  "title": "Page 10 next-issue box and cap lore note",
+  "pages": [
+   10
+  ],
+  "severity": "blocking publication",
+  "finding": "Four placeholders: 'LORE / LOCATION NOTE: TO BE WRITTEN' (cap file), 'Drops: DATE TO BE CONFIRMED', 'Lead: TEASER TO BE WRITTEN', 'Price: TO BE CONFIRMED'.",
+  "options": [
+   "A. HQ supplies the next-issue date, teaser and price (the price follows ER-04) and a lore note that does not present fiction as documented fact (policy items 1 and 4).",
+   "B. Remove the next-issue box and the lore line (subtractive).",
+   "C. Keep the tags (blocks print)."
+  ],
+  "recommendation": "A for the price and date once ER-04 is decided; B for the teaser if HQ has no next-issue plan, since a teaser is a promise to readers. No text invented here.",
+  "decision_needed": "Values or removal.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-10",
+  "title": "Unsupported quotation: Page 6 caption naming Quality Shop (LTR-010, D. K.)",
+  "pages": [
+   6
+  ],
+  "severity": "blocking publication",
+  "finding": "The caption reads 'Quality Shop wraps an Italian for travel.' It is a reader quotation that names a real business and asserts an operating fact. UP-013A verified only a current listing and a reader letter, not 1991 operation; policy item 3 forbids unsupported attribution. HQ earlier said not to invent replacement testimony. The article dek was already revised subtractively in UP-016A.",
+  "options": [
+   "A. Remove the quotation caption and use a neutral, non-attributed descriptive caption for the generic illustration (HQ approves the wording).",
+   "B. Keep it only after a dated source or direct confirmation is recorded.",
+   "C. Replace the business name with a clearly fictional one (changes a letter; HQ must approve)."
+  ],
+  "recommendation": "A.",
+  "decision_needed": "Option and caption wording.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-11",
+  "title": "Reader letters and anonymous sources (in-world fiction)",
+  "pages": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   10
+  ],
+  "severity": "confirmation",
+  "finding": "12 reader letters are printed with initials, first names or descriptors (M. Dyer, P. Ames, Helen R., 'Name withheld', 'A loyal skeptic'); all 20 inventory letters carry the generic note 'Identity and factual claims require issue-level verification'. Pages 2 and 3 quote anonymous in-world sources (M., a delivery rider, June, a shopkeeper, a cart puller). None names a real person. LTR-009 (Page 6) names the Great Lost Bear, a real business, in a mildly critical remark about volume.",
+  "options": [
+   "A. HQ confirms once that all letters and Page 2-3 attributions are fictional newsroom material (policy item 1), accepted as printed; LTR-009 is reviewed under ER-14.",
+   "B. Add a standing line in the letters box that letters are the newsroom's fiction (wording by HQ)."
+  ],
+  "recommendation": "A, with LTR-009 handled in ER-14.",
+  "decision_needed": "Confirm A.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-12",
+  "title": "Collector (Sewer Cap) numbering: three sources disagree",
+  "pages": [
+   1,
+   10
+  ],
+  "severity": "blocking publication",
+  "finding": "Page One (locked) shows 'This week's Sewer Cap No. 001' as the TONY'S PIZZA cap. Page 10 prints 'Sewer Cap File No. 001' and 'COLLECTOR'S FILE #001 — PORTLAND.' D-013 says retain No. 001 PORTLAND unchanged and make No. 002 a Portland maritime/municipal fictional cap (the AD-P10-01 commission, reserved file cap-002.png). So No. 001 is either the Tony's Pizza cap or the Portland cap, and the issue's cap file would show No. 002 art against a frame reading No. 001.",
+  "options": [
+   "A. Page One's cap is a promotional cap and not part of the numbered Portland series; the numbered series starts with Page 10's cap. Needs HQ to say so in canon. Page 10 stays No. 001; AD-P10-01 becomes the next issue's No. 002 art (not Issue 001).",
+   "B. Page 10 shows No. 001 (Page One's cap) and the Page 10 art is re-briefed accordingly; the PORTLAND cap becomes No. 002 and the frame text changes (changes D-013).",
+   "C. Issue 001 carries two caps: Page One's No. 001 (Tony's Pizza) and Page 10's No. 002 PORTLAND; frame text changes from 001 to 002.",
+   "D. Resolve through ER-01: a Portland Page 1 shows whichever cap HQ numbers 001."
+  ],
+  "recommendation": "D, with the choice among A, B and C made by HQ. Hold AD-P10-01 delivery against the decision. Nothing is changed in the interim.",
+  "decision_needed": "Which cap is No. 001, and what Page 10 shows.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-13",
+  "title": "Page 2 fog illustration: approve, accept resolution, or replace",
+  "pages": [
+   2
+  ],
+  "severity": "blocking publication",
+  "finding": "Standalone original recovered (see art-desk/INTEGRATION_UP017.md): 1536 × 1024, SHA-256 0b9c9fd7…, first committed 2026-08-08. No approval, author, tool or date is on record; effective 221 px/in as placed.",
+  "options": [
+   "A. Approve it as final Page 2 art and accept 221 px/in.",
+   "B. Approve the subject but commission a 300 px/in version (AD-P02-01).",
+   "C. Reject and commission a replacement."
+  ],
+  "recommendation": "B if print resolution matters to HQ, otherwise A; the editor records the art-only approval in approval.json either way.",
+  "decision_needed": "Art decision and author/tool note.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-14",
+  "title": "Real businesses named in printed copy (Great Lost Bear, Crust Bucket, Quality Shop, Tony's Donuts/Zory's)",
+  "pages": [
+   2,
+   6,
+   9
+  ],
+  "severity": "review",
+  "finding": "BSP-003 (Great Lost Bear: 'legendary ranch', weekly specials, 'persuasive case') and LTR-009 rest on docs/BUSINESS_BIBLE.md; the repository holds no source record (claim, URL, dates, editor) for them as policy item 2 requires. BSP-001 The Crust Bucket is both a spotlight and a Page 9 advertiser; the printed spotlight uses two sentences and the inventory's 'permanent role' sentence is not printed. Page 2 now reads Zory's Donuts (accepted); the Tony's Donuts ad on Page 9 is untouched.",
+  "options": [
+   "A. Record a source for each Great Lost Bear claim (HQ or a researcher supplies it); otherwise soften to descriptions already supported.",
+   "B. Substitute a clearly fictional business for the spotlight (HQ chooses).",
+   "C. Keep as printed, with HQ recording that BUSINESS_BIBLE is the canon source."
+  ],
+  "recommendation": "A; fall back to B if no source is available. No printed change now.",
+  "decision_needed": "Option and sources.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-15",
+  "title": "Page 5 has no arts lead (content gap)",
+  "pages": [
+   5
+  ],
+  "severity": "editorial",
+  "finding": "The Page 5 lead is the calendar listing CAL-050 (Closing-time singalong) with a GAP tag; the inventory holds no arts reporting. The hero art slot is a vector placeholder awaiting AD-P05-01.",
+  "options": [
+   "A. HQ commissions or approves an arts item.",
+   "B. Keep the calendar lead, once filled (ER-05).",
+   "C. Re-balance the page toward the Page 7 community lead."
+  ],
+  "recommendation": "A or B; do not invent reporting.",
+  "decision_needed": "Option.",
+  "status": "proposed",
+  "hq_decision": null
+ },
+ {
+  "id": "ER-16",
+  "title": "Vector placeholder art awaiting commissions",
+  "pages": [
+   3,
+   5,
+   6,
+   7,
+   9,
+   10
+  ],
+  "severity": "tracked in Art Desk",
+  "finding": "Hero art on Pages 3, 5, 6 and 7 and the Page 9 and 10 panels are placeholders or corrections pending AD-P03/05/06/07/09/10-01. Page 6 must stay a generic counter (policy items 4 and 6). Page 9's Seagullotine art still has the three NYC signs and subway-style map until D-013 corrections arrive.",
+  "options": [
+   "Tracked in art-desk/INTEGRATION_UP017.md; no editorial action beyond ER-10 and ER-12."
+  ],
+  "recommendation": "None now.",
+  "decision_needed": "None.",
+  "status": "proposed",
+  "hq_decision": null
+ }
+]

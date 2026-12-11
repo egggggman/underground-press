@@ -18,3 +18,9 @@ All meaningful newsroom and production-system milestones are recorded here.
 
 - Applied the accepted Figma decorative changes to Pages 8–9 (styled-v1 overlay components); validators and pixel checks recorded in `issues/issue_001/production/up-016c/`.
 - Added `tools/fig_native/fig_decode.py`, `docs/FIGMA_NATIVE_RECOVERY.md` and the archived Directive 003–005 specs; closed the Figma assignment (D-014).
+
+## UP-017 — 2026-12-10
+
+- Art Desk: seven-deliverable intake (adds AD-P02-01), versioned `vNNN` paths, SHA-bound art-only approval records, recovered Page 2 fog source registered; tests added.
+- Editorial: consolidated review of 16 items with proposals for HQ approval (nothing applied), evidence generator, HQ fill template.
+- Reproducibility: golden-skin font names, content-dependent press grain and absolute paths in tracked HTML recorded as RPR-001 to RPR-003 (not fixed).

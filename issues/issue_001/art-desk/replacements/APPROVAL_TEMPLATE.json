@@ -1,0 +1,13 @@
+{
+ "_comment": "Copy to replacements/<ID>/vNNN/approval.json ONLY when the editor has approved THE ART ALONE. Bound to the candidate by SHA-256. This is not press-treatment, print or publication approval; those are separate records. Never pre-fill or sign on an editor's behalf.",
+ "commission": "AD-PNN-01",
+ "version": "v001",
+ "file": "art.png",
+ "sha256": "<64-hex SHA-256 of the candidate file>",
+ "art_approved": true,
+ "scope": "art-only",
+ "approved_by": "<editor name>",
+ "approved_on": "YYYY-MM-DD",
+ "checks": ["subject matches packet", "no forbidden text/symbols/real-city signage", "legible at printed size", "caption/overlay clearances", "canon (policy items 4 and 6, D-013)"],
+ "notes": ""
+}

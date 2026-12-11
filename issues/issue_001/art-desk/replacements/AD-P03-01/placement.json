@@ -16,7 +16,7 @@
  "intake_mode": "slot",
  "clipping": "Clip to the slot rectangle; keep key detail 24 px inside the edges; caption/overlay clearances per packet.",
  "packet": "issues/issue_001/art-desk/packets/AD-P03-01.md",
- "existing_art_reference": "issues/issue_001/art-desk/packets/AD-P03-01.existing.jpg",
+ "existing_art_reference": "issues/issue_001/art-desk/packets/p03_00.existing.jpg",
  "status": "awaiting approved art; do not generate or substitute",
  "required_with_candidate": [
   "note.md with source, tool, date, author",

@@ -1,0 +1,601 @@
+{
+ "gaps": {
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": [
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "Neighbors are invited to the closing-time singalong. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "ON THE BILL NEIGHBORHOOD CHORUS REHEARSAL. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "POETRY READING. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "OPEN SKETCH TABLE. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "CASSETTE SWAP. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "STORY CIRCLE. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "RESPONSE WINDOW: TO BE CONFIRMED",
+    "context": "Paper ballots collected at listed neighborhood drop boxes. Informal reader poll; not a scientific sample."
+   }
+  ],
+  "6": [
+   {
+    "gap": "RESPONSE WINDOW: TO BE CONFIRMED",
+    "context": "Paper ballots collected at listed neighborhood drop boxes. Informal reader poll; not a scientific sample."
+   }
+  ],
+  "7": [
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "COMMUNITY CALENDAR PAPERBACK SWAP. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "MENDING CIRCLE. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "SOUP EXCHANGE. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "RESPONSE WINDOW: TO BE CONFIRMED",
+    "context": "Paper ballots collected at listed neighborhood drop boxes. Informal reader poll; not a scientific sample."
+   }
+  ],
+  "10": [
+   {
+    "gap": "LORE / LOCATION NOTE: TO BE WRITTEN",
+    "context": "Collect • clip • trade • do not feed to alligators."
+   },
+   {
+    "gap": "DATE TO BE CONFIRMED",
+    "context": "Drops:"
+   },
+   {
+    "gap": "TEASER TO BE WRITTEN",
+    "context": "Lead:"
+   },
+   {
+    "gap": "TO BE CONFIRMED",
+    "context": "Price:"
+   },
+   {
+    "gap": "RESPONSE WINDOW: TO BE CONFIRMED",
+    "context": "Paper ballots collected at listed neighborhood drop boxes. Informal reader poll; not a scientific sample."
+   },
+   {
+    "gap": "RESPONSE WINDOW: TO BE CONFIRMED",
+    "context": "Paper ballots collected at listed neighborhood drop boxes. Informal reader poll; not a scientific sample."
+   },
+   {
+    "gap": "RESPONSE WINDOW: TO BE CONFIRMED",
+    "context": "Paper ballots collected at listed neighborhood drop boxes. Informal reader poll; not a scientific sample."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "COMMUNITY CALENDAR LOST-AND-FOUND AMNESTY. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "PORCH-LIGHT CHECK. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "COMMUNITY NOTICEBOARD REFRESH. Neighbors are invited. Newcomers are welcome."
+   },
+   {
+    "gap": "DAY / DATE / TIME / PLACE: TO BE CONFIRMED",
+    "context": "COMMUNITY CALENDAR PLANNING. Neighbors are invited. Newcomers are welcome."
+   }
+  ]
+ },
+ "polls": [
+  {
+   "id": "POL-001",
+   "page": 10,
+   "prompt": "Best use for a clean coffee can?",
+   "options": [
+    "Pencil cup",
+    "Planter",
+    "String keeper",
+    "Other / write-in"
+   ],
+   "method": "Paper ballots collected at listed neighborhood drop boxes.",
+   "disclaimer": "Informal reader poll; not a scientific sample.",
+   "window_in_inventory": "{{open_date}}–{{close_date}}",
+   "window_printed": true,
+   "method_names_drop_boxes_not_listed_on_page": true
+  },
+  {
+   "id": "POL-003",
+   "page": 10,
+   "prompt": "Most trustworthy community-board fastener?",
+   "options": [
+    "Thumbtack",
+    "Staple",
+    "String",
+    "Other / write-in"
+   ],
+   "method": "Paper ballots collected at listed neighborhood drop boxes.",
+   "disclaimer": "Informal reader poll; not a scientific sample.",
+   "window_in_inventory": "{{open_date}}–{{close_date}}",
+   "window_printed": true,
+   "method_names_drop_boxes_not_listed_on_page": true
+  },
+  {
+   "id": "POL-008",
+   "page": 10,
+   "prompt": "What belongs beside every basement door?",
+   "options": [
+    "Broom",
+    "Flashlight",
+    "Dry boots",
+    "Other / write-in"
+   ],
+   "method": "Paper ballots collected at listed neighborhood drop boxes.",
+   "disclaimer": "Informal reader poll; not a scientific sample.",
+   "window_in_inventory": "{{open_date}}–{{close_date}}",
+   "window_printed": true,
+   "method_names_drop_boxes_not_listed_on_page": true
+  },
+  {
+   "id": "POL-010",
+   "page": 4,
+   "prompt": "Is a bicycle bell polite, necessary, or both?",
+   "options": [
+    "Polite",
+    "Necessary",
+    "Both",
+    "Other / write-in"
+   ],
+   "method": "Paper ballots collected at listed neighborhood drop boxes.",
+   "disclaimer": "Informal reader poll; not a scientific sample.",
+   "window_in_inventory": "{{open_date}}–{{close_date}}",
+   "window_printed": false,
+   "method_names_drop_boxes_not_listed_on_page": true
+  },
+  {
+   "id": "POL-012",
+   "page": 5,
+   "prompt": "How early is too early for accordion practice?",
+   "options": [
+    "Before eight",
+    "Before ten",
+    "Any time next door",
+    "Other / write-in"
+   ],
+   "method": "Paper ballots collected at listed neighborhood drop boxes.",
+   "disclaimer": "Informal reader poll; not a scientific sample.",
+   "window_in_inventory": "{{open_date}}–{{close_date}}",
+   "window_printed": true,
+   "method_names_drop_boxes_not_listed_on_page": true
+  },
+  {
+   "id": "POL-013",
+   "page": 6,
+   "prompt": "Which sandwich wrapper fold holds best?",
+   "options": [
+    "Tucked ends",
+    "Double roll",
+    "Trust the counter",
+    "Other / write-in"
+   ],
+   "method": "Paper ballots collected at listed neighborhood drop boxes.",
+   "disclaimer": "Informal reader poll; not a scientific sample.",
+   "window_in_inventory": "{{open_date}}–{{close_date}}",
+   "window_printed": true,
+   "method_names_drop_boxes_not_listed_on_page": true
+  },
+  {
+   "id": "POL-017",
+   "page": 7,
+   "prompt": "Which classified do you read first?",
+   "options": [
+    "Lost and found",
+    "Free",
+    "Oddities",
+    "Other / write-in"
+   ],
+   "method": "Paper ballots collected at listed neighborhood drop boxes.",
+   "disclaimer": "Informal reader poll; not a scientific sample.",
+   "window_in_inventory": "{{open_date}}–{{close_date}}",
+   "window_printed": true,
+   "method_names_drop_boxes_not_listed_on_page": true
+  }
+ ],
+ "calendar": [
+  {
+   "id": "CAL-001",
+   "page": 7,
+   "title": "Paperback swap",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 4
+  },
+  {
+   "id": "CAL-002",
+   "page": 7,
+   "title": "Mending circle",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 4
+  },
+  {
+   "id": "CAL-007",
+   "page": 2,
+   "title": "Storm-drain cleanup",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 0
+  },
+  {
+   "id": "CAL-009",
+   "page": 2,
+   "title": "Local history listening hour",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 0
+  },
+  {
+   "id": "CAL-010",
+   "page": 5,
+   "title": "Open sketch table",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 7
+  },
+  {
+   "id": "CAL-011",
+   "page": 7,
+   "title": "Soup exchange",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 4
+  },
+  {
+   "id": "CAL-014",
+   "page": 5,
+   "title": "Neighborhood chorus rehearsal",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 7
+  },
+  {
+   "id": "CAL-017",
+   "page": 5,
+   "title": "Poetry reading",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 7
+  },
+  {
+   "id": "CAL-018",
+   "page": 2,
+   "title": "Lantern repair hour",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 0
+  },
+  {
+   "id": "CAL-020",
+   "page": 10,
+   "title": "Community noticeboard refresh",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 11
+  },
+  {
+   "id": "CAL-030",
+   "page": 2,
+   "title": "Fog-safety talk",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 0
+  },
+  {
+   "id": "CAL-032",
+   "page": 5,
+   "title": "Cassette swap",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 7
+  },
+  {
+   "id": "CAL-038",
+   "page": 5,
+   "title": "Story circle",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 7
+  },
+  {
+   "id": "CAL-044",
+   "page": 10,
+   "title": "Lost-and-found amnesty",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 11
+  },
+  {
+   "id": "CAL-046",
+   "page": 10,
+   "title": "Porch-light check",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 11
+  },
+  {
+   "id": "CAL-049",
+   "page": 10,
+   "title": "Community calendar planning",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 11
+  },
+  {
+   "id": "CAL-050",
+   "page": 5,
+   "title": "Closing-time singalong",
+   "schedule_in_inventory": "{{day}}, {{date}}, {{time}}",
+   "location_in_inventory": "{{verified_location}}",
+   "verification_note": "Confirm date, time, organizer, accessibility, and location before publication.",
+   "gap_tags_on_page": 7
+  }
+ ],
+ "quotations": [
+  {
+   "page": 2,
+   "quote": "Fog carries sound. It does not carry certainty.",
+   "context": "“Fog carries sound. It does not carry certainty.” — from the lead report.",
+   "real_business_named": []
+  },
+  {
+   "page": 2,
+   "quote": "You stop measuring distance with your eyes,",
+   "context": "“You stop measuring distance with your eyes,” said a waterfront hand who asked to be identified only as M. “One bell is the corner. Two is somebody moving a loa",
+   "real_business_named": []
+  },
+  {
+   "page": 2,
+   "quote": "One bell is the corner. Two is somebody moving a load. Three means put your shoulder against the wall and let them pass.",
+   "context": "“You stop measuring distance with your eyes,” said a waterfront hand who asked to be identified only as M. “One bell is the corner. Two is somebody moving a loa",
+   "real_business_named": []
+  },
+  {
+   "page": 2,
+   "quote": "Louder is not clearer,",
+   "context": "A night delivery rider who uses both street and below-street routes disputed the idea that sound becomes clearer. “Louder is not clearer,” the rider said. “A pi",
+   "real_business_named": []
+  },
+  {
+   "page": 2,
+   "quote": "A pipe carries a tap three blocks and drops the cart beside you. I listen for rhythm, but I still wait at a blind turn.",
+   "context": "A night delivery rider who uses both street and below-street routes disputed the idea that sound becomes clearer. “Louder is not clearer,” the rider said. “A pi",
+   "real_business_named": []
+  },
+  {
+   "page": 2,
+   "quote": "If you hear a bell, answer once and wait,",
+   "context": "The steward, who gave the name June but declined a surname, has placed three temporary bell cords at the neighborhood approaches maintained by volunteers. June ",
+   "real_business_named": []
+  },
+  {
+   "page": 2,
+   "quote": "If you hear scraping, do not guess what it is. Let it come to the light.",
+   "context": "The steward, who gave the name June but declined a surname, has placed three temporary bell cords at the neighborhood approaches maintained by volunteers. June ",
+   "real_business_named": []
+  },
+  {
+   "page": 2,
+   "quote": "maybe two, moving badly.",
+   "context": "Not every sound has a useful explanation. Two residents reported quick steps near a locked waterfront service entrance after midnight. One believed there were f",
+   "real_business_named": []
+  },
+  {
+   "page": 3,
+   "quote": "That does not make three people,",
+   "context": "A shopkeeper near the waterfront said a rear latch was bent inward sometime after the last delivery. The shopkeeper heard two sets of steps and later found thre",
+   "real_business_named": []
+  },
+  {
+   "page": 3,
+   "quote": "It makes three marks.",
+   "context": "A shopkeeper near the waterfront said a rear latch was bent inward sometime after the last delivery. The shopkeeper heard two sets of steps and later found thre",
+   "real_business_named": []
+  },
+  {
+   "page": 3,
+   "quote": "four shadows moving like they had practiced.",
+   "context": "At the green-lamp approach, a cart puller saw “four shadows moving like they had practiced.” Fog and a low lamp shortened the view. The puller could not say whe",
+   "real_business_named": []
+  },
+  {
+   "page": 4,
+   "quote": "Fog does not make the city smaller. It makes every choice closer. ",
+   "context": "“Fog does not make the city smaller. It makes every choice closer. ”",
+   "real_business_named": []
+  },
+  {
+   "page": 5,
+   "quote": "Accordion beginner seeks patient neighbor or unusually tolerant walls.",
+   "context": "“Accordion beginner seeks patient neighbor or unusually tolerant walls.”",
+   "real_business_named": []
+  },
+  {
+   "page": 6,
+   "quote": "Quality Shop wraps an Italian for travel.",
+   "context": "“Quality Shop wraps an Italian for travel.” — D. K.",
+   "real_business_named": [
+    "Quality Shop"
+   ]
+  },
+  {
+   "page": 7,
+   "quote": "Soup-pot circle forming for neighbors who cook too much on Sundays.",
+   "context": "“Soup-pot circle forming for neighbors who cook too much on Sundays.”",
+   "real_business_named": []
+  }
+ ],
+ "letters": [
+  {
+   "id": "LTR-001",
+   "page": 4,
+   "byline": "M. Dyer",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-002",
+   "page": 6,
+   "byline": "A third-shift reader",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-005",
+   "page": 5,
+   "byline": "Name withheld",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-006",
+   "page": 10,
+   "byline": "C. Bell",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-007",
+   "page": 4,
+   "byline": "P. Ames",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-008",
+   "page": 10,
+   "byline": "Ruth S.",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-009",
+   "page": 6,
+   "byline": "A loyal skeptic",
+   "names_real_business": [
+    "Great Lost Bear"
+   ],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-012",
+   "page": 10,
+   "byline": "Mae L.",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-015",
+   "page": 4,
+   "byline": "Helen R.",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-018",
+   "page": 4,
+   "byline": "L. Green",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-019",
+   "page": 6,
+   "byline": "A careful shopper",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  },
+  {
+   "id": "LTR-020",
+   "page": 4,
+   "byline": "Night walker",
+   "names_real_business": [],
+   "editor_note": "Identity and factual claims require issue-level verification before publication."
+  }
+ ],
+ "collector_numbering_pages": [
+  {
+   "page": 10,
+   "line": "SEWER CAP FILE NO. 001"
+  },
+  {
+   "page": 10,
+   "line": "COLLECTOR'S FILE #001 — PORTLAND."
+  }
+ ],
+ "nyc_terms_in_printed_pages_2_to_10": {
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": [],
+  "6": [],
+  "7": [],
+  "10": []
+ },
+ "page_one_ocr_counts": {
+  "NEW YORK": 0,
+  "MANHATTAN": 1,
+  "CON EDISON": 1,
+  "CANAL": 5,
+  "FRANKLIN": 1,
+  "BROOKLYN": 1,
+  "COLUMBUS": 1,
+  "RIVERSIDE": 1,
+  "EAST RIVER": 1,
+  "MIDTOWN": 1,
+  "BOROUGHS": 1,
+  "212": 1,
+  "SUBWAY": 1,
+  "WALKER GALLERY": 1,
+  "14TH": 1,
+  "PORTLAND": 0,
+  "MAY 13": 1,
+  "1991": 2,
+  "NO. 001": 1,
+  "HEROES": 1,
+  "TOURNAMENT": 2,
+  "NEXT ISSUE": 1
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "commission": "AD-P02-01",
+ "page": 2,
+ "seam": "Page 2 lead illustration (artwrap) in templates/newspaper-pages/press_pages.py",
+ "slot_pt": {
+  "x": 14,
+  "y": 278,
+  "w": 468,
+  "h": 296
+ },
+ "reserved_file": "replacements/AD-P02-01/v001/art.png",
+ "target_px": [
+  1950,
+  1233
+ ],
+ "intake_mode": "slot",
+ "clipping": "Production placement (UP-016C baseline), object-fit cover, currently scaled 1.07 at 50% 46%. Caption line at y=580 and Weather Desk rail at x=494 must stay clear. Standalone source recovered: see placement.json recovered_source.",
+ "packet": "issues/issue_001/art-desk/packets/AD-P02-01.md",
+ "existing_art_reference": "issues/issue_001/art-desk/packets/p02_00.existing.jpg",
+ "status": "awaiting approved art; do not generate or substitute",
+ "required_with_candidate": [
+  "note.md with source, tool, date, author",
+  "SHA-256",
+  "editor approval of the art alone (separate from press treatment)"
+ ],
+ "recovered_source": {
+  "path": "issues/issue_001/assets/art-style-studies/city-beat-fog-lead-study-v1.png",
+  "sha256": "0b9c9fd7d9065b4c6154752b3814284d3741481ce0b64d0b3977af46d45f8b32",
+  "px": [
+   1536,
+   1024
+  ],
+  "first_committed": "f891104 (egggggman, 2026-08-08, 'Prototype Issue 001 art style lock')",
+  "status": "recovered; never approved as final art; author/tool/date unrecorded"
+ }
+}
