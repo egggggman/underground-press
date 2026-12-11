@@ -9,6 +9,7 @@ Two layers are produced from ONE html master (add class 'ink' to <html> to get t
 Nothing here edits puzzle data, approved ad art or any component file.
 """
 import json, sys
+import os
 from html import escape
 from pathlib import Path
 
@@ -58,7 +59,8 @@ COMP_STYLED = ROOT / "templates/puzzle-dojo/styled-v1/components"   # UP-016C ac
 
 def comp(name, x, y, w, h):
     src = COMP_STYLED / name if (COMP_STYLED / name).exists() else COMP / name
-    return f"<img class='abs' src='{src.as_uri()}' style='left:{x}pt;top:{y}pt;width:{w}pt;height:{h}pt'>"
+    url = Path(os.path.relpath(src, OUT)).as_posix()   # RPR-003: relative to the HTML master, never a machine-specific file:/// URI
+    return f"<img class='abs' src='{url}' style='left:{x}pt;top:{y}pt;width:{w}pt;height:{h}pt'>"
 
 
 def panel(x, y, w, h, colour, title, tag="", body="", extra=""):

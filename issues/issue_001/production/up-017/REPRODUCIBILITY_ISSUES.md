@@ -19,7 +19,7 @@ Tracked, not fixed: each fix changes build output or a provisional treatment and
 - **Status.** Open. Changing the treatment changes the look of every treated page, so it must not happen before editor acceptance of the treatment.
 
 ## RPR-003 — tracked Puzzle Dojo HTML contains machine-specific absolute paths
-- **Symptom.** `issues/issue_001/production/puzzle-dojo/styled-v1/issue_001_page_{8,9}_puzzle_dojo_styled.html` reference components as `file:///home/claude/underground-press/templates/…`. The tracked HTML renders only at that path and diffs differently on any other checkout.
+- **Symptom.** `issues/issue_001/production/puzzle-dojo/styled-v1/issue_001_page_{8,9}_puzzle_dojo_styled.html` reference components as `file:///<absolute-checkout-path>/templates/…`. The tracked HTML renders only at that path and diffs differently on any other checkout.
 - **Cause.** `styled-v1/build_html.comp()` uses `Path.as_uri()` for absolute URIs.
 - **Proposed fix.** Emit paths relative to the HTML file, or normalise to a placeholder resolved at render time; verify with the styled validator and the ink/background pixel comparison used in UP-016C.
 - **Status.** Open, low risk. Not fixed here because it rewrites tracked masters.
