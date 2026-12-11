@@ -25,7 +25,9 @@ _P = json.loads((ROOT / "issues/issue_001/production/up-018/revisions/polls.up01
 UP18_POLL = [_P["instruction"], _P["drop_box"], _P["disclaimer"]]
 
 
-_CAL = json.loads((ROOT / "issues/issue_001/production/up-018/revisions/calendar.up018.json").read_text(encoding="utf-8"))["entries"]
+sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
+import up018 as _U   # merged UP-018 + UP-019 calendar/poll revisions (single source of truth)
+_CAL = _U.CAL
 
 
 def norm(s: str) -> str:
@@ -46,7 +48,7 @@ def load() -> dict:
             for x in json.loads(f.read_text(encoding="utf-8")):
                 inv[x["id"]] = x
     for r in sorted((ROOT / "content").glob("*/revisions/*.json")):   # UP-016 versioned copy revisions (originals stay in inventory.json)
-        rv = json.loads(r.read_text(encoding="utf-8")); inv[rv["id"]] = dict(inv[rv["id"]], body=rv["body"])
+        rv = json.loads(r.read_text(encoding="utf-8")); inv[rv["id"]] = dict(inv[rv["id"]], **{k: rv[k] for k in ("body", "headline", "byline", "related_business", "dek") if k in rv})
     return inv
 
 

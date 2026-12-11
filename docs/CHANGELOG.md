@@ -27,3 +27,9 @@ All meaningful newsroom and production-system milestones are recorded here.
 
 ## UP-018 (2026-12-10)
 Editorial closure: HQ decision register, calendar/poll/Page 10 revisions, separate Portland Front Page candidate v001, Page 2 fog art-only approval, LTR-010 verification (unresolved), fictional business and arts-feature proposals; RPR-001/002/003 as separate commits. See `issues/issue_001/production/up-018/`.
+
+## UP-019 (2026-12-10)
+- Portland Front Page candidate v002 (separate from v001 and the locked Golden Image); Sewer Cap No. 001 preview uses the Page 9 component; AD-P01-01 commissioned.
+- Versioned revisions: BSP-002/LTR-010 (Harbor Wrap & Roll), BSP-003/LTR-009 (The Wandering Gull Tap), Page 5 "Closing Time, Together", calendar invitation printed once, reader-facing development language removed, publication notice on Page 10, Page 10 Portland Harbor No. 002 collector feature. ER-10 closed.
+- Seven independent Art Desk briefs; intake tool gains AD-P01-01; new `tools/validate_up019.py`.
+- Evidence: crossword dependency, Golden checksum investigation, ad preservation, RPR-001/002/003 status.

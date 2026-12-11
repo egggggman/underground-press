@@ -61,9 +61,11 @@ def inv(name):
 
 
 EDT, LTR, POL, CLS, BSP, CAL = (inv(n) for n in ("editorials", "letters", "polls", "classifieds", "business_spotlights", "community_calendar"))
-# UP-016: versioned copy revisions (originals stay in inventory.json as evidence). Subtractive/pending editorial approval.
-for _rp in sorted((CONTENT / "business_spotlights" / "revisions").glob("*.json")) if (CONTENT / "business_spotlights" / "revisions").exists() else []:
-    _r = json.loads(_rp.read_text(encoding="utf-8")); BSP[_r["id"]] = dict(BSP[_r["id"]], body=_r["body"], revision=_r["revision"])
+# UP-016/UP-019: versioned copy revisions (originals stay in inventory.json as evidence); later files override earlier ones.
+for _inv_name, _store in (("business_spotlights", BSP), ("letters", LTR)):
+    for _rp in sorted((CONTENT / _inv_name / "revisions").glob("*.json")) if (CONTENT / _inv_name / "revisions").exists() else []:
+        _r = json.loads(_rp.read_text(encoding="utf-8"))
+        _store[_r["id"]] = dict(_store[_r["id"]], **{k: _r[k] for k in ("body", "headline", "byline", "related_business", "dek") if k in _r}, revision=_r["revision"])
 AD_LIB = {a["id"]: a for a in json.loads((LIB / "ad_library.json").read_text(encoding="utf-8"))["ads"]}
 
 
@@ -138,9 +140,13 @@ def cal_line(cid):
     return f"{e(r['when'])}. {e(r['where'])}."
 
 
+def cal_box(ids):
+    return f"<p class='it'><i>{e(U.INVITE)}</i></p>" + "".join(cal_item(i) for i in ids)
+
+
 def cal_item(cid):
     c = CAL[cid]
-    return f"<p class='it'><b>{e(c['title']).upper()}.</b> {cal_line(cid)} Neighbors are invited. Newcomers are welcome.</p>"
+    return f"<p class='it'><b>{e(c['title']).upper()}.</b> {cal_line(cid)}</p>"
 
 
 def letter(lid):
@@ -235,14 +241,17 @@ def page5():
     body += text(f"<b>&ldquo;{e(CLS['CLS-035']['copy'])}&rdquo;</b>", "cap", 10.5, 8)(14, 568, 470, 24)
     body += row(494, 262, [138, 138], 164, [adb("brine-grinder", "BRINE & GRINDER"), adb("maine-comics", "MAINE COMICS")])
     body += adb("foghorn-tapes")(494, 434, 284, 158)
-    events = ["CAL-014", "CAL-017", "CAL-010", "CAL-032", "CAL-038"]
+    events = ["CAL-050", "CAL-014", "CAL-017", "CAL-010", "CAL-032", "CAL-038"]
     notices = ["CLS-015", "CLS-020", "CLS-035", "CLS-019", "CLS-033"]
-    body += bx("green", "ON THE BILL", "".join(cal_item(i) for i in events), pp.bell(18), mx=15)(14, 600, 300, 496)
-    body += bx("red", "ARTS & MUSIC NOTICES", "".join(classified(i) for i in notices), pp.crate(22), mx=14)(322, 600, 230, 496)
+    A = U.ARTS
+    article = "".join(f"<p class='it' style='margin:0 0 .55em'>{e(t)}</p>" for t in A["paragraphs"])
+    body += bx("brown", "THE SINGALONG", article, pp.lantern(20), mx=12.5)(14, 600, 336, 304)
+    body += bx("red", "ARTS & MUSIC NOTICES", "".join(classified(i) for i in notices), pp.crate(22), mx=11.5)(14, 912, 336, 184)
+    body += bx("green", "ON THE BILL", cal_box(events), pp.bell(18), mx=12.5)(358, 600, 194, 496)
     body += bx("black", "FROM BELOW-STREET", letter("LTR-005"), "", mx=13)(560, 600, 218, 200)
     body += bx("green", "READER POLL", poll_html("POL-012"), pp.cloud(24), mx=13.5)(560, 808, 218, 288)
-    ld = lead_one(c["title"].upper(), GREEN, 66)
-    dk = dek(e("Neighbors are invited to the closing-time singalong. Newcomers are welcome. ") + f"<i>{cal_line('CAL-050')}</i>", 208, 34, 12.5)
+    ld = lead_one(A["headline"], GREEN, 66)
+    dk = dek(e(A["dek"]), 208, 34, 13)
     ids = ["CAL-050", "CAL-014", "CAL-017", "CAL-010", "CAL-032", "CAL-038", "CLS-015", "CLS-020", "CLS-035", "CLS-019", "LTR-005", "CLS-033", "POL-012"]
     return page("5", "ARTS, MUSIC & ENTERTAINMENT", GREEN, ["ARTS, MUSIC &", "ENTERTAINMENT"], ["ON THE BILL", "LOCAL SOUNDS"], ld, dk, body,
                 CLS["CLS-015"]["copy"].split(".")[0] + ".", ids=ids)
@@ -262,7 +271,7 @@ def page6():
     body += text(f"<b>&ldquo;{e(sentences(LTR['LTR-010']['body'])[0])}&rdquo;</b> <i>&mdash; {e(LTR['LTR-010']['byline'])}</i>", "cap", 10.5, 8)(14, 568, 470, 24)
     body += stack(494, 262, 284, [(161, adb("harbor-heights-hardware")), (161, adb("gull-ladle"))])
     sp = lambda i, n: f"<p class='it'><b>{e(BSP[i]['headline']).upper()}.</b> {e(trim(BSP[i]['body'], n))}</p>"
-    body += bx("red", "GREAT LOST BEAR", sp("BSP-003", 2), pp.crate(22), mx=12)(14, 600, 250, 200)
+    body += bx("red", "THE WANDERING GULL TAP", sp("BSP-003", 3), pp.crate(22), mx=12)(14, 600, 250, 200)
     body += bx("green", "THE CRUST BUCKET", sp("BSP-001", 2), pp.lantern(20), mx=12)(272, 600, 250, 200)
     body += bx("black", "BUY LOCAL", f"<p class='it'><b>{e(EDT['EDT-007']['headline']).upper()}.</b> {e(EDT['EDT-007']['body'])} <i>&mdash; {e(EDT['EDT-007']['byline'])}</i></p>", "", mx=12)(530, 600, 248, 200)
     lt = "".join(letter(i) for i in ["LTR-002", "LTR-009", "LTR-019"])
@@ -290,7 +299,7 @@ def page7():
     body += stack(14, 600, 250, [(h, bx(c, t_, cl(ids), "", mx=11.5)) for c, t_, ids, h in A])
     body += stack(272, 600, 250, [(h, bx(c, t_, cl(ids), "", mx=11.5)) for c, t_, ids, h in B])
     body += stack(530, 600, 248, [
-        (200, bx("red", "COMMUNITY CALENDAR", "".join(cal_item(i) for i in ["CAL-001", "CAL-002", "CAL-011", "CAL-020"]), pp.lantern(20), mx=11)),
+        (200, bx("red", "COMMUNITY CALENDAR", cal_box(["CAL-001", "CAL-002", "CAL-011", "CAL-020"]), pp.lantern(20), mx=11)),
         (120, lambda x, y, w, h: row(x, y, [120, 120], h, [adb("myrtle-suds", "MYRTLE ST. SUDS"), adb("gull-taxi", "SEAGULL CAB CO.")])),
         (160, bx("green", "THIS WEEK'S POLL", poll_html("POL-017"), pp.cloud(24), mx=10.5))])
     ld = lead_one(t["headline"].upper(), GREEN, 58)
@@ -304,18 +313,26 @@ def page7():
 # ------------------------------------------------------------------ PAGE 10
 def page10():
     body = ""
+    P10 = U.P10
     ph = (f"<div class='mat' style='display:flex;align-items:center;justify-content:center;text-align:center;border:1.6pt dashed {INK};margin:4pt'>"
-          f"<span class='kicker' style='font-size:13pt;padding:10pt'>{e(U.P10['placeholder_label'])}<br><span style='font-size:9pt;letter-spacing:1pt'>PLACEHOLDER &mdash; NOT FINAL ART</span></span></div>")
-    body += at(14, 262, 300, 330, "adframe", f"<div class='tab'><span>SEWER CAP FILE</span><span>{e(U.P10['tab'])}</span></div>{ph}")
-    file_ = (f"<p class='it'><b>{e(U.P10['file_head'])}</b></p><p class='it'>Collect &bull; clip &bull; trade &bull; do not feed to alligators.</p>"
-             f"<p class='it'><i>{e(U.P10['lore'])}</i></p>")
+          f"<span class='kicker' style='font-size:20pt;padding:10pt;line-height:1.05'>{e(P10['frame_head'])}<br><span style='font-size:11pt;letter-spacing:1.5pt'>{e(P10['placeholder'])}</span></span></div>")
+    body += at(14, 262, 300, 330, "adframe", f"<div class='tab'><span>SEWER CAP FILE</span><span>{e(P10['tab'])}</span></div>{ph}")
+    file_ = (f"<p class='it'><b>{e(P10['file_head'])}</b></p>" + "".join(f"<p class='it'>{e(t)}</p>" for t in P10["file_text"])
+             + f"<p class='it'><i>{e(P10['distinction'])}</i></p>")
     body += bx("red", "COLLECTOR'S FILE", file_, "", mx=13)(322, 262, 200, 330)
     body += adb("cassiopeia-books")(530, 262, 248, 168)
     body += bx("green", "THE BENCH IS TRANSIT", f"<p class='it'>{e(EDT['EDT-008']['body'])} <i>&mdash; {e(EDT['EDT-008']['byline'])}</i></p>", pp.bell(18), mx=12)(530, 438, 248, 154)
-    body += bx("red", "THE READER POLL", f"<div style='column-count:2;column-gap:16pt;height:100%'>{poll_html('POL-008')}</div>", pp.cloud(24), mx=12)(14, 604, 764, 132)
-    body += at(14, 744, 764, 168, "adframe", f"<div class='tab'><span>RESERVED SPACE</span><span>COLLECTOR FEATURE</span></div><div class='mat' style='border:1.4pt dashed {INK};margin:4pt;display:flex;align-items:center;justify-content:center;text-align:center'><span class='kicker' style='font-size:13pt;padding:8pt'>FOR THE SEWER CAP COLLECTOR FEATURE AND ANY APPROVED NEXT-ISSUE MATERIAL</span></div>")
+    _p = POL["POL-008"]
+    _opts = "".join(f"<span>&#9744; {e(o)}</span>" for o in _p["options"])
+    _poll = (f"<div style='display:flex;gap:22pt;height:100%'><div style='flex:1'><p class='it'><b>{e(_p['prompt'])}</b></p>"
+             f"<p class='it' style='display:flex;flex-wrap:wrap;gap:3pt 16pt'>{_opts}</p></div>"
+             f"<div style='flex:1'><p class='it'>{e(U.POLL['instruction'])} {e(U.POLL['drop_box'])} <i>{e(U.POLL['disclaimer'])}</i></p></div></div>")
+    body += bx("red", "THE READER POLL", _poll, pp.cloud(24), mx=12)(14, 604, 764, 112)
+    feat = "".join(f"<div class='fcol'><p class='it'><b>{e(h)}.</b> {e(t)}</p></div>" for h, t in P10["feature"])
+    body += bx("brown", P10["feature_title"], f"<div style='column-count:3;column-gap:16pt;height:100%'>{feat}</div>", pp.crate(22), mx=12)(14, 724, 764, 178)
     lt = letter("LTR-012") + letter("LTR-008") + letter("LTR-006")
-    body += bx("black", "LAST WORD FROM THE READERS", f"<div style='column-count:3;column-gap:14pt;height:100%'>{lt}</div>", "", mx=12)(14, 920, 764, 176)
+    body += bx("black", "LAST WORD FROM THE READERS", f"<div style='column-count:3;column-gap:14pt;height:100%'>{lt}</div>", "", mx=12)(14, 910, 764, 130)
+    body += text(e(U.NOTICE), "cap", 9.5, 6.5)(14, 1048, 764, 44)
     ld = lead_one("THIS WEEK'S SEWER CAP", RED, 68)
     dk = dek("CUT &bull; COLLECT &bull; TRADE", 214, 30, 13)
     ids = ["EDT-008", "LTR-012", "LTR-008", "LTR-006", "POL-008"]

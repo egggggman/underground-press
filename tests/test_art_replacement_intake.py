@@ -23,11 +23,12 @@ def approval(f, **over):
     j.update(over); (f.parent / "approval.json").write_text(json.dumps(j))
 
 
-def test_seven_slots_and_exact_specs():
+def test_eight_slots_and_exact_specs():
     ids = [s["id"] for s in A.SLOTS]
-    assert ids == ["AD-P02-01", "AD-P03-01", "AD-P05-01", "AD-P06-01", "AD-P07-01", "AD-P09-01", "AD-P10-01"]
+    assert ids == ["AD-P01-01", "AD-P02-01", "AD-P03-01", "AD-P05-01", "AD-P06-01", "AD-P07-01", "AD-P09-01", "AD-P10-01"]
     assert slot("AD-P09-01")["slot_pt"] == (22, 676, 476, 248) and slot("AD-P10-01")["slot_pt"] == (19.5, 283.5, 289, 303)
     assert slot("AD-P02-01")["slot_pt"] == (14, 278, 468, 296)
+    assert slot("AD-P01-01")["slot_pt"] == (238, 430, 324, 226) and slot("AD-P01-01")["target_px"] == (1350, 942)
 
 
 def test_recovered_fog_source_checksum():

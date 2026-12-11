@@ -8,8 +8,8 @@
   "POL-008"
  ],
  "metrics": {
-  "modules": 14,
-  "occupancy": 0.907,
+  "modules": 15,
+  "occupancy": 0.917,
   "type_scales": 9
  },
  "fit": [
@@ -38,8 +38,20 @@
    "over": false
   },
   {
+   "t": "FIELD NOTES: READING A HARBOR CAP",
+   "size": 12,
+   "fill": 1,
+   "over": false
+  },
+  {
    "t": "LAST WORD FROM THE READERS",
    "size": 12,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 9.5,
    "fill": 1,
    "over": false
   }

@@ -1,0 +1,124 @@
+{
+ "version": "up019-r1",
+ "directive": "UP-019",
+ "foundation": "UP-018 5deb133",
+ "recorded_on": "2026-12-10",
+ "note": "Keeps separate: HQ-approved direction; implemented editorial changes; pending artwork; visual acceptance; technical validation; print acceptance; publication authorization. Structural acceptance is not final visual approval.",
+ "decisions": [
+  {
+   "id": "UP18-A1",
+   "title": "Portland Front Page v001 accepted as structural foundation",
+   "hq_approved_direction": {
+    "status": "approved",
+    "text": "Accepted as structural foundation only; v002 to deepen newspaper character, density and atmosphere.",
+    "source": "UP-018 HQ approval, recorded UP-019"
+   },
+   "implemented_editorial_change": "IMPLEMENTED as separate candidate v002 (v001 and Golden Image preserved)",
+   "pending_artwork": "PENDING - AD-P01-01 commissioned; v002 uses a vector stand-in",
+   "visual_acceptance": "NOT GRANTED - HQ visual approval required before any promotion",
+   "technical_validation": "see PRODUCTION_REGISTER_UP019.md",
+   "print_acceptance": "NOT ACCEPTED - physical print test pending",
+   "publication_authorization": "NOT AUTHORIZED"
+  },
+  {
+   "id": "UP18-A2",
+   "title": "Harbor Wrap & Roll replaces the Quality Shop feature and quotation (BSP-002, LTR-010)",
+   "hq_approved_direction": {
+    "status": "approved",
+    "text": "Approved; closes ER-10.",
+    "source": "UP-018 HQ approval, recorded UP-019"
+   },
+   "implemented_editorial_change": "IMPLEMENTED (BSP-002.up019.json, LTR-010.up019.json; historical Quality Shop records preserved)",
+   "pending_artwork": "PENDING - AD-P06-01 brief updated",
+   "visual_acceptance": "NOT GRANTED",
+   "technical_validation": "see PRODUCTION_REGISTER_UP019.md",
+   "print_acceptance": "NOT ACCEPTED - physical print test pending",
+   "publication_authorization": "NOT AUTHORIZED"
+  },
+  {
+   "id": "UP18-A3",
+   "title": "The Wandering Gull Tap replaces the Great Lost Bear feature (BSP-003, LTR-009)",
+   "hq_approved_direction": {
+    "status": "approved",
+    "text": "Approved; crossword dependency checked.",
+    "source": "UP-018 HQ approval, recorded UP-019"
+   },
+   "implemented_editorial_change": "IMPLEMENTED (BSP-003.up019.json, LTR-009.up019.json); crossword unchanged - see CROSSWORD_DEPENDENCY_FINDING.md",
+   "pending_artwork": "none outstanding",
+   "visual_acceptance": "NOT GRANTED",
+   "technical_validation": "see PRODUCTION_REGISTER_UP019.md",
+   "print_acceptance": "NOT ACCEPTED - physical print test pending",
+   "publication_authorization": "NOT AUTHORIZED"
+  },
+  {
+   "id": "UP18-A4",
+   "title": "Closing Time, Together integrated on Page 5; CAL-050 moved to the arts listing",
+   "hq_approved_direction": {
+    "status": "approved",
+    "text": "Approved.",
+    "source": "UP-018 HQ approval, recorded UP-019"
+   },
+   "implemented_editorial_change": "IMPLEMENTED (arts_feature.up019.json; Page 5 re-laid; ads and AD-P05-01 slot kept; chorus Thursday/Wednesday conflict reconciled)",
+   "pending_artwork": "PENDING - AD-P05-01 brief updated",
+   "visual_acceptance": "NOT GRANTED",
+   "technical_validation": "see PRODUCTION_REGISTER_UP019.md",
+   "print_acceptance": "NOT ACCEPTED - physical print test pending",
+   "publication_authorization": "NOT AUTHORIZED"
+  },
+  {
+   "id": "UP18-A5",
+   "title": "Calendar and poll corrections",
+   "hq_approved_direction": {
+    "status": "approved",
+    "text": "Approved.",
+    "source": "UP-018 HQ approval, recorded UP-019"
+   },
+   "implemented_editorial_change": "IMPLEMENTED (calendar.up019.json; invitation line printed once per listing box; green-lamp community room named consistently)",
+   "pending_artwork": "none",
+   "visual_acceptance": "NOT GRANTED",
+   "technical_validation": "see PRODUCTION_REGISTER_UP019.md",
+   "print_acceptance": "NOT ACCEPTED - physical print test pending",
+   "publication_authorization": "NOT AUTHORIZED"
+  },
+  {
+   "id": "UP18-A6",
+   "title": "Reader-facing development language removed",
+   "hq_approved_direction": {
+    "status": "approved",
+    "text": "Approved; provenance moved to the inventory and a publication notice.",
+    "source": "UP-018 HQ approval, recorded UP-019"
+   },
+   "implemented_editorial_change": "IMPLEMENTED (copy_immersion.up019.json, provenance.up019.json, publication_notice.up019.json)",
+   "pending_artwork": "none",
+   "visual_acceptance": "NOT GRANTED",
+   "technical_validation": "see PRODUCTION_REGISTER_UP019.md",
+   "print_acceptance": "NOT ACCEPTED - physical print test pending",
+   "publication_authorization": "NOT AUTHORIZED"
+  },
+  {
+   "id": "UP18-A7",
+   "title": "Sewer Cap No. 002 - Portland Harbor and the Page 10 collector feature",
+   "hq_approved_direction": {
+    "status": "approved",
+    "text": "Approved.",
+    "source": "UP-018 HQ approval, recorded UP-019"
+   },
+   "implemented_editorial_change": "IMPLEMENTED (page10.up019.json; working title removed; Field Notes feature; cap art left as labelled placeholder)",
+   "pending_artwork": "PENDING - AD-P10-01 owns final art",
+   "visual_acceptance": "NOT GRANTED",
+   "technical_validation": "see PRODUCTION_REGISTER_UP019.md",
+   "print_acceptance": "NOT ACCEPTED - physical print test pending",
+   "publication_authorization": "NOT AUTHORIZED"
+  }
+ ],
+ "er_updates": [
+  {
+   "id": "ER-10",
+   "status": "CLOSED (UP-019)",
+   "closure": "The unsupported Quality Shop feature/quotation was replaced by fictional Harbor Wrap & Roll copy; the reader quotation is fictional in-world material; no claim about the real Quality Shop or its owners is printed; historical records and LTR-010_VERIFICATION.md retained.",
+   "resolved": true,
+   "publication_blocker_closed": true,
+   "note": "Closing ER-10 removes this one blocker only; it is not print approval or publication authorization."
+  }
+ ]
+}

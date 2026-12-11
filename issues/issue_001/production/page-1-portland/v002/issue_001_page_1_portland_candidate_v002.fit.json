@@ -1,0 +1,89 @@
+{
+ "page": "1-candidate",
+ "version": "v002",
+ "metrics": {
+  "modules": 24,
+  "occupancy": 0.92,
+  "type_scales": 11
+ },
+ "fit": [
+  {
+   "t": "TODAY",
+   "size": 11.805,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "TRANSIT WATCH",
+   "size": 9.06441,
+   "fill": 1.01,
+   "over": false
+  },
+  {
+   "t": "PRESS STATUS",
+   "size": 12,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 16,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 11.2,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "",
+   "size": 20,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "WHAT WE KNOW / WHAT WE DO NOT",
+   "size": 11,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "FOR THE FOG SPELL",
+   "size": 11,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "WHEN THE FOG MOVES IN, THE BLOCK LISTENS",
+   "size": 11,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "AROUND THE BLOCK",
+   "size": 8.09247,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "INSIDE THIS ISSUE",
+   "size": 9.65106,
+   "fill": 1.01,
+   "over": false
+  },
+  {
+   "t": "PUZZLE DOJO",
+   "size": 11,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "READER POLLS",
+   "size": 10,
+   "fill": 1,
+   "over": false
+  }
+ ]
+}

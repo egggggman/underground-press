@@ -40,6 +40,12 @@ def font_css() -> str:
 # ---------------------------------------------------------------- copy parsing
 def parse_copy(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
+    # UP-019 sec.7: versioned reader-facing copy edits (COPY.md stays on disk as the original). Each edit must apply exactly once.
+    import up018 as _U
+    for _old, _new in _U.COPY_EDITS.get(path.parent.name, []):
+        _pat = (r"\s+" if _old.startswith(" ") else "") + r"\s+".join(re.escape(w) for w in _old.split())
+        text, _n = re.subn(_pat, lambda m, _r=_new: _r if not _r or not m.group(0)[0].isspace() else _r, text, count=1)
+        assert _n == 1, f"UP-019 copy edit not found exactly once: {_old[:50]!r}"
     title = re.match(r"# (.+)", text).group(1)
     sections: dict[str, list[str]] = {}
     order = []

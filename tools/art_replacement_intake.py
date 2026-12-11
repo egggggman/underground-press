@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UP-016/UP-017: Art Desk replacement intake for the SEVEN outstanding artwork deliverables. Never wires art into a page and never generates art.
+"""UP-016/UP-017: Art Desk replacement intake for the SEVEN outstanding (UP-019: AD-P01-01, 03, 05, 06, 07, 09, 10; AD-P02-01 fog art is approved art-only) artwork deliverables. Never wires art into a page and never generates art.
 
 Usage: art_replacement_intake.py [--init]
   --init   creates MISSING scaffolds only (replacements/<ID>/README.md, placement.json, v001/.gitkeep); existing scaffolds are never rewritten.
@@ -16,6 +16,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]; AD = ROOT / "issues/issue_001/art-desk"; RP = AD / "replacements"
 SLOTS = [
+    dict(id="AD-P01-01", page=1, seam="lead art slot in templates/newspaper-pages/press_page1_v002.py (Portland Front Page CANDIDATE v002; NOT the locked Golden Image)", slot_pt=(238, 430, 324, 226), file="art.png", target_px=(1350, 942), mode="slot",
+         note="Aspect 324:226 (1.434). Candidate Front Page only; the locked Golden Image is never touched. Quick Steps at the Waterfront Door: no countable figures, no faces, no identity."),
     dict(id="AD-P02-01", page=2, seam="Page 2 lead illustration (artwrap) in templates/newspaper-pages/press_pages.py", slot_pt=(14, 278, 468, 296), file="art.png", target_px=(1950, 1233), mode="slot",
          note="Production placement (UP-016C baseline), object-fit cover, currently scaled 1.07 at 50% 46%. Caption line at y=580 and Weather Desk rail at x=494 must stay clear. Standalone source recovered: see placement.json recovered_source.",
          recovered_source=dict(path="issues/issue_001/assets/art-style-studies/city-beat-fog-lead-study-v1.png", sha256="0b9c9fd7d9065b4c6154752b3814284d3741481ce0b64d0b3977af46d45f8b32", px=(1536, 1024),
@@ -27,7 +29,7 @@ SLOTS = [
     dict(id="AD-P09-01", page=9, seam="seagullotine-panel.svg via templates/puzzle-dojo/styled-v1/build_html.py", slot_pt=(22, 676, 476, 248), file="source_raster.png", target_px=(1536, 1024), mode="exact", note="Edit the 1536x1024 source at native geometry; the panel clips it; do not distort aspect. Corrections per D-013: three NYC signs, fictional Portland utility-tunnel map, keep 'Mystery Chamber'. Preserve composition and character identity."),
     dict(id="AD-P10-01", page=10, seam="collector frame in templates/newspaper-pages/press_pages_5_10.py", slot_pt=(19.5, 283.5, 289, 303), file="cap-002.png", target_px=(1204, 1262), mode="alpha", note="Continuous No. 002 PORTLAND; transparent cut-out cap about 215 pt inside the frame; fictional maritime/municipal-inspired; No. 001 unchanged; frame text unchanged. NUMBERING UNDER HQ REVIEW: see production/up-017 EDITORIAL_REVIEW ER-12."),
 ]
-EXISTING = {"AD-P02-01": "p02_00", "AD-P03-01": "p03_00", "AD-P05-01": "p05_00", "AD-P06-01": "p06_00", "AD-P07-01": "p07_00", "AD-P09-01": "p09_05", "AD-P10-01": "p10_00"}   # reference crops in packets/
+EXISTING = {"AD-P01-01": "p01_00", "AD-P02-01": "p02_00", "AD-P03-01": "p03_00", "AD-P05-01": "p05_00", "AD-P06-01": "p06_00", "AD-P07-01": "p07_00", "AD-P09-01": "p09_05", "AD-P10-01": "p10_00"}   # reference crops in packets/
 APPROVAL_KEYS = ("commission", "version", "file", "sha256", "art_approved", "scope", "approved_by", "approved_on")
 
 
@@ -113,7 +115,7 @@ def main():
             (d.parent / "README.md").write_text(f"# {s['id']}: slot reserved on Page {s['page']}\n\nPlace the approved candidate at `v001/{s['file']}` with a `v001/note.md` (source, tool, date, author). Later versions go in `v002/`, `v003/` and so on; never overwrite an earlier version. Spec: `placement.json`. Art approval is a separate `approval.json` bound to the file's SHA-256 (template: `../APPROVAL_TEMPLATE.json`). Nothing here is wired into any page until the integration gate in `../../INTEGRATION_UP014.md` and `../../INTEGRATION_UP017.md` is passed; never overwrite source masters or earlier proofs. Review proxies must not be substituted for production art.\n\n{s['note']}\n")
             (d / ".gitkeep").touch()
         rows.append((s, check(s)))
-    L = ["# Art Desk replacement intake status (UP-017)", "", "Seven deliverables. Slots are prepared; no replacement art has been received; nothing is wired into any page; no art was generated here. A state of 'ART APPROVED' would mean the art alone: press treatment, print and publication are separate gates.", "",
+    L = ["# Art Desk replacement intake status (UP-017, UP-019)", "", "Seven outstanding deliverables (AD-P01-01, 03, 05, 06, 07, 09, 10); AD-P02-01 is the approved fog art (art-only, subject to physical print testing; see Recovered source assets). Slots are prepared; no replacement art has been received; nothing is wired into any page; no art was generated here. A state of 'ART APPROVED' would mean the art alone: press treatment, print and publication are separate gates.", "",
          "| Commission | Page | Slot pt (x,y,w,h) | Reserved file | Target px | State | Detail |", "|---|---|---|---|---|---|---|"]
     for s, r in rows: L.append(f"| {s['id']} | {s['page']} | {','.join(str(v) for v in s['slot_pt'])} | replacements/{s['id']}/v001/{s['file']} | {s['target_px'][0]}x{s['target_px'][1]} | {r['state']} | {r['detail']} |")
     rec = [x for x in (recovered(s) for s in SLOTS) if x]

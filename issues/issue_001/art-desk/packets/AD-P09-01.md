@@ -1,5 +1,7 @@
 # Commission packet AD-P09-01: Page 9: Seagullotine panel - canonical correction
 
+> **UP-019: superseded by `issues/issue_001/art-desk/briefs-up019/AD-P09-01/BRIEF.md`** (current, self-contained brief). This earlier document is retained as historical evidence; where it differs, the UP-019 brief governs.
+
 Status: DRAFT commission packet for the Art Desk; nothing is commissioned or approved.
 
 - Page: 9 (Puzzle Dojo, second spread page)

@@ -29,14 +29,17 @@ def test_inventory_originals_untouched():
     assert all("{{day}}" in x["schedule"] for x in inv)
 
 
-def test_ltr010_hold_preserved():
+def test_ltr010_superseded_by_up019():
     t = (PAGES / "pages-5-10/issue_001_page_6_business_neighborhood_life.html").read_text(encoding="utf-8")
-    assert "Quality Shop wraps an Italian for travel." in t and "D. K." in t
+    # UP-019 replaced the held quotation with fictional Harbor Wrap & Roll copy; the hold is preserved in the historical v001/UP-018 evidence
+    assert "Quality Shop wraps an Italian for travel." not in t and "Harbor Wrap &amp; Roll wraps an Italian for travel." in t.replace("&amp;amp;", "&amp;") and "D. K." in t
 
 
-def test_decision_register_keeps_er10_open():
+def test_up018_register_preserved_and_er10_closed_in_up019():
     d = {x["id"]: x for x in json.loads((PAGES / "up-018/editorial_decisions.json").read_text())["decisions"]}
-    assert len(d) == 16 and d["ER-10"]["resolved"] is False and "BLOCKED" in d["ER-10"]["verification_status"].upper() + " BLOCKED"
+    assert len(d) == 16 and d["ER-10"]["resolved"] is False       # the UP-018 record is historical and never rewritten
+    u = json.loads((PAGES / "up-019/editorial_decisions.json").read_text())
+    assert u["er_updates"][0]["id"] == "ER-10" and u["er_updates"][0]["resolved"] is True and len(u["decisions"]) == 7
 
 
 def test_candidate_validator_passes():

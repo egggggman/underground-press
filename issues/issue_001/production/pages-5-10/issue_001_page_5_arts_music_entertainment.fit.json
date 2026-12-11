@@ -16,14 +16,14 @@
   "POL-012"
  ],
  "metrics": {
-  "modules": 16,
-  "occupancy": 0.922,
+  "modules": 17,
+  "occupancy": 0.92,
   "type_scales": 8
  },
  "fit": [
   {
    "t": "",
-   "size": 12.5,
+   "size": 13,
    "fill": 1,
    "over": false
   },
@@ -34,14 +34,20 @@
    "over": false
   },
   {
-   "t": "ON THE BILL",
-   "size": 15,
+   "t": "THE SINGALONG",
+   "size": 11.2274,
    "fill": 1,
    "over": false
   },
   {
    "t": "ARTS & MUSIC NOTICES",
-   "size": 14,
+   "size": 9.04099,
+   "fill": 1,
+   "over": false
+  },
+  {
+   "t": "ON THE BILL",
+   "size": 12.5,
    "fill": 1,
    "over": false
   },

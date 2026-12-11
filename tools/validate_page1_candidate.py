@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROD = ROOT / "issues/issue_001/production"
-H = PROD / "page-1-portland/v001/issue_001_page_1_portland_candidate.html"
+H1 = PROD / "page-1-portland/v001/issue_001_page_1_portland_candidate.html"
+H2 = PROD / "page-1-portland/v002/issue_001_page_1_portland_candidate_v002.html"
 GOLD = ROOT / "design-system/references/the-underground-press-golden-image.png"
 GOLD_SHA = "d424a2885e763f6bd42e84603004b039931b9576df667eeb720bd996b95f39d9"   # blob committed in 85c3246 "Establish visual Golden Image" (never modified since). NOTE: page_contract.json benchmark_sha256 (07d4e833...) names a different artifact; flagged for HQ in UP-018 report.
 BAD = ["new york", "manhattan", "brooklyn", "canal street", "franklin street", "con edison", "east river", "riverside park", "columbus park",
@@ -32,7 +33,21 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def edited(name: str) -> str:
+    """COPY.md text with the UP-019 reader-facing copy edits applied (the file on disk stays the original)."""
+    sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
+    import up018
+    text = (PROD / name / "COPY.md").read_text(encoding="utf-8")
+    for old, new in up018.COPY_EDITS.get(name, []):
+        pat = (r"\s+" if old.startswith(" ") else "") + r"\s+".join(re.escape(w) for w in old.split())
+        text, n = re.subn(pat, lambda m, r=new: r, text, count=1)
+        assert n == 1, old
+    return text
+
+
 def main() -> int:
+    v2 = "--v001" not in sys.argv
+    H = H2 if v2 else H1
     err = []
     raw = H.read_text(encoding="utf-8")
     page = norm(raw.split("</style>")[-1].split("<script>")[0])
@@ -49,10 +64,25 @@ def main() -> int:
     for name, p in MAP:
         if not re.search(re.escape(norm(name)) + r"\s+" + re.escape(p) + r"\b", page):
             err.append(f"index entry missing/mismatched: {name} {p}")
-    src = {"city-beat": norm((PROD / "city-beat/COPY.md").read_text(encoding="utf-8")), "neighborhood-watch": norm((PROD / "neighborhood-watch/COPY.md").read_text(encoding="utf-8"))}
     sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
-    import press_page1 as P1
-    for k, t in P1.STORY + [P1.KNOW, P1.WEATHER, *P1.TRANSIT]:
+    if v2:
+        import press_page1_v002 as P1
+        src = {"city-beat": norm(edited("city-beat")), "neighborhood-watch": norm(edited("neighborhood-watch"))}
+        for dev in ("fictional issue 001", "in-universe", "not a real", "working title", "placeholder", "confirmed for this"):
+            if dev in page:
+                err.append(f"production-only language printed: {dev!r}")
+        if "sewer-cap.svg" not in raw and "golden-skin/components/sewer-cap" not in raw:
+            err.append("Front Page cap preview does not use the approved Page 9 component")
+        if "quick steps at the" not in page or "waterfront door" not in page:
+            err.append("v002 headline missing")
+        if re.search(r"\b(four|three|two|five|six) (people|figures|men|women)\b", norm(P1.DEK + " " + P1.CAPTION)) and "maybe two" not in norm(P1.DEK):
+            err.append("figure count asserted in dek/caption")
+        pairs = P1.STORY + [P1.KNOW, P1.WEATHER, *P1.TRANSIT, P1.PULL, P1.ADVICE, P1.FOGLINE]
+    else:
+        import press_page1 as P1
+        src = {"city-beat": norm((PROD / "city-beat/COPY.md").read_text(encoding="utf-8")), "neighborhood-watch": norm((PROD / "neighborhood-watch/COPY.md").read_text(encoding="utf-8"))}
+        pairs = P1.STORY + [P1.KNOW, P1.WEATHER, *P1.TRANSIT]
+    for k, t in pairs:
         if norm(t) not in src[k]:
             err.append(f"not verbatim from {k} copy: {t[:60]!r}")
     if "waterfront service entrance" not in page or "maybe two" not in page:
@@ -64,7 +94,7 @@ def main() -> int:
         err.append("GOLDEN IMAGE CHECKSUM CHANGED")
     if err:
         print("\n".join("- " + x for x in err)); return 1
-    print("Portland Front Page candidate v001 valid; Golden Image checksum unchanged; index matches the ten-page map; no date; no GAP tags")
+    print(f"Portland Front Page candidate {'v002' if v2 else 'v001'} valid; Golden Image checksum unchanged; index matches the ten-page map; no date; no GAP tags")
     return 0
 
 

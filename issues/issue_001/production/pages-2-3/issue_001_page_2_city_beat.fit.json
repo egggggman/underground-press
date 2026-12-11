@@ -26,14 +26,14 @@
    "text": "WEATHER DESKFOG / LIGHT DRIZ",
    "overflow_px": 0,
    "widthOverflow_px": 0,
-   "fill": 0.9940828402366864
+   "fill": 0.7869822485207101
   },
   {
    "cls": "abs box red ",
    "text": "TRANSIT WATCHGREEN-LAMP APPR",
    "overflow_px": 0,
    "widthOverflow_px": 0,
-   "fill": 0.9809885931558935
+   "fill": 0.9163498098859315
   },
   {
    "cls": "abs cols",

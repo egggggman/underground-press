@@ -1,5 +1,7 @@
 # Commission packet AD-P10-01: Page 10: second Sewer Cap collectible (and numbering)
 
+> **UP-019: superseded by `issues/issue_001/art-desk/briefs-up019/AD-P10-01/BRIEF.md`** (current, self-contained brief). This earlier document is retained as historical evidence; where it differs, the UP-019 brief governs.
+
 Status: DRAFT commission packet for the Art Desk; nothing is commissioned or approved.
 
 - Page: 10 (Back Page)

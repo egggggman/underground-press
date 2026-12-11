@@ -1,5 +1,7 @@
 # Commission packet AD-P03-01: Page 3 hero: CRIME & NEIGHBORHOOD WATCH
 
+> **UP-019: superseded by `issues/issue_001/art-desk/briefs-up019/AD-P03-01/BRIEF.md`** (current, self-contained brief). This earlier document is retained as historical evidence; where it differs, the UP-019 brief governs.
+
 Status: DRAFT commission packet for the Art Desk; nothing is commissioned or approved.
 
 - Page: 3 (Neighborhood Watch)
