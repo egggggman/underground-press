@@ -1,0 +1,28 @@
+{
+ "revision": "UP-019-provenance-r2",
+ "supersedes": "provenance.up018.json (retained)",
+ "letters": {
+  "LTR-009": {
+   "provenance": "fictional in-world",
+   "exception": "RESOLVED: now names the fictional Wandering Gull Tap"
+  },
+  "LTR-010": {
+   "provenance": "fictional in-world",
+   "exception": "RESOLVED: now names the fictional Harbor Wrap & Roll"
+  }
+ },
+ "business_features": {
+  "BSP-002": "fictional (Harbor Wrap & Roll)",
+  "BSP-003": "fictional (The Wandering Gull Tap)"
+ },
+ "reader_facing_disclosures_removed": [
+  "fictional Issue 001 neighborhood (Page 2 weather)",
+  "in-universe reporting, not a real Portland forecast (Page 2)",
+  "Issue 001 condition, not permanent geography (Page 2)",
+  "fictional Harbor Steps notice board (Page 2)",
+  "fictional Issue 001 report (Page 3 / Front Page)",
+  "working title (Page 10)",
+  "In-world collectible: fictional ... invented harbor lore (Page 10, replaced by the collector note)"
+ ],
+ "disclosure_home": "publication notice (Page 10)"
+}

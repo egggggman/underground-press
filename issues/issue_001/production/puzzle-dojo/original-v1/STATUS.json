@@ -1,0 +1,52 @@
+{
+ "set": "original-v1",
+ "issue": "001",
+ "note": "Candidates only. Automated validation does not replace human playtesting. Nothing here is visually approved, print approved or approved for publication.",
+ "puzzles": {
+  "crossword": {
+   "functional_validation": "PASS (tools/validate_puzzle_original.py)",
+   "human_playtest": "PENDING",
+   "editorial_acceptance": "PENDING",
+   "visual_approval": "NOT_APPROVED",
+   "print_approval": "NOT_APPROVED",
+   "publication_approval": "NOT_APPROVED",
+   "open_editorial_points": [
+    "clue wording review (esp. 3-letter entries)",
+    "freeform (not fully checked) grid acceptable?",
+    "vocabulary is small: add canon entries as the world grows"
+   ]
+  },
+  "sudoku": {
+   "functional_validation": "PASS (tools/validate_puzzle_original.py)",
+   "human_playtest": "PENDING",
+   "editorial_acceptance": "PENDING",
+   "visual_approval": "NOT_APPROVED",
+   "print_approval": "NOT_APPROVED",
+   "publication_approval": "NOT_APPROVED",
+   "difficulty_assessment": "Medium: needs locked-candidates steps (3), no subsets or fish; 31 givens"
+  },
+  "neighborhood_search": {
+   "functional_validation": "PASS (tools/validate_puzzle_original.py)",
+   "human_playtest": "PENDING",
+   "editorial_acceptance": "PENDING",
+   "visual_approval": "NOT_APPROVED",
+   "print_approval": "NOT_APPROVED",
+   "publication_approval": "NOT_APPROVED",
+   "open_editorial_points": [
+    "first-unused-letter-per-row rule: is it clear enough? (playtest)",
+    "message FOUNDYOURWAY kept from v0.1"
+   ]
+  },
+  "pizza_cipher": {
+   "functional_validation": "PASS (tools/validate_puzzle_original.py)",
+   "human_playtest": "PENDING",
+   "editorial_acceptance": "PENDING",
+   "visual_approval": "NOT_APPROVED",
+   "print_approval": "NOT_APPROVED",
+   "publication_approval": "NOT_APPROVED",
+   "open_editorial_points": [
+    "destination THE GREEN LAMP replaces unsupported CANAL STREET; HQ may choose another canon-safe destination"
+   ]
+  }
+ }
+}

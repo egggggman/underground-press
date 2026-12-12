@@ -1,0 +1,17 @@
+{
+  "id": "BSP-002",
+  "revision": "up016-r1",
+  "status": "revised-pending-editorial-approval",
+  "authority": "HQ UP-016 item 6; docs/EDITORIAL_REAL_WORLD_POLICY.md items 5-6; docs/DECISIONS.md D-013",
+  "original_retained_in": "content/business_spotlights/inventory.json (unchanged; original draft remains evidence)",
+  "change_type": "subtractive only: no new facts, names or claims were written",
+  "removed": [
+    "\"the Shamos family runs a neighborhood institution built around outstanding Italian sandwiches\" (family relationship, institution claim, menu claim: unverified)",
+    "\"Specials may change, but ownership and reputation do not; editorial coverage should keep the family and the craft ahead of sales copy.\" (ownership/reputation claim and an editorial instruction, not reader copy)"
+  ],
+  "body": "At Quality Shop, the work is visible at the counter: careful layers, tight paper, familiar exchanges, and lunch moving out the door in capable hands.",
+  "residual_for_editor": [
+    "Page 6 caption quotation \"Quality Shop wraps an Italian for travel.\" (LTR-010, D. K.) still names the real business and a menu item; not changed (outside item 6).",
+    "Remaining copy is atmosphere only and still needs editorial approval; no verified facts about ownership, history or operations are asserted."
+  ]
+}

@@ -1,0 +1,7 @@
+# AD-P07-01 v001 — In Defense of the Bulletin Board
+
+Status: candidate, not approved. Prepared 2026-12-12.
+Source: ChatGPT ImageGen, generation bad87924-0f4b-46bb-b917-35c4ed2df267; Art Desk / AI-generated illustration under user direction. Original filename: a_detailed_comic_style_illustration_of_a_cluttered.png. Original raster 1570 × 1002; byte-identical source.png retained. No layered source available.
+Brief: UP-019, commit b5f73106fe22c3b940a6a39ca34a97dd297a3e6d, issues/issue_001/art-desk/briefs-up019/AD-P07-01/BRIEF.md (blob 1c1c551fbe027b6ed8f68019199b5d6f5e673e90).
+
+Six colored-header notices, abstract scribbles, tear-off tabs, colored pins, layered old papers, rubber-banded stack and feather nod illustrate the editorial. The rightmost approximately fifth is mostly bare cork for the pull-quote. The fresh square card is not strongly distinguished from the other notices; editorial review required. Cork speckling is inherent to the generated illustration, not added press treatment; review against no-grain requirement and check quote contrast. Peripheral scraps and pins are cropped intentionally by the original composition; verify 24 px safe area for important details. No readable words or numbers apparent in visual review. No real notices intended. Resampled entire raster with Lanczos to 1958 × 1250 RGB PNG, 300 DPI metadata, negligible aspect adjustment, no crop, no added texture or sharpening. Upsampling does not create original detail. Print suitability and placement remain untested.

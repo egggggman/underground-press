@@ -1,0 +1,118 @@
+canvas,frame,type,w,h,x,y,children,text_nodes
+Internal Only Canvas,08 — TMNT Mechanics,FRAME,396.0,612.0,448.0,1304.0,14,2
+Internal Only Canvas,Field Guide Tokens,VARIABLE_SET,,,,,0,0
+Internal Only Canvas,color/cream,VARIABLE,,,,,0,0
+Internal Only Canvas,color/ink,VARIABLE,,,,,0,0
+Internal Only Canvas,color/mutagen-green,VARIABLE,,,,,0,0
+Internal Only Canvas,color/sewer-green,VARIABLE,,,,,0,0
+Internal Only Canvas,color/comic-red,VARIABLE,,,,,0,0
+Internal Only Canvas,color/blue,VARIABLE,,,,,0,0
+Internal Only Canvas,color/purple,VARIABLE,,,,,0,0
+Internal Only Canvas,color/orange,VARIABLE,,,,,0,0
+Internal Only Canvas,color/yellow,VARIABLE,,,,,0,0
+Internal Only Canvas,color/white,VARIABLE,,,,,0,0
+Internal Only Canvas,radius/8,VARIABLE,,,,,0,0
+Internal Only Canvas,radius/12,VARIABLE,,,,,0,0
+Internal Only Canvas,Field Guide/Display,TEXT,23.0,29.0,0.0,0.0,0,1
+Internal Only Canvas,Field Guide/Heading,TEXT,20.0,18.0,0.0,0.0,0,1
+Internal Only Canvas,Field Guide/Body,TEXT,14.0,15.0,0.0,0.0,0,1
+Internal Only Canvas,Field Guide/Caption,TEXT,12.0,11.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / Masthead,TEXT,69.0,57.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / Section,TEXT,43.0,38.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / Headline,TEXT,34.0,32.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / Deck,TEXT,21.0,22.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / Article,TEXT,15.0,14.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / Quote,TEXT,24.0,25.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / Caption,TEXT,14.0,13.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / Label,TEXT,12.0,14.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / Notes,TEXT,18.0,21.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press / SpecTitle,TEXT,48.0,44.0,0.0,0.0,0,1
+Internal Only Canvas,Underground Press — Provisional,VARIABLE_SET,,,,,0,0
+Internal Only Canvas,Stock,VARIABLE,,,,,0,0
+Internal Only Canvas,Proof,VARIABLE,,,,,0,0
+Internal Only Canvas,Rule,VARIABLE,,,,,0,0
+Internal Only Canvas,Space/4,VARIABLE,,,,,0,0
+Internal Only Canvas,Space/8,VARIABLE,,,,,0,0
+Internal Only Canvas,Space/12,VARIABLE,,,,,0,0
+Internal Only Canvas,Space/24,VARIABLE,,,,,0,0
+Internal Only Canvas,Space/36,VARIABLE,,,,,0,0
+Internal Only Canvas,Frame,FRAME,6.0,6.0,0.0,0.0,1,0
+Internal Only Canvas,Frame,FRAME,6.0,6.0,0.0,0.0,1,0
+Internal Only Canvas,Frame,FRAME,4.0,4.0,0.0,0.0,1,0
+Internal Only Canvas,Frame,FRAME,6.0,6.0,0.0,0.0,1,0
+Internal Only Canvas,Frame,FRAME,6.0,6.0,0.0,0.0,1,0
+Internal Only Canvas,Frame,FRAME,4.0,4.0,0.0,0.0,1,0
+Internal Only Canvas,Frame,FRAME,6.0,6.0,0.0,0.0,1,0
+Internal Only Canvas,Frame,FRAME,6.0,6.0,0.0,0.0,1,0
+Internal Only Canvas,Frame,FRAME,4.0,4.0,0.0,0.0,1,0
+Internal Only Canvas,Frame,FRAME,6.0,6.0,0.0,0.0,1,0
+00 — Design HQ and Review Board,Design HQ and Review Board,FRAME,1000.0,899.0,0.0,0.0,3,14
+01 — Golden Image and Visual References,Golden Image and Visual References,FRAME,1000.0,907.0,0.0,0.0,3,14
+01 — Golden Image and Visual References,Page One — Golden Image (locked master),FRAME,1024.0,1536.0,1040.0,0.0,0,0
+02 — Existing Issue 001,Existing Issue 001,FRAME,1000.0,707.0,0.0,0.0,3,11
+02 — Existing Issue 001,UP-012A / 04 — Editorial and Opinion,FRAME,792.0,1224.0,3608.0,0.0,0,0
+02 — Existing Issue 001,"UP-012A / 05 — Arts, Music and Entertainment",FRAME,792.0,1224.0,4448.0,0.0,0,0
+02 — Existing Issue 001,UP-012A / 03 — Crime and Neighborhood Watch,FRAME,792.0,1224.0,2768.0,0.0,0,0
+02 — Existing Issue 001,UP-012A / 06 — Business and Neighborhood Life,FRAME,792.0,1224.0,1088.0,1392.0,0,0
+02 — Existing Issue 001,UP-012A / 07 — Community and Classifieds,FRAME,792.0,1224.0,1928.0,1392.0,0,0
+02 — Existing Issue 001,UP-012A / 08 — Puzzle Dojo,FRAME,792.0,1224.0,2768.0,1392.0,0,0
+02 — Existing Issue 001,UP-012A / 02 — City Beat,FRAME,792.0,1224.0,1928.0,0.0,0,0
+02 — Existing Issue 001,UP-012A / 01 — Front Page,FRAME,792.0,1224.0,1088.0,0.0,0,0
+02 — Existing Issue 001,UP-012A / 10 — Back Page and Sewer Cap,FRAME,792.0,1224.0,4448.0,1392.0,0,0
+02 — Existing Issue 001,UP-012A / 09 — Dojo Side Quests,FRAME,792.0,1224.0,3608.0,1392.0,0,0
+02 — Existing Issue 001,UP-012A — Ten-page contact sheet,FRAME,1000.0,612.5560302734375,0.0,755.0,0,0
+02 — Existing Issue 001,Design review — Front Page,TEXT,792.0,42.0,1088.0,1240.0,0,1
+02 — Existing Issue 001,Design review — City Beat,TEXT,792.0,42.0,1928.0,1240.0,0,1
+02 — Existing Issue 001,Design review — Crime and Neighborhood Watch,TEXT,792.0,42.0,2768.0,1240.0,0,1
+02 — Existing Issue 001,Design review — Editorial and Opinion,TEXT,792.0,42.0,3608.0,1240.0,0,1
+02 — Existing Issue 001,"Design review — Arts, Music and Entertainment",TEXT,792.0,63.0,4448.0,1240.0,0,1
+02 — Existing Issue 001,Design review — Business and Neighborhood Life,TEXT,792.0,42.0,1088.0,2632.0,0,1
+02 — Existing Issue 001,Design review — Community and Classifieds,TEXT,792.0,42.0,1928.0,2632.0,0,1
+02 — Existing Issue 001,Design review — Puzzle Dojo,TEXT,792.0,42.0,2768.0,2632.0,0,1
+02 — Existing Issue 001,Design review — Dojo Side Quests,TEXT,792.0,42.0,3608.0,2632.0,0,1
+02 — Existing Issue 001,Design review — Back Page and Sewer Cap,TEXT,792.0,42.0,4448.0,2632.0,0,1
+03 — Visual Audit,Visual Audit,FRAME,1140.0,2394.0,0.0,0.0,3,36
+04 — Revised Issue 001,Revised Issue 001,FRAME,1140.0,707.0,0.0,0.0,3,14
+04 — Revised Issue 001,A — Original City Beat / UP-012A proof,FRAME,792.0,1224.0,1220.0,0.0,0,0
+04 — Revised Issue 001,B — City Beat / editable candidate v0.1,FRAME,792.0,1224.0,2052.0,0.0,5,35
+04 — Revised Issue 001,Design review — B — City Beat / editable candidate v0.1,TEXT,350.0,332.0,2880.0,0.0,0,1
+04 — Revised Issue 001,Checkpoint 002 — Underground Press editorial review,FRAME,2496.0,2220.0,0.0,1344.0,4,77
+04 — Revised Issue 001,Directive 004A — Pages 3–10 comparison board,FRAME,3312.0,5447.0,2616.0,1344.0,5,27
+04 — Revised Issue 001,Directive 003 — Reusable issue bands,FRAME,840.0,432.0,6048.0,1344.0,7,15
+04 — Revised Issue 001,UP-015B · Issue 001 · Ten-page contact sheet,FRAME,1628.0,1219.5400390625,6048.0,1856.0,3,23
+04 — Revised Issue 001,Directive 003 — Production handoff,SPEC_BLOCK,850.0,1100.0,6048.0,3163.5400390625,39,0
+04 — Revised Issue 001,Directive 004 — Page 3 raw SVG import · validation hold,FRAME,1056.0,1632.0,7716.0,0.0,1,129
+04 — Revised Issue 001,Directive 004 — Page 3 import validation,SPEC_BLOCK,850.0,1100.0,8852.0,0.0,18,0
+04 — Revised Issue 001,Directive 004 — Page 3 validation candidate v0.2,FRAME,792.0,1224.0,9822.0,0.0,1,129
+04 — Revised Issue 001,Directive 004A — Page 4 raw SVG · original import,FRAME,1056.0,1632.0,10654.0,0.0,1,101
+04 — Revised Issue 001,Directive 004A — Page 4 original proof (review copy),ROUNDED_RECTANGLE,792.0,1224.0,11790.0,0.0,0,0
+04 — Revised Issue 001,Directive 004A — Page 4 Editorial & Opinion · editable v0.1,FRAME,792.0,1224.0,12630.0,0.0,1,101
+04 — Revised Issue 001,Directive 004A — Batch 1 validation,SPEC_BLOCK,850.0,1100.0,13502.0,0.0,12,0
+04 — Revised Issue 001,Directive 004A — Page 6 raw SVG · original import,FRAME,1056.0,1632.0,14527.0,1740.0,1,78
+04 — Revised Issue 001,Directive 004A — Page 5 raw SVG · original import,FRAME,1056.0,1632.0,14527.0,0.0,1,96
+04 — Revised Issue 001,Directive 004A — Page 7 raw SVG · original import,FRAME,1056.0,1632.0,14527.0,3480.0,1,116
+04 — Revised Issue 001,Directive 004A — Page 10 raw SVG · original import,FRAME,1056.0,1632.0,14527.0,5220.0,1,99
+04 — Revised Issue 001,Directive 004A — Page 5 original proof (review copy),ROUNDED_RECTANGLE,792.0,1224.0,15663.0,0.0,0,0
+04 — Revised Issue 001,"Directive 004A — Page 5 Arts, Music & Entertainment · editable v0.1",FRAME,792.0,1224.0,16503.0,0.0,1,96
+04 — Revised Issue 001,Directive 004A — Page 6 original proof (review copy),ROUNDED_RECTANGLE,792.0,1224.0,15663.0,1740.0,0,0
+04 — Revised Issue 001,Directive 004A — Page 6 Business & Neighborhood Life · editable v0.1,FRAME,792.0,1224.0,16503.0,1740.0,1,78
+04 — Revised Issue 001,Directive 004A — Page 7 original proof (review copy),ROUNDED_RECTANGLE,792.0,1224.0,15663.0,3480.0,0,0
+04 — Revised Issue 001,Directive 004A — Page 7 Community & Classifieds · editable v0.1,FRAME,792.0,1224.0,16503.0,3480.0,1,116
+04 — Revised Issue 001,Directive 004A — Page 10 original proof (review copy),ROUNDED_RECTANGLE,792.0,1224.0,15663.0,5220.0,0,0
+04 — Revised Issue 001,Directive 004A — Page 10 Back Page & Sewer Cap · editable v0.1,FRAME,792.0,1224.0,16503.0,5220.0,1,99
+04 — Revised Issue 001,UP-015B · Page 8 · original review SVG (locked),FRAME,1056.0,1632.0,17455.0,0.0,2,398
+04 — Revised Issue 001,UP-015B · Page 9 · original review SVG (locked),FRAME,1056.0,1632.0,17455.0,1776.0,1,40
+04 — Revised Issue 001,UP-015B · Page 9 · Dojo Side Quests · editable review candidate,FRAME,792.0,1224.0,18671.0,1776.0,1,40
+04 — Revised Issue 001,UP-015B · Page 8 · Puzzle Dojo · editable review candidate,FRAME,792.0,1224.0,18671.0,0.0,2,398
+04 — Revised Issue 001,Directive 005 · Full-page preview gallery,FRAME,4360.0,3085.0,7716.0,1856.0,3,24
+04 — Revised Issue 001,Directive 005 · Measured layout specifications,SPEC_BLOCK,850.0,1100.0,12251.0,3164.0,42,0
+04 — Revised Issue 001,Directive 005 · Final design handoff,SPEC_BLOCK,850.0,1100.0,13276.0,3164.0,29,0
+05 — Typography and Design System,Typography and Design System,FRAME,1000.0,1213.0,0.0,0.0,11,38
+05 — Typography and Design System,Typography,FRAME,1000.0,686.0,1080.0,0.0,4,13
+05 — Typography and Design System,Screen palette,FRAME,1000.0,686.0,2160.0,0.0,4,10
+05 — Typography and Design System,Spacing and trim,FRAME,1000.0,686.0,3240.0,0.0,4,12
+06 — Advertisements and Classifieds,Advertisements and Classifieds,FRAME,1000.0,807.0,0.0,0.0,3,14
+07 — Puzzle Dojo,Puzzle Dojo,FRAME,1000.0,832.0,0.0,0.0,3,14
+08 — Art Desk,Art Desk,FRAME,1140.0,1617.0,0.0,0.0,3,30
+09 — Sewer Cap Collector’s File,Sewer Cap Collector’s File,FRAME,1000.0,657.0,0.0,0.0,3,11
+10 — Production Handoff,Production Handoff,FRAME,1000.0,1082.0,0.0,0.0,3,17

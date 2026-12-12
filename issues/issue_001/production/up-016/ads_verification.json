@@ -1,0 +1,318 @@
+{
+ "5": [
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved_v2/brine-grinder-v2.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved_v2/brine-grinder-v2.png",
+   "natural_px": [
+    506,
+    522
+   ],
+   "placed_pt": {
+    "x": 499.5,
+    "y": 283.5,
+    "w": 127.0,
+    "h": 137.0
+   },
+   "effective_ppi": 287.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 17.67,
+   "pct_area_cropped_by_fit": 0
+  },
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved_v2/maine-comics-v2.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved_v2/maine-comics-v2.png",
+   "natural_px": [
+    500,
+    521
+   ],
+   "placed_pt": {
+    "x": 645.5,
+    "y": 283.5,
+    "w": 127.0,
+    "h": 137.0
+   },
+   "effective_ppi": 283.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 16.99,
+   "pct_area_cropped_by_fit": 0
+  },
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved/foghorn-tapes.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/foghorn-tapes.png",
+   "natural_px": [
+    1536,
+    1024
+   ],
+   "placed_pt": {
+    "x": 499.5,
+    "y": 455.5,
+    "w": 273,
+    "h": 131.0
+   },
+   "effective_ppi": 405.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 14.21,
+   "pct_area_cropped_by_fit": 0
+  }
+ ],
+ "6": [
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved/harbor-heights-hardware.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/harbor-heights-hardware.png",
+   "natural_px": [
+    1536,
+    1024
+   ],
+   "placed_pt": {
+    "x": 499.5,
+    "y": 283.5,
+    "w": 273,
+    "h": 134.0
+   },
+   "effective_ppi": 405.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 12.76,
+   "pct_area_cropped_by_fit": 0
+  },
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved/gull-ladle.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/gull-ladle.png",
+   "natural_px": [
+    1536,
+    1024
+   ],
+   "placed_pt": {
+    "x": 499.5,
+    "y": 452.5,
+    "w": 273,
+    "h": 134.0
+   },
+   "effective_ppi": 405.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 13.8,
+   "pct_area_cropped_by_fit": 0
+  },
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved_v2/portland-pipe-drain-v2.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved_v2/portland-pipe-drain-v2.png",
+   "natural_px": [
+    772,
+    481
+   ],
+   "placed_pt": {
+    "x": 357.5,
+    "y": 829.5,
+    "w": 199.0,
+    "h": 113.0
+   },
+   "effective_ppi": 279.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 13.08,
+   "pct_area_cropped_by_fit": 0
+  },
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved_v2/coastal-byte-v2.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved_v2/coastal-byte-v2.png",
+   "natural_px": [
+    734,
+    478
+   ],
+   "placed_pt": {
+    "x": 357.5,
+    "y": 977.5,
+    "w": 199.0,
+    "h": 113.0
+   },
+   "effective_ppi": 266.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 14.72,
+   "pct_area_cropped_by_fit": 0
+  }
+ ],
+ "7": [
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved/alice-alterations.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/alice-alterations.png",
+   "natural_px": [
+    1536,
+    1024
+   ],
+   "placed_pt": {
+    "x": 499.5,
+    "y": 283.5,
+    "w": 273,
+    "h": 134.0
+   },
+   "effective_ppi": 405.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 15.73,
+   "pct_area_cropped_by_fit": 0
+  },
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved/quality-cuts.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/quality-cuts.png",
+   "natural_px": [
+    1536,
+    1024
+   ],
+   "placed_pt": {
+    "x": 499.5,
+    "y": 452.5,
+    "w": 273,
+    "h": 134.0
+   },
+   "effective_ppi": 405.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 13.71,
+   "pct_area_cropped_by_fit": 0
+  },
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved/myrtle-suds.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/myrtle-suds.png",
+   "natural_px": [
+    1536,
+    1024
+   ],
+   "placed_pt": {
+    "x": 535.5,
+    "y": 829.5,
+    "w": 109.0,
+    "h": 93.0
+   },
+   "effective_ppi": 1015.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 16.96,
+   "pct_area_cropped_by_fit": 0
+  },
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved/gull-taxi.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/gull-taxi.png",
+   "natural_px": [
+    1536,
+    1024
+   ],
+   "placed_pt": {
+    "x": 663.5,
+    "y": 829.5,
+    "w": 109.0,
+    "h": 93.0
+   },
+   "effective_ppi": 1015.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 20.24,
+   "pct_area_cropped_by_fit": 0
+  }
+ ],
+ "9": [],
+ "10": [
+  {
+   "kind": "img",
+   "file": "design-system/ad-library/approved/cassiopeia-books.png",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/cassiopeia-books.png",
+   "natural_px": [
+    1536,
+    1024
+   ],
+   "placed_pt": {
+    "x": 535.5,
+    "y": 283.5,
+    "w": 237,
+    "h": 141.0
+   },
+   "effective_ppi": 467.0,
+   "object_fit": "contain",
+   "blurred_mean_abs_diff": 7.55,
+   "pct_area_cropped_by_fit": 0
+  }
+ ],
+ "9_embedded_in_components": [
+  {
+   "component": "ad-slot.svg",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/crust-bucket.png",
+   "embedded_px": [
+    1536,
+    1024
+   ],
+   "bytes": 2268069
+  },
+  {
+   "component": "mini-slot.svg",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/tonys-donuts.png",
+   "embedded_px": [
+    1536,
+    1024
+   ],
+   "bytes": 2982068
+  },
+  {
+   "component": "mini-slot.svg",
+   "byte_identical_to_approved_master": true,
+   "approved_master": "design-system/ad-library/approved/deez-bait-coupon.png",
+   "embedded_px": [
+    1774,
+    887
+   ],
+   "bytes": 3049309
+  }
+ ],
+ "page9_assignments": {
+  "issue": 1,
+  "note": "Layout preview only. Artwork approval is not publication approval, and Issue 1's page lock still decides what actually runs.",
+  "slots": {
+   "ad": "crust-bucket",
+   "mini_ads": [
+    "tonys-donuts",
+    "deez-bait-coupon"
+   ]
+  },
+  "approvals": {
+   "artwork": "approved",
+   "placement": "pending editorial",
+   "print_proof": "pending"
+  },
+  "pool": [
+   "crust-bucket",
+   "tonys-donuts",
+   "myrtle-suds",
+   "foghorn-tapes",
+   "harbor-heights-hardware",
+   "gull-ladle",
+   "cassiopeia-books",
+   "quality-cuts",
+   "deez-bait",
+   "deez-bait-coupon",
+   "alice-alterations",
+   "gull-taxi",
+   "portland-pipe-drain",
+   "coastal-byte",
+   "maine-comics",
+   "snappers-market",
+   "brine-grinder"
+  ]
+ }
+}

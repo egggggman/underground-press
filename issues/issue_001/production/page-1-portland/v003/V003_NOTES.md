@@ -1,0 +1,5 @@
+# Portland Front Page candidate v003 (UP-019 / AD-P01-01 integration)
+
+Derived from v002 by `templates/newspaper-pages/press_page1_v003.py` (v002 builder unchanged). The only change is the lead slot: the HQ-accepted AD-P01-01 v001 art (`replacements/AD-P01-01/v001/art.png`, sha256 `528db3762eadef40d3c3f36a1941057610038f00b3db72b54646d9eb391d9c54`, art-only approval record in the same folder) replaces the vector stand-in. The art is referenced in place, unaltered, object-fit cover in the 324 x 226 pt slot (placed at 300 ppi, no scaling beyond the slot border). The build asserts the file checksum against the approval.
+
+Evidence: v002 and v003 renders differ ONLY inside the lead-art slot (bbox 240,432 to 559,654 pt); 0 pixels differ elsewhere. No press treatment was applied; no print or publication approval is implied. v001, v002 and the Golden Image are preserved. `actual_size_slot_crop_v003.png` is a 1:1 crop of the page render around the slot (2112 x 3264 px page = 192 px/in; the art itself is 300 ppi in the file).

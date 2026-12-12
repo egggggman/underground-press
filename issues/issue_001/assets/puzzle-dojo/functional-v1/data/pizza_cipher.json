@@ -1,0 +1,22 @@
+{
+ "title": "Pizza Cipher",
+ "instruction_v0_1": "Decode by moving each letter three slices counterclockwise.",
+ "ciphertext": [
+  "PHHW PH EHORZ",
+  "FDQDO VWUHHW"
+ ],
+ "plaintext": [
+  "MEET ME BELOW",
+  "CANAL STREET"
+ ],
+ "shift": 3,
+ "wheel": {
+  "order": "A-Z clockwise, A at top",
+  "decode": "move each letter 3 slices counterclockwise (back 3)",
+  "example": {
+   "coded": "S",
+   "plain": "P"
+  }
+ },
+ "contains_answers": true
+}

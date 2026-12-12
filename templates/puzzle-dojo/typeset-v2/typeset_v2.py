@@ -24,14 +24,21 @@ HERE = Path(__file__).resolve().parent
 FONTS = HERE.parent / "golden-skin" / "fonts"
 LIB = Path("/usr/share/fonts/truetype/liberation")  # metric stand-ins for the original Arial/Times widths
 
+def _font(name: str) -> Path:   # RPR-001: fail early with the acquisition command
+    p = FONTS / name
+    if not p.is_file():
+        raise SystemExit(f"missing font subset {name}: run `python templates/newspaper-pages/fetch_fonts.py`")
+    return p
+
+
 # family -> (css name, woff file)
 FACE = {
-    "bang": ("Bangers", "Bangers-Regular-ascii.woff"),
-    "bebas": ("Bebas Neue", "BebasNeue-Regular-ascii.woff"),
-    "serif": ("PT Serif", "PTSerif-Regular-ascii.woff"),
-    "serifi": ("PT Serif Italic", "PTSerif-Italic-ascii.woff"),
-    "narrow": ("PT Sans Narrow", "PTSansNarrow-Regular-ascii.woff"),
-    "narrowb": ("PT Sans Narrow Bold", "PTSansNarrow-Bold-ascii.woff"),
+    "bang": ("Bangers", "Bangers-Regular-latin.woff"),
+    "bebas": ("Bebas Neue", "BebasNeue-Regular-latin.woff"),
+    "serif": ("PT Serif", "PTSerif-Regular-latin.woff"),
+    "serifi": ("PT Serif Italic", "PTSerif-Italic-latin.woff"),
+    "narrow": ("PT Sans Narrow", "PTSansNarrow-Regular-latin.woff"),
+    "narrowb": ("PT Sans Narrow Bold", "PTSansNarrow-Bold-latin.woff"),
 }
 
 # original glyph-font id -> role, selected by (id, size) -> (face, size multiplier, anchor, letter-spacing)
@@ -154,7 +161,7 @@ def typeset_pdf_asset(src: Path, dst: Path, W: float, H: float, faces: set[str])
     new = "".join(out)
     new = DEF.sub("", new)
     css = "".join(
-        f"@font-face{{font-family:'{FACE[f][0]}';src:url(data:font/woff;base64,{base64.b64encode((FONTS / FACE[f][1]).read_bytes()).decode()}) format('woff');}}"
+        f"@font-face{{font-family:'{FACE[f][0]}';src:url(data:font/woff;base64,{base64.b64encode(_font(FACE[f][1]).read_bytes()).decode()}) format('woff');}}"
         for f in sorted(faces))
     new = new.replace("</defs>", f"<style>{css}</style>\n</defs>", 1)
     dst.write_text(new, encoding="utf-8")
@@ -223,7 +230,7 @@ def typeset_neighborhood(src: Path, dst: Path) -> None:
             t.text = c
             parent.insert(idx + j, t)
     css = "".join(
-        f"@font-face{{font-family:'{FACE[f][0]}';src:url(data:font/woff;base64,{base64.b64encode((FONTS / FACE[f][1]).read_bytes()).decode()}) format('woff');}}"
+        f"@font-face{{font-family:'{FACE[f][0]}';src:url(data:font/woff;base64,{base64.b64encode(_font(FACE[f][1]).read_bytes()).decode()}) format('woff');}}"
         for f in sorted(used))
     style = ET.Element(ns + "style")
     style.text = css

@@ -1,0 +1,10 @@
+{
+  "version": "functional-v1",
+  "note": "Functional validation, visual approval, print approval and human playtest are tracked separately. Automated gates are run by tools/validate_puzzle_functional.py.",
+  "puzzles": {
+    "crossword": {"functional_validation": "AUTOMATED_PASS_PENDING_EDITORIAL_CLUE_APPROVAL", "visual_approval": "NOT_APPROVED", "print_approval": "NOT_APPROVED", "human_playtest": "PENDING", "open": "Clues 14A, 43A, 60A are proposed corrections awaiting editorial approval."},
+    "sudoku": {"functional_validation": "AUTOMATED_PASS", "visual_approval": "NOT_APPROVED", "print_approval": "NOT_APPROVED", "human_playtest": "PENDING", "open": "Puzzle is a widely published sample grid; originality is an editorial decision."},
+    "neighborhood_search": {"functional_validation": "AUTOMATED_PASS", "visual_approval": "NOT_APPROVED", "print_approval": "NOT_APPROVED", "human_playtest": "PENDING", "open": "Marked cells are printed from the start, so the hidden message is readable without finding words; editorial to confirm that is intended."},
+    "pizza_cipher": {"functional_validation": "AUTOMATED_PASS", "visual_approval": "NOT_APPROVED", "print_approval": "NOT_APPROVED", "human_playtest": "PENDING", "open": "Wheel and instruction wording are additions to the v0.1 puzzle; editorial to confirm."}
+  }
+}

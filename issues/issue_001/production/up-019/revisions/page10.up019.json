@@ -1,0 +1,39 @@
+{
+ "revision": "UP-019-p10-r2",
+ "status": "HQ-approved direction (UP-019 sec.8); copy proposed for editorial polish review; art pending (AD-P10-01)",
+ "supersedes": "page10.up018.json (retained)",
+ "frame_head": "PORTLAND HARBOR",
+ "tab": "NO. 002",
+ "placeholder": "ARTWORK PENDING",
+ "file_head": "#002 — PORTLAND HARBOR.",
+ "file_text": [
+  "Where No. 001 kept to the neighborhood and its green lamp, No. 002 turns toward the water. The harbor is invented, and so is every rope, rivet and ring of it.",
+  "Cut it out, collect it, trade it. Numbers keep counting from issue to issue.",
+  "Collect • clip • trade • do not feed to alligators."
+ ],
+ "distinction": "These caps are made-up collectibles, not copies of real street hardware.",
+ "feature_title": "FIELD NOTES: READING A HARBOR CAP",
+ "feature_tab": "COLLECTOR'S DESK",
+ "feature": [
+  [
+   "WHAT TO LOOK FOR",
+   "Collectors sort their finds by where the water is. Look for the rope-knot border that never quite ties, the bell buoy riding the swell, the gull on the rim that seems to have noticed your sandwich, and the stamped number, which is the only thing on the cap anyone agrees about."
+  ],
+  [
+   "DESIGN HISTORY",
+   "The Portland Harbor design is told as a bit of harbor-district lore: a cap cast for a waterline that exists only in this paper, with a lamp-glow that nods to the green lamp where No. 001 began. Nobody has found the foundry. Nobody is looking very hard."
+  ],
+  [
+   "TRADING TIP",
+   "Cut along the rim, keep your corners square, and trade face up. A clean No. 001 for a clean No. 002 is considered a fair swap, and a gull is never a fair swap for anything."
+  ]
+ ],
+ "required_art_details": [
+  "rope-knot border",
+  "bell buoy",
+  "one gull on the rim",
+  "stamped number 002",
+  "faint lamp-glow nod to No. 001"
+ ],
+ "removed": "working-title designation; development labels"
+}

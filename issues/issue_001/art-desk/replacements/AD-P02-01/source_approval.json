@@ -1,0 +1,19 @@
+{
+ "commission": "AD-P02-01",
+ "version": "source",
+ "file": "issues/issue_001/assets/art-style-studies/city-beat-fog-lead-study-v1.png",
+ "sha256": "0b9c9fd7d9065b4c6154752b3814284d3741481ce0b64d0b3977af46d45f8b32",
+ "art_approved": true,
+ "scope": "art-only",
+ "approved_by": "HQ (UP-018 directive, ER-13)",
+ "approved_on": "2026-12-10",
+ "placement": "Page 2 existing placement x14 y278 468x296 pt, object-fit cover, ~221 ppi (as built in UP-016C)",
+ "authorship": "UNKNOWN",
+ "tool": "UNKNOWN",
+ "creation_date": "UNKNOWN (first committed 2026-08-08 in f891104 by egggggman)",
+ "conditions": [
+  "Print suitability subject to physical proof",
+  "Do not upscale or regenerate",
+  "Does not approve the press treatment, print or publication"
+ ]
+}

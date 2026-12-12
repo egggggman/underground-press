@@ -1,0 +1,27 @@
+{
+ "commission": "AD-P01-01",
+ "page": 1,
+ "seam": "lead art slot in templates/newspaper-pages/press_page1_v002.py (Portland Front Page CANDIDATE v002; NOT the locked Golden Image)",
+ "slot_pt": {
+  "x": 238,
+  "y": 430,
+  "w": 324,
+  "h": 226
+ },
+ "reserved_file": "replacements/AD-P01-01/v001/art.png",
+ "target_px": [
+  1350,
+  942
+ ],
+ "intake_mode": "slot",
+ "clipping": "Aspect 324:226 (1.434). Candidate Front Page only; the locked Golden Image is never touched. Quick Steps at the Waterfront Door: no countable figures, no faces, no identity.",
+ "packet": "issues/issue_001/art-desk/packets/AD-P01-01.md",
+ "existing_art_reference": "issues/issue_001/art-desk/packets/p01_00.existing.jpg",
+ "status": "awaiting approved art; do not generate or substitute",
+ "required_with_candidate": [
+  "note.md with source, tool, date, author",
+  "SHA-256",
+  "editor approval of the art alone (separate from press treatment)"
+ ],
+ "brief": "issues/issue_001/art-desk/briefs-up019/AD-P01-01/BRIEF.md"
+}

@@ -1,0 +1,27 @@
+{
+ "crossword": {
+  "w": 468,
+  "h": 380,
+  "cell_pt": 21,
+  "number_pt": 6.2
+ },
+ "crossword-clues": {
+  "w": 748,
+  "h": 245,
+  "font_pt": 8.0
+ },
+ "neighborhood-search": {
+  "w": 508,
+  "h": 500,
+  "cell_pt": 22,
+  "letter_pt": 16,
+  "word_pt": 14.5
+ },
+ "pizza-cipher": {
+  "w": 440,
+  "h": 280,
+  "cipher_pt": 17,
+  "instruction_pt": 11.5,
+  "wheel_letter_pt": 12.5
+ }
+}

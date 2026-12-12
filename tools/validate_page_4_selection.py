@@ -41,8 +41,15 @@ def main() -> int:
         if item["status"] != "approved-inventory":
             errors.append(f"{i}: status {item['status']!r}")
         for field in ("body", "byline", "prompt", "method", "disclaimer"):
+            if i.startswith("POL") and field in ("method", "disclaimer"):
+                continue   # UP-018: replaced by the shared poll frame, checked below
             if item.get(field) and not printed(item[field]):
                 errors.append(f"{i}: {field} not printed verbatim")
+        if i.startswith("POL"):
+            pf = json.loads((ROOT / "issues/issue_001/production/up-018/revisions/polls.up018.json").read_text(encoding="utf-8"))
+            for k in ("instruction", "drop_box", "disclaimer"):
+                if not printed(pf[k]):
+                    errors.append(f"{i}: UP-018 poll {k} not printed verbatim")
         head = item.get("headline")
         if head and not all(printed(part) for part in head.split(":")):
             errors.append(f"{i}: headline not printed verbatim")

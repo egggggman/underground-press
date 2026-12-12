@@ -1,0 +1,48 @@
+{
+ "revision": "UP-018-provenance-r1",
+ "policy": "ER-11: letters, anonymous sources and neighborhood reporting are treated as fictional in-world newsroom material. This does not authorize fabricated testimony about real people or unsupported claims about real businesses.",
+ "default_provenance": "fictional in-world newsroom material (reader mail)",
+ "inventory_untouched": true,
+ "letters": {
+  "LTR-002": {
+   "byline": "A third-shift reader",
+   "provenance": "fictional in-world",
+   "exception": null
+  },
+  "LTR-005": {
+   "byline": "Name withheld",
+   "provenance": "fictional in-world",
+   "exception": null
+  },
+  "LTR-006": {
+   "byline": "C. Bell",
+   "provenance": "fictional in-world",
+   "exception": null
+  },
+  "LTR-008": {
+   "byline": "Ruth S.",
+   "provenance": "fictional in-world",
+   "exception": null
+  },
+  "LTR-009": {
+   "byline": "A loyal skeptic",
+   "provenance": "fictional in-world",
+   "exception": "Names a real business (Great Lost Bear) with a quoted opinion about its ranch; review individually; see ER-14 fictional replacement proposal"
+  },
+  "LTR-010": {
+   "byline": "D. K.",
+   "provenance": "fictional in-world",
+   "exception": "Names a real business (Quality Shop); stays on ER-10 verification hold"
+  },
+  "LTR-012": {
+   "byline": "Mae L.",
+   "provenance": "fictional in-world",
+   "exception": null
+  },
+  "LTR-019": {
+   "byline": "A careful shopper",
+   "provenance": "fictional in-world",
+   "exception": null
+  }
+ }
+}

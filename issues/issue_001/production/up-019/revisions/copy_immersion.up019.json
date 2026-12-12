@@ -1,0 +1,35 @@
+{
+ "revision": "UP-019-immersion-r1",
+ "status": "implemented; HQ-approved scope (UP-019 sec.7); provenance moved to inventory/notice",
+ "originals": "city-beat/COPY.md and neighborhood-watch/COPY.md unchanged on disk",
+ "edits": {
+  "city-beat": [
+   [
+    "Desk outlook for the fictional Issue 001 neighborhood: dense harbor fog",
+    "Desk outlook: dense harbor fog"
+   ],
+   [
+    " This is in-universe reporting, not a real Portland forecast.",
+    ""
+   ],
+   [
+    " The delay is an Issue 001 condition, not permanent geography.",
+    ""
+   ],
+   [
+    "Meet at the fictional Harbor Steps notice board.",
+    "Meet at the Harbor Steps notice board."
+   ]
+  ],
+  "neighborhood-watch": [
+   [
+    "Confirmed for this fictional Issue 001 report: neighbors filed",
+    "Confirmed: neighbors filed"
+   ]
+  ]
+ },
+ "provenance_moved_to": [
+  "up-019/revisions/publication_notice.up019.json",
+  "up-019/revisions/provenance.up019.json"
+ ]
+}

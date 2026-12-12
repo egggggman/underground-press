@@ -1,0 +1,18 @@
+{
+ "revision": "UP-019-cal-r2",
+ "status": "HQ-approved direction (UP-019); implemented for review; visual acceptance pending",
+ "supersedes_entries": "calendar.up018.json (retained)",
+ "reason": "Reconcile the CLS-015 classified ('Neighborhood chorus ... Thursday rehearsal') with CAL-014; free Thursday-evening room slot by moving CAL-038. Relative in-world scheduling only; no real-world schedules.",
+ "entries": {
+  "CAL-014": {
+   "when": "Thursday, after the evening bell",
+   "where": "Green-lamp community room"
+  },
+  "CAL-038": {
+   "when": "Monday, after the evening bell",
+   "where": "Green-lamp community room"
+  }
+ },
+ "invitation_line": "Neighbors are invited. Newcomers are welcome.",
+ "invitation_line_policy": "printed once per listing box, not repeated on every entry"
+}

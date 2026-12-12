@@ -67,3 +67,7 @@ Deez Bait (full ad; the coupon is on Page 9), The Snapper's Market (regeneration
 4. Second sewer cap, and lore note for the cap shown.
 5. Commissioned or approved art for the placeholder pieces: fog study excepted, all dominant art on Pages 3, 5, 6, 7 is vector placeholder.
 6. Puzzle answer keys (Pages 8-9) remain tracked and missing.
+
+## UP-018 update (editorial closure, 2026-12-10)
+
+Page 10 no longer shows the No. 001 art: the cap slot is a labelled placeholder for Sewer Cap **No. 002** (commission AD-P10-01, Art Desk owns the art). Page 9 carries Portland Sewer Cap **No. 001** (existing approved art). The Page 10 calendar, NEXT ISSUE box and POL-001/POL-003 are removed; space is reserved for the collector feature. Page 5 and Page 7 calendars use proposed relative schedules (`issues/issue_001/production/up-018/revisions/`). Retained polls: POL-010, 012, 013, 017, 008. Originals in `content/*/inventory.json` are unchanged.

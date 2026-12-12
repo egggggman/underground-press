@@ -1,0 +1,60 @@
+{
+ "source": "37058ecc-The_Underground_Press___Issue_001.fig",
+ "source_sha256": "f06357bf644b03d608e2ccb45bee062c5b5d1928d670b4a9538048bfb24a40e0",
+ "source_bytes": 31222705,
+ "archive_entries": 45,
+ "fig_kiwi_version": 110,
+ "chunk_sizes": [
+  31131,
+  2422622
+ ],
+ "schema_definitions": 675,
+ "data_bytes_decoded": 14461143,
+ "meta": {
+  "client_meta": {
+   "background_color": {
+    "r": 0.9607843160629272,
+    "g": 0.9607843160629272,
+    "b": 0.9607843160629272,
+    "a": 1
+   },
+   "thumbnail_size": {
+    "width": 400,
+    "height": 360
+   },
+   "render_coordinates": {
+    "x": 0,
+    "y": 0,
+    "width": 1000,
+    "height": 899
+   }
+  },
+  "file_name": "The Underground Press — Issue 001",
+  "developer_related_links": [],
+  "exported_at": "2026-12-11T00:34:21.309Z"
+ },
+ "message_keys": [
+  "type",
+  "sessionID",
+  "ackID",
+  "originFileKey",
+  "nodeChangeOrder",
+  "nodeChanges",
+  "blobs"
+ ],
+ "node_count": 12709,
+ "blob_count": 4073,
+ "node_types": {
+  "DOCUMENT": 1,
+  "CANVAS": 12,
+  "VARIABLE_SET": 2,
+  "VARIABLE": 20,
+  "TEXT": 2590,
+  "FRAME": 2685,
+  "VECTOR": 4485,
+  "INSTANCE": 27,
+  "ROUNDED_RECTANGLE": 157,
+  "SYMBOL": 22,
+  "SPEC_BLOCK": 2708
+ }
+}

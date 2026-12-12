@@ -1,0 +1,37 @@
+{
+ "AD-P01-01": {
+  "BRIEF.md": "c3a5e6115b9ba85fed9d69c1ac26ccd07e8ed85c4d184db6cd1b612259339cec",
+  "context_page_1_slot_outlined.jpg": "47ac6beb44d53a4317889286a372ad34b9cb21a8cb2335aa3c64d0ef91bce5dd",
+  "existing_stand_in.jpg": "21bc487b6ff5d373c7c8d3a2d24507f6cce01d0e9ad550d60bc61ec9f20aa7e7"
+ },
+ "AD-P03-01": {
+  "BRIEF.md": "a358c7e723292443dec096ebe41ae3c4ee1658e977615ba4a81491a75f0e0eec",
+  "context_page_3_slot_outlined.jpg": "943857ea4b1885f519e0f0ba33943db1e8b3d1b2e94d6b2d9f640d751f21dd7b",
+  "existing_stand_in.jpg": "d006c02d463ab1aeac9178cf64fd834793a724b79bdf46a1ba061cd40e9fa1b6"
+ },
+ "AD-P05-01": {
+  "BRIEF.md": "663a645601862f11ef0c3d4264d845c80b0805b574f0de6619635050fe51e901",
+  "context_page_5_slot_outlined.jpg": "e7571b251e7ad414190d2a60e6e96f03e08a0dd440db5e1030e1b6820981e81f",
+  "existing_stand_in.jpg": "eb69549471b60ba2940d597142d5ea8b4ecd22d4690e429eedf06ba8254f4e06"
+ },
+ "AD-P06-01": {
+  "BRIEF.md": "d650c234ef811dfecbb42748c859d703047c4ab8a77cf19025099c7135141a96",
+  "context_page_6_slot_outlined.jpg": "304688b19daf10f78158e45095642f602e665d359c46657712a06a2ebff4f1c2",
+  "existing_stand_in.jpg": "6fcf70ed3e8790782e77a6cd7f415c3d5baca1af9abcb669cdf73059e90a1201"
+ },
+ "AD-P07-01": {
+  "BRIEF.md": "76d50efe292ced142c4a535fcf1c41bec86acb6b00a0d55caa8390594c97034f",
+  "context_page_7_slot_outlined.jpg": "a7e490aaac0f8d23d6db97ed6031701af7c1c0a682fb82a19791b45dfdd82e98",
+  "existing_stand_in.jpg": "730c010fd2288332039fed0b76b1df42951a65f81f0e62890229bc7a5d0ee773"
+ },
+ "AD-P09-01": {
+  "BRIEF.md": "8961d670b56722cf51991dc8d2e9de45e1d3978b03a84058c3b15221fbc14c0d",
+  "context_page_9_slot_outlined.jpg": "6c7bdcb9e2e7c7adeaf1fce187d170f8e0cc0ea94a0f96054c0b5c3b9c371251",
+  "existing_stand_in.jpg": "9c875732277d7e6d0b36153b41654f03625c01ca26b0fec84d929a5e67db9811"
+ },
+ "AD-P10-01": {
+  "BRIEF.md": "d4c591613b0864e796957cb913d8b90126d4887b59e704b16bcfa8b23d1a3653",
+  "context_page_10_slot_outlined.jpg": "2e6cbf4844c3067943300a492fb184fe3531ebcdc8d4717322900db099be27f1",
+  "existing_stand_in.jpg": "282f8322d61dd2751c38149d443d9ecc544559465923f9363fdb37707ca1bc50"
+ }
+}
