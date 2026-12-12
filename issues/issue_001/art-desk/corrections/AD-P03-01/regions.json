@@ -1,0 +1,47 @@
+{
+ "commission": "AD-P03-01",
+ "authority": "HQ AD-P03-01 v002 intake review, 2026-12-12 (pasted by Nick): technical intake accepted; formal art acceptance withheld; authorize preparation of v003 limited to the countable silhouettes in the central panel. UP-019 brief issues/issue_001/art-desk/briefs-up019/AD-P03-01/BRIEF.md",
+ "status": "CORRECTION PACKAGE ONLY. No artwork was edited, generated or approved. The Art Desk makes the correction; the newsroom verifies it.",
+ "original": {
+  "path": "issues/issue_001/art-desk/replacements/AD-P03-01/v002/art.png",
+  "sha256": "a944ffb6b47b89a5d0e09654606e25a92178ef48aeb48b377b8d22e01485818f",
+  "size_px": [
+   1958,
+   1250
+  ],
+  "mode": "RGB",
+  "source": {
+   "path": "issues/issue_001/art-desk/replacements/AD-P03-01/v002/source.png",
+   "sha256": "2697b8452d965de53aebce51737096571217ef9e7abd7ddbfd8768612e8439b7",
+   "size_px": [
+    1570,
+    1002
+   ],
+   "relation": "v002 art.png equals a PIL Lanczos resize of source.png (max difference 0)"
+  }
+ },
+ "coordinates": "Pixels of the 1958 x 1250 v002 art.png; origin top left; x right, y down. The mask PNG is the exact authority: white (255) = may change, black (0) = must stay pixel-identical to v002.",
+ "regions": [
+  {
+   "id": "R1",
+   "name": "central_shadow_group",
+   "shape": "polygon",
+   "points": [[708, 245], [815, 245], [830, 215], [1320, 215], [1320, 335], [1110, 500], [1052, 540], [1046, 688], [1000, 684], [900, 696], [800, 738], [708, 772]],
+   "now": "Five separate shadow figures under the green lamp, each with a round brimmed hat; the five heads are individually countable.",
+   "change_to": "Overlapping shadows, distorted reflections and uncertain movement on the lit wall. A reader must not be able to confidently count the people casting them: no separable heads, hats or shoulders that can be tallied. Keep the same palette, light cone, wall bricks and hatching style, so the patch blends with the untouched shadow edges at the railing and below the red line. No faces, no figures in front of the wall, no readable text or numbers."
+  }
+ ],
+ "protected": [
+  "green lamp, its shade and the light cone's source above y 215",
+  "pipes at the top left of the central panel",
+  "brass railing, its end cap and posts",
+  "red evidence line and all three red rings",
+  "stairs and the shadow continuation below the red line and behind the railing",
+  "waterfront scene (left panel) and delivery passage (right panel)",
+  "cream perimeter, panel gutters and the caption area (y 995 and below)"
+ ],
+ "source_scale_mask": {
+  "rule": "R1 eroded by 6 px at art scale, then box-resized to 1570 x 1002 and kept where fully inside. An edit made only inside this mask on source.png, followed by the same PIL Lanczos resize to 1958 x 1250, changes no art.png pixel outside R1 (tested by inverting every masked source pixel).",
+  "erode_px": 6
+ }
+}
