@@ -1,0 +1,27 @@
+{
+ "commission": "AD-P03-01",
+ "original_sha256": "a944ffb6b47b89a5d0e09654606e25a92178ef48aeb48b377b8d22e01485818f",
+ "candidate": "issues/issue_001/art-desk/replacements/AD-P03-01/v002/art.png",
+ "candidate_sha256": "a944ffb6b47b89a5d0e09654606e25a92178ef48aeb48b377b8d22e01485818f",
+ "candidate_size": [
+  1958,
+  1250
+ ],
+ "candidate_mode": "RGB",
+ "problems": [],
+ "regions": {
+  "R1": {
+   "name": "central_shadow_group",
+   "mask_pixels": 229070,
+   "changed_pixels": 0,
+   "changed_share": 0.0,
+   "changed_bbox": null,
+   "corrected": false
+  }
+ },
+ "outside_changed_pixels": 0,
+ "outside_changed_bbox": null,
+ "protected_pixels_identical": true,
+ "verdict": "PASS",
+ "note": "PASS means only that nothing outside R1 changed. It is not art approval; whether the shadows still read as countable people is HQ's editorial review."
+}
