@@ -33,3 +33,7 @@ Editorial closure: HQ decision register, calendar/poll/Page 10 revisions, separa
 - Versioned revisions: BSP-002/LTR-010 (Harbor Wrap & Roll), BSP-003/LTR-009 (The Wandering Gull Tap), Page 5 "Closing Time, Together", calendar invitation printed once, reader-facing development language removed, publication notice on Page 10, Page 10 Portland Harbor No. 002 collector feature. ER-10 closed.
 - Seven independent Art Desk briefs; intake tool gains AD-P01-01; new `tools/validate_up019.py`.
 - Evidence: crossword dependency, Golden checksum investigation, ad preservation, RPR-001/002/003 status.
+
+## Issue 001 closure register (2026-12-12)
+- One durable closure register for the 13 items in the HQ Issue 001 Closure Directive: `issues/issue_001/production/closure/` (`CLOSURE_REGISTER.md`, `closure_register.json`). Verified closed: RPR-001 (clean font download re-run), RPR-003. Defect found: Front Page candidate banner still prints the Pizza Cipher source line.
+- `VISUAL_ASSET_LABELS.json` labels the Golden Image and the Page One execution benchmark by role and checksum; neither asset nor any contract changed.
