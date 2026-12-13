@@ -55,13 +55,21 @@ checks run once pages are rendered (Playwright + Chromium + fonts). Rendering is
 
 ## Rebuild
 
-```
-python templates/newspaper-pages/fetch_fonts.py                       # once: fonts (needs fontTools)
-#   then check the subsets against RENDER_ENVIRONMENT.md: today's upstream subsets differ from the committed pages'
-python templates/newspaper-pages/press_page1_v004.py                  # Front Page v004
-python tools/build_sprint_proof.py v003-baseline                      # v003 re-rendered in the same session
-python tools/build_sprint_proof.py evidence                           # banner difference evidence
-python templates/newspaper-pages/press_pages_art_up020.py --with-baseline
-python tools/sprint_2026_12_13_checks.py --json issues/issue_001/production/sprint-2026-12-13/validation.json
-python tools/build_sprint_proof.py proof                              # needs Pages 8, 9, 10 rendered too
-```
+Follow `RENDER_HANDOFF.md`: it gives the exact commands, versions, checkpoints, expected outputs and pass conditions.
+Restore the committed font subsets with `tools/restore_committed_font_subsets.py` rather than running `fetch_fonts.py`,
+whose subsets no longer match the committed pages.
+
+
+## 8. Continuation (HQ, 2026-12-13T23:13Z): work that needs no browser
+
+HQ accepted the Chromium block (`directives/HQ_COMPLETION_SPRINT_CONTINUATION.md`). Done without rendering, nothing in
+copy, ads, puzzles or art changed:
+
+- `audit/EDITORIAL_AND_CONSISTENCY_AUDIT.md`: final editorial, Portland canon, business, calendar, classified and poll audit.
+- `audit/CROSSWORD_AND_PUZZLE_PROVENANCE_CHECK.md`: clue, answer and printed-puzzle provenance.
+- `audit/GOLDEN_IMAGE_LABEL_RECONCILIATION.md`: checksum labels re-verified on the current branches.
+- `audit/PLAYTEST_READINESS.md`: playtest pack and keys checked against the printed puzzles.
+- `audit/BRANCH_RECONCILIATION_PLAN.md`: the PR stack, overlaps and a proposed merge order (planning only).
+- `RENDER_HANDOFF.md` and `tools/restore_committed_font_subsets.py` (with tests): resume rendering elsewhere.
+
+Decisions for HQ continue the closure register's list (revision 5).
