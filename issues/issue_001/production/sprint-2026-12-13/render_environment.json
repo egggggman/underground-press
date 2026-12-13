@@ -3,15 +3,15 @@
  "authorization": "directives/HQ_PROOF_TOOL_INSTALL_AUTHORIZATION.md",
  "machine": "isolated Claude cloud computer (not the user's laptop)",
  "python": {
-  "interpreter": "/usr/bin/python3 3.13.18 (the system Python the repo's tools already use; no project venv or requirements file exists)",
-  "venv": "/home/claude/venv-proof (python -m venv --system-site-packages), so system Pillow 13.0.0, numpy 2.5.3, pytest 9.1.1 stay as they were"
+  "interpreter": "system python3 3.13.18 (the system Python the repo's tools already use; no project venv or requirements file exists)",
+  "venv": "venv-proof in the cloud home folder (python -m venv --system-site-packages), so system Pillow 13.0.0, numpy 2.5.3, pytest 9.1.1 stay as they were"
  },
  "installed": {
   "playwright": "1.66.0",
   "fonttools": "4.69.1"
  },
  "not_installed": {
-  "chromium": "BLOCKED: Playwright 1.66.0 needs Chrome for Testing 160.0.8195.19 (playwright chromium build v1259, headless shell 1259). This environment sets PLAYWRIGHT_DOWNLOAD_HOST=http://127.0.0.1:1 and PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1, and PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers is empty. The download fails with ECONNREFUSED 127.0.0.1:1. The environment deliberately prevents browser downloads, so Production did not try another source.",
+  "chromium": "BLOCKED: Playwright 1.66.0 needs Chrome for Testing 160.0.8195.19 (playwright chromium build v1259, headless shell 1259). This environment sets PLAYWRIGHT_DOWNLOAD_HOST=http://127.0.0.1:1 and PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1, and the PLAYWRIGHT_BROWSERS_PATH folder is empty. The download fails with ECONNREFUSED 127.0.0.1:1. The environment deliberately prevents browser downloads, so Production did not try another source.",
   "system_libraries": "`playwright install --with-deps chromium` installed Chromium's apt runtime libraries (45 apt lines, e.g. libdbus-1-3) before the browser download failed; they are inert without a browser.",
   "scipy": "not installed (not in the authorization); tests/test_press_treatment.py and tools/validate_puzzle_styled.py need it"
  },

@@ -7,7 +7,7 @@ Full record with checksums: `render_environment.json`. Logs: `logs/`.
 
 | Tool | Version | Where |
 |---|---|---|
-| Playwright (Python) | 1.66.0 | `/home/claude/venv-proof`, a venv of the system Python 3.13.18 with system packages visible |
+| Playwright (Python) | 1.66.0 | `venv-proof` (in the cloud home folder), a venv of the system Python 3.13.18 with system packages visible |
 | fontTools | 4.69.1 | same venv |
 
 The repo has no requirements file or project venv; its tools run on the system Python, so the venv only adds these two
@@ -17,7 +17,7 @@ packages on top of it.
 
 Playwright 1.66.0 needs Chrome for Testing 160.0.8195.19 (Playwright Chromium build v1259). This cloud computer is set
 up to refuse browser downloads: `PLAYWRIGHT_DOWNLOAD_HOST=http://127.0.0.1:1`, `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`, and
-the browser folder `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers` is empty. The download ends with `ECONNREFUSED
+the browser folder `PLAYWRIGHT_BROWSERS_PATH` is empty. The download ends with `ECONNREFUSED
 127.0.0.1:1`. That setting is deliberate, so Production did not look for Chromium elsewhere.
 
 Consequence: no page could be rendered, so there are no PNG or PDF proofs, no pixel difference evidence for Front Page
@@ -48,7 +48,7 @@ will differ in type rendering.
 HQ authorized restricted access to Playwright's official browser-distribution endpoints
 (`directives/HQ_RENDERING_BLOCKER_AUTHORIZATION.md`). An authorization does not change this cloud computer's network
 setup, and Production cannot open it from inside. Re-checked before any retry: `PLAYWRIGHT_DOWNLOAD_HOST` is still
-`http://127.0.0.1:1`, `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` is still `1` and `/opt/pw-browsers` is still empty. Because
+`http://127.0.0.1:1`, `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` is still `1` and its browser folder (`PLAYWRIGHT_BROWSERS_PATH`) is still empty. Because
 nothing changed, the browser install was not run again and no other source was tried.
 
 **Environmental limitation:** this environment does not allow Playwright's Chromium (Chrome for Testing 160.0.8195.19,
