@@ -24,7 +24,7 @@ Coordinates are source pixels (origin top left). Rectangles are `[x0, y0, x1, y1
 | R3 | Plaque face lettered MANHATTAN SEWER DIVISION | Lettering removed; the paper's **UP turtle-shell manhole mark** on the dark face in the plaque's brass-on-dark colours (reference `issues/issue_001/assets/puzzle-dojo/art/sewer-cap-portland-001.svg`, sha256 `1c7ef3a3…6cff92`). Riveted rim and outline are outside the mask and stay. | ellipse in bbox [613, 72, 724, 193) | `masks/R3_manhattan_sewer_plaque_face.png` |
 | R4 | Subway-style transit map (route lines, station dots, hub) | **Fictional Portland utility-tunnel map** in the same red, green and mustard: hand-drawn service passages, pipe runs, junction chambers and manhole circles. No words, numbers, street names or real-city layout. | polygon, bbox [38, 119, 301, 399); points in `regions.json` | `masks/R4_subway_style_map.png` |
 
-Previews (review only, not art): `previews/regions_overlay.jpg` (whole panel, regions outlined) and `previews/R*_x3.png` (each region at 3x, outside dimmed).
+Previews (review only, not art): `previews/regions_overlay.jpg` (whole panel, regions outlined) and `previews/R*_x3.png` (each region at 3x, outside dimmed). The repository ignores `previews/` folders, so run `python tools/ad_p09_01_correction.py build` to make them; the Art Desk zip includes them.
 
 ## Must not change (outside every mask)
 
