@@ -20,7 +20,7 @@ Checksums below were recomputed on 2026-12-13 from the committed files (`sha256s
 | 1 | AD-P01-01 Quick Steps at the Waterfront Door | v001 | `528db376…9c54` | PASSED `8fabd6a` | ACCEPTED (HQ AD-P01-01 Art Acceptance, 2026-12-10) | `replacements/AD-P01-01/v001/approval.json` (exists) | In Front Page candidates v003 and v004 only | HQ visual decision on Front Page v004 |
 | 2 | AD-P02-01 fog (recovered source) | n/a | `0b9c9fd7…8b32` | n/a | ACCEPTED art-only (ER-13) | ER-13 record | At its existing placement on Page 2 | Physical print proof |
 | 3 | AD-P03-01 Three Corridors, No Single Story | v003 (R1 correction) | `96f438c5…35f7` | PASSED `091bbcb` (PR #41): 0 px changed outside R1, 186,864 inside | ACCEPTED art-only (HQ Art Acceptance 003, approved 2026-12-12); checksum verified | `replacements/AD-P03-01/v003/approval.json` | PREPARED (versioned candidate `pages/issue_001_page_3_neighborhood_watch_art_candidate_up020.html`); page master unchanged; render blocked | Render page proof; HQ page visual decision |
-| 5 | AD-P05-01 Closing Time, Together | v001 | `f2657a9b…3e26c` | PASSED `03ead0d` | ACCEPTED art-only (HQ Art Acceptance 002; record gives no approval date, relayed 2026-12-13); checksum verified | `replacements/AD-P05-01/v001/approval.json` | PREPARED (Page 5 candidate); render blocked | Render page proof; review cumulative texture at physical proof |
+| 5 | AD-P05-01 Closing Time, Together | v001 | `f2657a9b…3e26c` | PASSED `03ead0d` | ACCEPTED art-only (HQ Art Acceptance 002; original approval date UNVERIFIED; recorded 2026-12-13); checksum verified | `replacements/AD-P05-01/v001/approval.json` | PREPARED (Page 5 candidate); render blocked | Render page proof; review cumulative texture at physical proof |
 | 6 | AD-P06-01 Wrapped for the Walk Home | v001 | `967f1ec2…49edca` | PASSED `03ead0d` | ACCEPTED art-only (HQ Art Acceptance 002); checksum verified | `replacements/AD-P06-01/v001/approval.json` | PREPARED (Page 6 candidate); render blocked | Render page proof; confirm the deli scale reads at printed size |
 | 7 | AD-P07-01 In Defense of the Bulletin Board | v001 | `4c40cad4…0b10` | PASSED `03ead0d` | ACCEPTED art-only (HQ Art Acceptance 002); checksum verified | `replacements/AD-P07-01/v001/approval.json` | PREPARED (Page 7 candidate); render blocked | Render page proof; protect ink #171812; check readability and cork texture at actual size |
 | 9 | AD-P09-01 The Seagullotine (canon correction) | correction of the approved raster | original unchanged | Patch kit `d4ccc89` (PR #42); R1 sign patch passed assembly (3,581 px inside R1, 0 protected) but is not committed | Not accepted; R1 lettering awaits HQ | none | Not started (page keeps the current raster) | Art Desk: R2, R3, R4 patches; HQ: R1 lettering. Page 09 thread owns PRs #39 and #42 |
@@ -48,8 +48,10 @@ verbatim in `directives/HQ_ART_ACCEPTANCE_002_003.md` (SHA-256 of that file is r
 - **Approval records:** `approval.json` written beside each art file, art-only, with HQ's accepted deviations and review
   conditions. The repo's intake validator (`tools/art_replacement_intake.py`) now reports all four as ART APPROVED (art
   only). The earlier unsigned drafts stay in `approval-drafts/` as history.
-- **Dates:** Acceptance 003 gives 2026-12-12. Acceptance 002 gives no approval date of its own, only the relay date
-  (2026-12-13), so its records use 2026-12-13 and say so in `approved_on_basis`. HQ can supply the original date.
+- **Dates:** Acceptance 003 gives 2026-12-12. Acceptance 002 gives no approval date, and HQ confirmed on 2026-12-13
+  that it remains unverified. Its records therefore carry `approved_on: "UNVERIFIED"`, with 2026-12-13 kept separately as
+  `relayed_on` and `recorded_on` (the relay and repository-recording date, not the approval date). The intake validator
+  accepts `UNVERIFIED` only together with a recording date. HQ can supply the original date.
 - **Bindings:** `ART_BINDINGS.json` status is now `ACCEPTED_ON_FILE`; the candidates build without the PENDING label.
 - **Still not approved:** page visuals, final page placement, press treatment, physical print and publication. The
   authoritative page masters (`pages-2-3/`, `pages-5-10/`) remain unchanged; the candidates are versioned beside them.

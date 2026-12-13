@@ -53,5 +53,13 @@
    "validate_puzzle_styled (scipy)"
   ],
   "sprint_checks": "bindings PASS, art_html PASS, v004_html PASS, protected PASS, v004_pixels SKIPPED (not rendered), art_pixels SKIPPED (not rendered)"
+ },
+ "recheck_2026-12-13T23:08Z": {
+  "authorization": "directives/HQ_RENDERING_BLOCKER_AUTHORIZATION.md",
+  "PLAYWRIGHT_DOWNLOAD_HOST": "http://127.0.0.1:1",
+  "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+  "PLAYWRIGHT_BROWSERS_PATH_contents": "empty",
+  "action": "unchanged, so the browser install was not retried and no other source was tried",
+  "limitation": "Chromium cannot be installed in this environment; enabling it needs the environment's administrator"
  }
 }

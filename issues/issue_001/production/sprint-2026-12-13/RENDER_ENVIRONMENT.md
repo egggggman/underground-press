@@ -42,3 +42,16 @@ will differ in type rendering.
 - Validators passing: repo, Puzzle Dojo, UP-019, Front Page v001/v002/v003, editorial inventory, Page 4 selection,
   Pages 5 to 10 content, puzzle functional 67/67, puzzle original 39/39, art intake. Blocked: puzzle styled (scipy).
 - Sprint checks: bindings, art HTML, v004 HTML and protected assets PASS; both pixel checks SKIPPED (not rendered).
+
+## 2026-12-13T23:08Z: re-check after HQ's rendering-blocker authorization
+
+HQ authorized restricted access to Playwright's official browser-distribution endpoints
+(`directives/HQ_RENDERING_BLOCKER_AUTHORIZATION.md`). An authorization does not change this cloud computer's network
+setup, and Production cannot open it from inside. Re-checked before any retry: `PLAYWRIGHT_DOWNLOAD_HOST` is still
+`http://127.0.0.1:1`, `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` is still `1` and `/opt/pw-browsers` is still empty. Because
+nothing changed, the browser install was not run again and no other source was tried.
+
+**Environmental limitation:** this environment does not allow Playwright's Chromium (Chrome for Testing 160.0.8195.19,
+build v1259) to be installed. Enabling it needs whoever administers the environment's network setup; it cannot be
+done from this session. Until then, the proofs need another machine that can install Playwright's Chromium from its
+official source. Use the committed font subsets listed in `render_environment.json` there too.

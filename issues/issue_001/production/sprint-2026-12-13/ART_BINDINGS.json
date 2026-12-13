@@ -30,7 +30,8 @@
     "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
     "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
     "checksum_verified": "2026-12-13: HQ-quoted SHA-256 == working-tree file == git blob at intake commit",
-    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z."
+    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z.",
+    "recorded_on": "2026-12-13"
    }
   },
   {
@@ -56,12 +57,14 @@
    "acceptance": {
     "status": "ACCEPTED_ON_FILE",
     "reference": "HQ Art Acceptance 002",
-    "approved_on": "2026-12-13",
+    "approved_on": "UNVERIFIED",
     "approval_record": "issues/issue_001/art-desk/replacements/AD-P05-01/v001/approval.json",
     "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
     "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
     "checksum_verified": "2026-12-13: HQ-quoted SHA-256 == working-tree file == git blob at intake commit",
-    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z."
+    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z.",
+    "recorded_on": "2026-12-13",
+    "date_note": "Acceptance 002 gives no original approval date; 2026-12-13 is the relay and repository-recording date only."
    }
   },
   {
@@ -87,12 +90,14 @@
    "acceptance": {
     "status": "ACCEPTED_ON_FILE",
     "reference": "HQ Art Acceptance 002",
-    "approved_on": "2026-12-13",
+    "approved_on": "UNVERIFIED",
     "approval_record": "issues/issue_001/art-desk/replacements/AD-P06-01/v001/approval.json",
     "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
     "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
     "checksum_verified": "2026-12-13: HQ-quoted SHA-256 == working-tree file == git blob at intake commit",
-    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z."
+    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z.",
+    "recorded_on": "2026-12-13",
+    "date_note": "Acceptance 002 gives no original approval date; 2026-12-13 is the relay and repository-recording date only."
    }
   },
   {
@@ -118,12 +123,14 @@
    "acceptance": {
     "status": "ACCEPTED_ON_FILE",
     "reference": "HQ Art Acceptance 002",
-    "approved_on": "2026-12-13",
+    "approved_on": "UNVERIFIED",
     "approval_record": "issues/issue_001/art-desk/replacements/AD-P07-01/v001/approval.json",
     "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
     "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
     "checksum_verified": "2026-12-13: HQ-quoted SHA-256 == working-tree file == git blob at intake commit",
-    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z."
+    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z.",
+    "recorded_on": "2026-12-13",
+    "date_note": "Acceptance 002 gives no original approval date; 2026-12-13 is the relay and repository-recording date only."
    }
   }
  ]

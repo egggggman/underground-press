@@ -61,7 +61,11 @@ def approval(s, vdir, f, digest):
     if j["art_approved"] is not True: bad.append("art_approved is not true")
     if j["scope"] != "art-only": bad.append('scope must be "art-only"')
     if any(j.get(k) for k in ("print_approved", "publication_approved", "press_treatment_approved")): bad.append("approval must not carry press/print/publication approval; those are separate gates")
-    if not str(j["approved_by"]).strip() or not re.match(r"\d{4}-\d{2}-\d{2}", str(j["approved_on"])): bad.append("approver/date missing")
+    # approved_on is HQ's original approval date. Where HQ's record gives none, it is "UNVERIFIED" and recorded_on must
+    # carry the date Production recorded the relayed acceptance (never presented as the approval date).
+    date_ok = re.match(r"\d{4}-\d{2}-\d{2}", str(j["approved_on"])) or (
+        j["approved_on"] == "UNVERIFIED" and re.match(r"\d{4}-\d{2}-\d{2}", str(j.get("recorded_on", ""))))
+    if not str(j["approved_by"]).strip() or not date_ok: bad.append("approver/date missing")
     return "APPROVAL INVALID: " + "; ".join(bad) if bad else "ART APPROVED (art only; not wired; press treatment, print and publication NOT approved)"
 
 

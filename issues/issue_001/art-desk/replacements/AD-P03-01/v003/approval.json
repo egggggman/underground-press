@@ -8,6 +8,8 @@
  "approved_by": "HQ (relayed by the user; HQ Art Acceptance 003)",
  "approved_on": "2026-12-12",
  "approved_on_basis": "Acceptance 003 states: Date approved: December 12, 2026.",
+ "relayed_on": "2026-12-13",
+ "recorded_on": "2026-12-13",
  "directive": "HQ Art Acceptance 003",
  "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
  "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
