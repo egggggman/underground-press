@@ -1,0 +1,146 @@
+{
+ "commission": "AD-P09-01",
+ "authority": "HQ Issue 001 closure directive, 2026-12-12 (Page 09 decision); D-013 (docs/DECISIONS.md); UP-019 brief issues/issue_001/art-desk/briefs-up019/AD-P09-01/BRIEF.md",
+ "status": "CORRECTION PACKAGE ONLY. No artwork was edited, generated or approved. The Art Desk makes the correction; the newsroom verifies it.",
+ "original": {
+  "path": "issues/issue_001/assets/puzzle-dojo/art/seagullotine-issue-001.png",
+  "identical_copies": [
+   "issues/issue_001/art-desk/packets/p09_05.source_raster_1536x1024.png",
+   "issues/issue_001/art-desk/transfer/AD-P09-01/source_raster_1536x1024.png"
+  ],
+  "sha256": "ffedc48bf4eae625daf1df85edefd2fc87a31b9129750f2c72c9772e98773759",
+  "size_px": [
+   1536,
+   1024
+  ],
+  "mode": "RGB"
+ },
+ "coordinates": "Source pixels of the 1536 x 1024 original; origin top left; x right, y down. Rectangles are [x0, y0, x1, y1] with x1/y1 EXCLUSIVE. The mask PNGs are the exact authority: white (255) = may change, black (0) = must stay pixel-identical.",
+ "regions": [
+  {
+   "id": "R1",
+   "name": "canal_street_sign",
+   "shape": "rect",
+   "rect": [
+    51,
+    51,
+    265,
+    119
+   ],
+   "now": "Green street sign reading CANAL STREET, top of the transit-map poster (top left).",
+   "change_to": "Same green sign, same size, position, colour, wear and lettering style, reading PORTLAND BELOW (the paper's own tagline). No other words, numbers or symbols."
+  },
+  {
+   "id": "R2",
+   "name": "tonys_pizza_poster",
+   "shape": "rect",
+   "rect": [
+    439,
+    54,
+    559,
+    224
+   ],
+   "now": "Wall poster: Tony's PIZZA, a chef holding a pizza, and a footer reading 2 CANAL ST.",
+   "change_to": "A pinned, clearly fictional clipped-coupon card in the same size and position, with a dashed clip-out border and the words CLIP & SAVE only. No business name, address, phone number, price, person, chef or logo."
+  },
+  {
+   "id": "R3",
+   "name": "manhattan_sewer_plaque_face",
+   "shape": "ellipse",
+   "bbox": [
+    613,
+    72,
+    724,
+    193
+   ],
+   "now": "Dark inner face of the round brass plaque, lettered MANHATTAN SEWER DIVISION.",
+   "change_to": "Remove all lettering. Put The Underground Press 'UP' turtle-shell manhole mark on the dark face, sized to sit comfortably inside it, in the plaque's existing brass-on-dark colours. Reference: issues/issue_001/assets/puzzle-dojo/art/sewer-cap-portland-001.svg. The riveted brass rim and the plaque's outline lie OUTSIDE this mask and must not change."
+  },
+  {
+   "id": "R4",
+   "name": "subway_style_map",
+   "shape": "polygon",
+   "points": [
+    [
+     38,
+     162
+    ],
+    [
+     200,
+     162
+    ],
+    [
+     200,
+     119
+    ],
+    [
+     300,
+     119
+    ],
+    [
+     300,
+     236
+    ],
+    [
+     240,
+     236
+    ],
+    [
+     240,
+     294
+    ],
+    [
+     222,
+     298
+    ],
+    [
+     222,
+     352
+    ],
+    [
+     232,
+     352
+    ],
+    [
+     232,
+     388
+    ],
+    [
+     222,
+     390
+    ],
+    [
+     222,
+     398
+    ],
+    [
+     114,
+     398
+    ],
+    [
+     114,
+     369
+    ],
+    [
+     64,
+     369
+    ],
+    [
+     64,
+     354
+    ],
+    [
+     38,
+     354
+    ]
+   ],
+   "now": "Subway-style transit map: coloured lines meeting at round station dots around a central hub, on the poster under the sign.",
+   "change_to": "A fictional Portland utility-tunnel map in the same colours (red, green, mustard on the cream poster): hand-drawn service passages, pipe runs and junction chambers drawn as tunnel walls and manhole circles, not route lines and station dots. No real street names, no words, no numbers, no real-city layout. The hat, feather, gull, coffee pot and the 'KEEP THE GRID / CROSSINGS COUNT' lettering lie OUTSIDE this mask and must not change."
+  }
+ ],
+ "not_changed": [
+  "Newspaper in hand, including 'Crews Find Mystery Chamber' (HQ: retain the Mystery Chamber headline).",
+  "'KEEP THE GRID / CROSSINGS COUNT' lettering on the map poster and the 'SEWER WORK SLOWS TRAFFIC' clipping (not in the authorized list).",
+  "The seagull, hat, feather, tie, jacket, pencil, crossword, lamp, coffee pot, mug, eraser, shavings, desk plate, papers, title block, quote, badge, credit and borders."
+ ]
+}
