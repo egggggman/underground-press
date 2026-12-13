@@ -22,9 +22,10 @@
    "evidence": [
     "issues/issue_001/art-desk/replacements/STATUS.md",
     "issues/issue_001/art-desk/ART_DESK_REGISTER.md",
-    "issues/issue_001/production/sprint-2026-12-13/ART_INTEGRATION_REGISTER.md"
+    "issues/issue_001/production/sprint-2026-12-13/ART_INTEGRATION_REGISTER.md",
+    "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md"
    ],
-   "next": "Acceptance 002/003 text; P09 R2-R4 patches and R1 decision; P10 art",
+   "next": "Page renders (Chromium blocked in this environment); P09 R2-R4 patches and R1 decision; P10 art",
    "commissions": [
     {
      "commission": "AD-P01-01",
@@ -47,41 +48,41 @@
     {
      "commission": "AD-P03-01",
      "page": 3,
-     "hq_state": "v003 R1 reported accepted (Acceptance 003)",
+     "hq_state": "art accepted",
      "intake": "PASSED v003 R1 (091bbcb; 0 px outside R1)",
-     "art_acceptance": "REPORTED by sprint directive as Acceptance 003; directive text NOT ON FILE: UNVERIFIED; no approval.json",
-     "integration": "PREPARED, NOT APPLIED: PENDING_ACCEPTANCE candidate (PR #43)",
-     "next": "Nick to paste Acceptance 003 text",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 003 (2026-12-12), sha256 96f438c56c0b82d4b55d2e91daf72c8140c75e2a1e0c47a21fcdaa30b10835f7 verified; approval.json written",
+     "integration": "PREPARED: versioned candidate in PR #43; page master unchanged",
+     "next": "Render proof; at printed size check seam, latch scratch, shadow ambiguity, caption placement, texture",
      "sha256": "96f438c56c0b82d4b55d2e91daf72c8140c75e2a1e0c47a21fcdaa30b10835f7"
     },
     {
      "commission": "AD-P05-01",
      "page": 5,
-     "hq_state": "v001 reported accepted (Acceptance 002)",
+     "hq_state": "art accepted",
      "intake": "PASSED v001 (03ead0d)",
-     "art_acceptance": "REPORTED by sprint directive as Acceptance 002; directive text NOT ON FILE: UNVERIFIED; no approval.json",
-     "integration": "PREPARED, NOT APPLIED: PENDING_ACCEPTANCE candidate (PR #43)",
-     "next": "Nick to paste Acceptance 002 text",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 002 (no approval date given; relayed 2026-12-13), sha256 f2657a9b490d34f4c790f069869cd8a1764c02c120398499e4e6c7930183e26c verified; approval.json written",
+     "integration": "PREPARED: versioned candidate in PR #43; page master unchanged",
+     "next": "Render proof; cumulative texture at physical proof",
      "sha256": "f2657a9b490d34f4c790f069869cd8a1764c02c120398499e4e6c7930183e26c"
     },
     {
      "commission": "AD-P06-01",
      "page": 6,
-     "hq_state": "v001 reported accepted (Acceptance 002)",
+     "hq_state": "art accepted",
      "intake": "PASSED v001 (03ead0d)",
-     "art_acceptance": "REPORTED by sprint directive as Acceptance 002; directive text NOT ON FILE: UNVERIFIED; no approval.json",
-     "integration": "PREPARED, NOT APPLIED: PENDING_ACCEPTANCE candidate (PR #43)",
-     "next": "Nick to paste Acceptance 002 text",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 002, sha256 967f1ec22b8f7c0b15ff694a6eb3ca81e0c73b7127d797bbaa2c0e24ac49edca verified; approval.json written",
+     "integration": "PREPARED: versioned candidate in PR #43; page master unchanged",
+     "next": "Render proof; deli scale recognizable at printed size",
      "sha256": "967f1ec22b8f7c0b15ff694a6eb3ca81e0c73b7127d797bbaa2c0e24ac49edca"
     },
     {
      "commission": "AD-P07-01",
      "page": 7,
-     "hq_state": "v001 reported accepted (Acceptance 002)",
+     "hq_state": "art accepted",
      "intake": "PASSED v001 (03ead0d)",
-     "art_acceptance": "REPORTED by sprint directive as Acceptance 002; directive text NOT ON FILE: UNVERIFIED; no approval.json",
-     "integration": "PREPARED, NOT APPLIED: PENDING_ACCEPTANCE candidate (PR #43)",
-     "next": "Nick to paste Acceptance 002 text",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 002, sha256 4c40cad462c33094eb5b428fd0d51981908a84279c904f7b8aa1cd8b997a0b10 verified; approval.json written",
+     "integration": "PREPARED: versioned candidate in PR #43; page master unchanged",
+     "next": "Render proof; protect ink #171812; readability and cork texture at actual size",
      "sha256": "4c40cad462c33094eb5b428fd0d51981908a84279c904f7b8aa1cd8b997a0b10"
     },
     {
@@ -248,7 +249,7 @@
     "up-019/PRODUCTION_REGISTER_UP019.md: visual acceptance not granted",
     "tools/build_sprint_proof.py (labelled ten-page proof; not yet built: renders pending)"
    ],
-   "next": "HQ review of full ten-page proof"
+   "next": "HQ review of full ten-page proof Renders blocked: no Chromium in this environment (sprint-2026-12-13/RENDER_ENVIRONMENT.md)."
   },
   {
    "id": 12,
@@ -289,18 +290,19 @@
    "next": "After items 1-12"
   }
  ],
- "revision": 2,
- "revised_on": "2026-12-13",
+ "revision": 3,
+ "revised_on": "2026-12-13T22:45Z",
  "history": [
-  "history/2026-12-12/closure_register.json"
+  "history/2026-12-12/closure_register.json",
+  "history/2026-12-13-rev2/closure_register.json"
  ],
  "hq_decisions": [
-  "Acceptance 002/003 directive text",
+  "CLOSED 2026-12-13: Acceptance 002/003 recorded and verified; open only: Acceptance 002 approval date (relay date used)",
   "Front Page v004 visual acceptance; candidate vs Golden Image (ER-01, ER-02)",
   "Page 03 caption band: empty or overlay text",
   "Page 07 pull-quote or none",
-  "P05 wear and lamps; P06 left safe margin; P07 fresh card",
-  "P03 v003 bumps, railing shadow, left seam; latch at proof",
+  "CLOSED by Acceptance 002: P05 wear and lamps; P06 cropped scale; P07 fresh card (proof checks remain)",
+  "CLOSED by Acceptance 003: P03 soft shadows, railing shadow, left seam; latch scratch checked at printed size",
   "P09 R1 lettering; R2-R4 from Art Desk",
   "P10 art",
   "Crust Bucket; Zory's vs Tony's Donuts; Gull & Ladle vs Wandering Gull Tap",
