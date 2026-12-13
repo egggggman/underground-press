@@ -1,14 +1,15 @@
 # Issue 001 closure register
 
 The one durable register for closing Issue 001. **Revision 2, 2026-12-13**, under the HQ "Issue 001 Completion Sprint"
-directive; **revision 3, 2026-12-13T22:45Z**, records HQ Art Acceptance 002 and 003 and the render environment.
-Revision 1 (2026-12-12, closure directive) is kept unchanged in `history/2026-12-12/` and revision 2 in
-`history/2026-12-13-rev2/`; the `up-017/`,
+directive; revision 3 (2026-12-13T22:45Z) recorded HQ Art Acceptance 002 and 003 and the render environment;
+**revision 4, 2026-12-13T23:10Z**, marks Acceptance 002's original approval date UNVERIFIED (HQ correction). Revision 1
+(2026-12-12, closure directive) is kept unchanged in `history/2026-12-12/`, revision 2 in `history/2026-12-13-rev2/` and
+revision 3 in `history/2026-12-13-rev3/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
 - Foundation: PR #40 branch `issue-001/closure-register` at `bdb11b0`. Sprint work: PR #43, branch
-  `issue-001/completion-sprint-2026-12-13` at `d54f963` (stacked on PR #41 `091bbcb`). All of PRs #38 to #44 are drafts
+  `issue-001/completion-sprint-2026-12-13` at `48cfed1` (stacked on PR #41 `091bbcb`). All of PRs #38 to #44 are drafts
   and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
@@ -46,7 +47,7 @@ Checksums recomputed 2026-12-13 (`sha256sum -c` of every Art Desk `SHA256SUMS.tx
 | AD-P01-01 Quick Steps at the Waterfront Door | 1 | PASSED `8fabd6a` | ACCEPTED art-only, `528db376…9c54` (`v001/approval.json`) | Front Page candidates v003 and v004 only | HQ visual decision on v004 |
 | AD-P02-01 fog (reference) | 2 | n/a | ACCEPTED (ER-13), `0b9c9fd7…8b32` | Existing placement | Physical print proof (item 12) |
 | AD-P03-01 Three Corridors, No Single Story | 3 | v003 R1 PASSED `091bbcb` (0 px outside R1) | ACCEPTED art-only, HQ Acceptance 003 (2026-12-12); checksum verified; `approval.json` written | PREPARED: versioned candidate (PR #43); page master unchanged | Render proof; at printed size: seam, latch scratch, shadow ambiguity, caption placement, texture |
-| AD-P05-01 Closing Time, Together | 5 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002 (no approval date given; relayed 2026-12-13); checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; cumulative texture at physical proof |
+| AD-P05-01 Closing Time, Together | 5 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002 (original approval date UNVERIFIED; relayed and recorded 2026-12-13); checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; cumulative texture at physical proof |
 | AD-P06-01 Wrapped for the Walk Home | 6 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002; checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; deli scale recognizable at printed size |
 | AD-P07-01 In Defense of the Bulletin Board | 7 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002; checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; protect ink #171812; readability and cork texture at actual size |
 | AD-P09-01 The Seagullotine (canon correction) | 9 | Correction package v2 (PR #39, `43dbf10`); patch kit (PR #42, `d4ccc89`). R1 sign patch (PORTLAND BELOW) passed assembly: 3,581 px inside R1, 0 protected px; not committed | Not accepted; R1 lettering awaits HQ | Not started; page keeps the current raster | Art Desk: R2 (coupon), R3 (turtle-shell mark), R4 (utility-tunnel map); HQ: R1 lettering. Page 09 thread owns PRs #39, #42 |
@@ -132,7 +133,8 @@ Unchanged. Publication NOT AUTHORIZED. Status: OPEN.
 ## Consolidated decisions waiting on HQ
 
 1. CLOSED 2026-12-13: Acceptance 002 and 003 recorded, checksums verified, approval records written. Open only: Acceptance
-   002 gives no approval date; HQ can supply it (records use the relay date 2026-12-13).
+   002's original approval date is UNVERIFIED (HQ, 2026-12-13); records show 2026-12-13 only as the relay and
+   recording date. HQ can supply the original date.
 2. Front Page v004 visual acceptance (UP-020A), and candidate vs Golden Image as Page One (ER-01, ER-02).
 3. Page 03 art: leave the cream caption band empty, or supply overlay text.
 4. Page 07 art: pull-quote in the quiet right 18%, or none.

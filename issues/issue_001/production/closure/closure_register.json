@@ -60,7 +60,7 @@
      "page": 5,
      "hq_state": "art accepted",
      "intake": "PASSED v001 (03ead0d)",
-     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 002 (no approval date given; relayed 2026-12-13), sha256 f2657a9b490d34f4c790f069869cd8a1764c02c120398499e4e6c7930183e26c verified; approval.json written",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 002 (original approval date UNVERIFIED; relayed and recorded 2026-12-13), sha256 f2657a9b490d34f4c790f069869cd8a1764c02c120398499e4e6c7930183e26c verified; approval.json written",
      "integration": "PREPARED: versioned candidate in PR #43; page master unchanged",
      "next": "Render proof; cumulative texture at physical proof",
      "sha256": "f2657a9b490d34f4c790f069869cd8a1764c02c120398499e4e6c7930183e26c"
@@ -290,14 +290,15 @@
    "next": "After items 1-12"
   }
  ],
- "revision": 3,
- "revised_on": "2026-12-13T22:45Z",
+ "revision": 4,
+ "revised_on": "2026-12-13T23:10Z",
  "history": [
   "history/2026-12-12/closure_register.json",
-  "history/2026-12-13-rev2/closure_register.json"
+  "history/2026-12-13-rev2/closure_register.json",
+  "history/2026-12-13-rev3/closure_register.json"
  ],
  "hq_decisions": [
-  "CLOSED 2026-12-13: Acceptance 002/003 recorded and verified; open only: Acceptance 002 approval date (relay date used)",
+  "CLOSED 2026-12-13: Acceptance 002/003 recorded and verified; open only: Acceptance 002 original approval date (UNVERIFIED; 2026-12-13 is the relay and recording date)",
   "Front Page v004 visual acceptance; candidate vs Golden Image (ER-01, ER-02)",
   "Page 03 caption band: empty or overlay text",
   "Page 07 pull-quote or none",
