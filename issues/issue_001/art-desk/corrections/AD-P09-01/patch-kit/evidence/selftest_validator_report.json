@@ -1,0 +1,52 @@
+{
+ "commission": "AD-P09-01",
+ "original_sha256": "ffedc48bf4eae625daf1df85edefd2fc87a31b9129750f2c72c9772e98773759",
+ "candidate": "(self-test output) source_raster.png",
+ "candidate_sha256": "1614767fe6fbccd9fb6d36013d4a6e6edba1223151dc5bfce9d2a86206bf1dbf",
+ "candidate_size": [
+  1536,
+  1024
+ ],
+ "candidate_mode": "RGB",
+ "problems": [],
+ "regions": {
+  "R1": {
+   "name": "canal_street_sign",
+   "mask_pixels": 14552,
+   "changed_pixels": 0,
+   "changed_share": 0.0,
+   "changed_bbox": null,
+   "corrected": false
+  },
+  "R2": {
+   "name": "tonys_pizza_poster",
+   "mask_pixels": 20400,
+   "changed_pixels": 0,
+   "changed_share": 0.0,
+   "changed_bbox": null,
+   "corrected": false
+  },
+  "R3": {
+   "name": "manhattan_sewer_plaque_face",
+   "mask_pixels": 10531,
+   "changed_pixels": 0,
+   "changed_share": 0.0,
+   "changed_bbox": null,
+   "corrected": false
+  },
+  "R4": {
+   "name": "subway_style_map",
+   "mask_pixels": 52889,
+   "changed_pixels": 0,
+   "changed_share": 0.0,
+   "changed_bbox": null,
+   "corrected": false
+  }
+ },
+ "outside_changed_pixels": 0,
+ "outside_changed_bbox": null,
+ "protected_pixels_identical": true,
+ "all_four_regions_changed": false,
+ "verdict": "PASS",
+ "note": "PASS means only that nothing outside the four authorized regions changed. It is not art approval, and each region's correction still needs HQ art review (canon, lettering, legibility)."
+}
