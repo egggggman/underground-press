@@ -15,7 +15,7 @@ Authority: HQ Issue 001 closure directive, 2026-12-12 ("Page 09 decision"); D-01
 
 ## The four authorized regions
 
-Coordinates are source pixels (origin top left). Rectangles are `[x0, y0, x1, y1)` with the end exclusive. The mask PNGs in `masks/` are the exact authority: white = may change, black = must stay pixel-identical. `masks/all_regions.png` is their union (97,673 px, 6.2% of the image).
+Coordinates are source pixels (origin top left). Rectangles are `[x0, y0, x1, y1)` with the end exclusive. The mask PNGs in `masks/` are the exact authority: white = may change, black = must stay pixel-identical. `masks/all_regions.png` is their union (98,372 px, 6.25% of the image; per region R1 14,552, R2 20,400, R3 10,531, R4 52,889, as in `manifest.json`).
 
 | ID | Now | Change to | Geometry | Mask |
 |---|---|---|---|---|

@@ -23,7 +23,8 @@ def union():
 def test_original_checksum_and_copies():
     assert C.sha(C.ROOT / SPEC["original"]["path"]) == SPEC["original"]["sha256"]
     for p in SPEC["original"]["identical_copies"]:
-        assert C.sha(C.ROOT / p) == SPEC["original"]["sha256"]
+        if (C.ROOT / p).exists() or (C.ROOT / ".git").exists():  # standalone package omits the duplicate copies
+            assert C.sha(C.ROOT / p) == SPEC["original"]["sha256"]
 
 
 def test_committed_masks_match_regions():
