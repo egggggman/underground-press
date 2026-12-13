@@ -60,3 +60,7 @@ issues/issue_001/production/calibration/up-012/_generated/
 issues/issue_001/art-desk/_generated/
 issues/issue_001/figma-handoff/_generated/
 issues/issue_001/production/up-016/_generated/
+# Issue 001 completion sprint (2026-12-13): full-size renders and proofs are build output
+issues/issue_001/production/sprint-2026-12-13/pages/_generated/
+issues/issue_001/production/sprint-2026-12-13/front-page-v004/_generated/
+issues/issue_001/production/sprint-2026-12-13/proof/_generated/

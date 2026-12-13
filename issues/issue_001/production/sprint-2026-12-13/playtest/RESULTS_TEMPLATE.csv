@@ -1,0 +1,5 @@
+tester_id,solves_puzzles,date,puzzle,finished,start_time,stop_time,minutes,correct_vs_key,difficulty_1to5,legibility_1to5,enjoyment_1to5,ambiguous_or_unfair,stuck_where,rule_understood_without_help,notes
+T1,rarely,YYYY-MM-DD,crossword,yes|partly|no,HH:MM,HH:MM,,all|n_wrong|n_blank,,,,,,,
+T1,rarely,YYYY-MM-DD,sudoku,yes|partly|no,HH:MM,HH:MM,,all|n_wrong|n_blank,,,,,,,
+T1,rarely,YYYY-MM-DD,neighborhood_search,yes|partly|no,HH:MM,HH:MM,,all|n_wrong|n_blank,,,,,,yes|no,
+T1,rarely,YYYY-MM-DD,pizza_cipher,yes|partly|no,HH:MM,HH:MM,,all|n_wrong|n_blank,,,,,,,

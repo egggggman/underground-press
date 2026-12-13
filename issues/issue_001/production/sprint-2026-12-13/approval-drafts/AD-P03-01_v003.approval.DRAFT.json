@@ -1,0 +1,22 @@
+{
+ "_comment": "DRAFT ONLY. Not an approval record and not read by any tool. It becomes replacements/AD-P03-01/v003/approval.json only after HQ's acceptance directive text is on file and its stated checksum equals sha256 below. Fields marked <FROM DIRECTIVE> are left blank on purpose: Production never pre-fills or signs on HQ's behalf.",
+ "commission": "AD-P03-01",
+ "version": "v003",
+ "file": "art.png",
+ "sha256": "96f438c56c0b82d4b55d2e91daf72c8140c75e2a1e0c47a21fcdaa30b10835f7",
+ "art_approved": "<FROM DIRECTIVE>",
+ "scope": "art-only",
+ "approved_by": "<FROM DIRECTIVE: HQ, relayed by the user>",
+ "approved_on": "<FROM DIRECTIVE>",
+ "directive": "Acceptance 003 (per HQ Completion Sprint 2026-12-13, sec. B): Page 03 v003 R1",
+ "directive_checksum_matches": "<TO VERIFY: checksum quoted in the directive must equal sha256>",
+ "accepted_deviations": [
+  "(recorded for v002 in replacements/AD-P03-01/v002/hq_review.md, to be confirmed by Acceptance 003) caption space 20.4% instead of 22%",
+  "cream perimeter and panel gutters",
+  "drawn wood grain, surface wear and hatching",
+  "red evidence markings retained",
+  "latch scratch resembling a number: review at actual-size proofing"
+ ],
+ "intake_commit": "091bbcb",
+ "not_approved": "press treatment, print, visual (page) acceptance and publication are NOT approved by this record"
+}
