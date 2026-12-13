@@ -23,3 +23,11 @@ Evidence (`tools/sprint_2026_12_13_checks.py`):
   keys, and the classifieds inventory have no changes since `091bbcb`.
 
 Not approved: visual, press treatment, print, publication. v001, v002, v003 and the Golden Image are preserved.
+
+## 2026-12-13 update
+
+- `issue_001_page_1_portland_candidate_v004.html` is built with the committed font subsets (SHA-256
+  `3cdc5ad8dcdb577d0b9ca387c6a566e35836aff3916f4ed347efbebc170da19f`). A fresh v003 build in the same environment is
+  byte-identical to the committed v003, and v004 differs from it only in the page title (v003 -> v004) and the banner text.
+- The PNG, PDF and pixel difference evidence are not made yet: Chromium cannot be downloaded in this environment (see
+  `../../sprint-2026-12-13/RENDER_ENVIRONMENT.md`).

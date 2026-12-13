@@ -59,3 +59,19 @@ def test_approval_drafts_are_unsigned():
     for f in (S.SPRINT / "approval-drafts").glob("*.DRAFT.json"):
         d = json.loads(f.read_text())
         assert d["art_approved"] != True and "<FROM DIRECTIVE" in d["approved_by"], f.name
+
+
+def test_accepted_bindings_have_checksum_bound_art_only_approvals():
+    import hashlib
+    b = json.loads((S.SPRINT / "ART_BINDINGS.json").read_text())
+    for x in b["bindings"]:
+        if x["acceptance"]["status"] != "ACCEPTED_ON_FILE":
+            continue
+        art = ROOT / x["file"]
+        a = json.loads((art.parent / "approval.json").read_text())
+        assert a["scope"] == "art-only" and a["art_approved"] is True, x["commission"]
+        assert a["sha256"] == x["sha256"] == hashlib.sha256(art.read_bytes()).hexdigest(), x["commission"]
+        d = ROOT / a["directive_record"]
+        assert hashlib.sha256(d.read_bytes()).hexdigest() == a["directive_record_sha256"], x["commission"]
+        assert x["sha256"] in d.read_text(), x["commission"]  # the checksum HQ quoted
+        assert not any(a.get(k) for k in ("print_approved", "publication_approved", "press_treatment_approved"))

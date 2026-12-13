@@ -23,9 +23,14 @@
    ],
    "alt": "Three linked night vignettes: a waterfront service door with a bent latch, a green-lamp stairwell with overlapping unreadable shadows, and a delivery turn with snagged dark cloth, joined by a red line",
    "acceptance": {
-    "status": "DIRECTIVE_TEXT_NOT_ON_FILE",
-    "reference": "Acceptance 003 (per HQ Completion Sprint 2026-12-13, sec. B): Page 03 v003 R1",
-    "note": "HQ's sprint directive names this art as accepted, but the acceptance directive itself (with its checksum) has not been received in the project chat or the repository. No approval.json is created until its text is on file and its checksum matches sha256 above."
+    "status": "ACCEPTED_ON_FILE",
+    "reference": "HQ Art Acceptance 003 (Page 03 v003 R1)",
+    "approved_on": "2026-12-12",
+    "approval_record": "issues/issue_001/art-desk/replacements/AD-P03-01/v003/approval.json",
+    "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
+    "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
+    "checksum_verified": "2026-12-13: HQ-quoted SHA-256 == working-tree file == git blob at intake commit",
+    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z."
    }
   },
   {
@@ -49,9 +54,14 @@
    ],
    "alt": "Closing time at a below-street music room, neighbours singing together under low lamps",
    "acceptance": {
-    "status": "DIRECTIVE_TEXT_NOT_ON_FILE",
-    "reference": "Acceptance 002 (per HQ Completion Sprint 2026-12-13, sec. B)",
-    "note": "HQ's sprint directive names this art as accepted, but the acceptance directive itself (with its checksum) has not been received in the project chat or the repository. No approval.json is created until its text is on file and its checksum matches sha256 above."
+    "status": "ACCEPTED_ON_FILE",
+    "reference": "HQ Art Acceptance 002",
+    "approved_on": "2026-12-13",
+    "approval_record": "issues/issue_001/art-desk/replacements/AD-P05-01/v001/approval.json",
+    "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
+    "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
+    "checksum_verified": "2026-12-13: HQ-quoted SHA-256 == working-tree file == git blob at intake commit",
+    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z."
    }
   },
   {
@@ -75,9 +85,14 @@
    ],
    "alt": "A sandwich counter at Harbor Wrap & Roll, an Italian wrapped for the walk home",
    "acceptance": {
-    "status": "DIRECTIVE_TEXT_NOT_ON_FILE",
-    "reference": "Acceptance 002 (per HQ Completion Sprint 2026-12-13, sec. B)",
-    "note": "HQ's sprint directive names this art as accepted, but the acceptance directive itself (with its checksum) has not been received in the project chat or the repository. No approval.json is created until its text is on file and its checksum matches sha256 above."
+    "status": "ACCEPTED_ON_FILE",
+    "reference": "HQ Art Acceptance 002",
+    "approved_on": "2026-12-13",
+    "approval_record": "issues/issue_001/art-desk/replacements/AD-P06-01/v001/approval.json",
+    "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
+    "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
+    "checksum_verified": "2026-12-13: HQ-quoted SHA-256 == working-tree file == git blob at intake commit",
+    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z."
    }
   },
   {
@@ -101,9 +116,14 @@
    ],
    "alt": "A heavily used community noticeboard of layered cards, tear-off tabs and thumbtacks",
    "acceptance": {
-    "status": "DIRECTIVE_TEXT_NOT_ON_FILE",
-    "reference": "Acceptance 002 (per HQ Completion Sprint 2026-12-13, sec. B)",
-    "note": "HQ's sprint directive names this art as accepted, but the acceptance directive itself (with its checksum) has not been received in the project chat or the repository. No approval.json is created until its text is on file and its checksum matches sha256 above."
+    "status": "ACCEPTED_ON_FILE",
+    "reference": "HQ Art Acceptance 002",
+    "approved_on": "2026-12-13",
+    "approval_record": "issues/issue_001/art-desk/replacements/AD-P07-01/v001/approval.json",
+    "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
+    "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
+    "checksum_verified": "2026-12-13: HQ-quoted SHA-256 == working-tree file == git blob at intake commit",
+    "history": "Status was DIRECTIVE_TEXT_NOT_ON_FILE at commit 9292335 until the directive text was relayed 2026-12-13T22:32Z."
    }
   }
  ]

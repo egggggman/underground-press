@@ -1,0 +1,23 @@
+{
+ "commission": "AD-P06-01",
+ "version": "v001",
+ "file": "art.png",
+ "sha256": "967f1ec22b8f7c0b15ff694a6eb3ca81e0c73b7127d797bbaa2c0e24ac49edca",
+ "art_approved": true,
+ "scope": "art-only",
+ "approved_by": "HQ (relayed by the user; HQ Art Acceptance 002)",
+ "approved_on": "2026-12-13",
+ "approved_on_basis": "Acceptance 002 states no approval date of its own; 2026-12-13 is the date HQ relayed it (the record calls it a previously granted acceptance). Replace with HQ's date if HQ supplies one.",
+ "directive": "HQ Art Acceptance 002",
+ "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
+ "directive_record_sha256": "cde19e51348f77e43a9feaade822b69797c1b9edf63256403eafc61d68ad499e",
+ "directive_checksum_matches": true,
+ "accepted_deviations": [
+  "cropped deli-scale composition and minor grain"
+ ],
+ "review_conditions": [
+  "Confirm the scale remains recognizable at printed size."
+ ],
+ "intake_commit": "03ead0d",
+ "not_approved": "press treatment, final page placement, physical print and publication are NOT approved by this record"
+}
