@@ -1,127 +1,150 @@
 # Issue 001 closure register
 
-The one durable register for closing Issue 001, set up under the HQ Issue 001 Closure Directive (2026-12-12). It supersedes no earlier register: `up-017/`, `up-018/` and `up-019/` registers and all their evidence stay as they are. Machine-readable copy: `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
+The one durable register for closing Issue 001. **Revision 2, 2026-12-13**, under the HQ "Issue 001 Completion Sprint"
+directive. Revision 1 (2026-12-12, closure directive) is kept unchanged in `history/2026-12-12/`; the `up-017/`,
+`up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
+`closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
-- Foundation: PR #38 branch `puzzle-dojo/up-011-styled-spread` at `09f32d1` (PR #38 stays draft and is not for merge).
-- Evidence verified: 2026-12-12, against that commit. An item is marked CLOSED only where current repository evidence shows it; nothing already resolved was reopened.
-- Status words: **CLOSED** (verified by evidence), **READY FOR HQ** (work done, HQ acceptance outstanding), **OPEN** (work or a decision outstanding), **DEFECT** (open, with a demonstrated defect).
-- Gates are separate: art intake, art acceptance, integration, visual acceptance, print acceptance and publication authorization. None implies another. Nothing in this register is print approval or publication authorization.
+- Foundation: PR #40 branch `issue-001/closure-register` at `bdb11b0`. Sprint work: PR #43, branch
+  `issue-001/completion-sprint-2026-12-13` at `9292335` (stacked on PR #41 `091bbcb`). All of PRs #38 to #43 are drafts
+  and not for merge.
+- Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
+  already resolved was reopened.
+- Status words: **CLOSED** (verified by evidence), **READY FOR HQ** (work done, HQ acceptance outstanding), **PREPARED**
+  (change built and source-verified; render and HQ acceptance outstanding), **OPEN** (work or a decision outstanding),
+  **DEFECT** (open, with a demonstrated defect).
+- Gates are separate: art intake, art acceptance, integration, visual acceptance, print acceptance and publication
+  authorization. None implies another. Nothing in this register is print approval or publication authorization.
 
 ## Summary
 
-| # | Item | Status | Owner | Blocked by |
-|---|---|---|---|---|
-| 1 | Art Desk commissions | OPEN | Art Desk (HQ); intake: production | Delivery ZIPs for AD-P05-01, 06-01, 07-01; AD-P03-01, 10-01 queued; AD-P09-01 correction |
-| 2 | UP-020A editorial closure | OPEN | HQ / Nick | No UP-020A record in the repository |
-| 3 | Front Page puzzle-answer disclosure | DEFECT | Production (fix); HQ (visual acceptance) | Banner on candidates v002/v003 still prints the cipher source line |
-| 4 | Golden Image vs execution benchmark labels | READY FOR HQ | HQ | HQ acceptance of the labels |
-| 5 | Final copyedit and Portland canon review | OPEN | Editorial (HQ) | Items 1, 2, 3 |
-| 6 | Business, calendar, classified, poll consistency | OPEN | Editorial (HQ) | ER-14 residual names; proposed wording awaiting editor approval |
-| 7 | Crossword provenance and human playtest | OPEN | Nick (testers); HQ (editorial acceptance) | No playtest results recorded |
-| 8 | RPR-001 font reproducibility | CLOSED | Production | none |
-| 9 | RPR-002 press-render determinism | OPEN | HQ | Disposition decision, tied to item 12 |
-| 10 | RPR-003 remains closed | CLOSED | Production | none |
-| 11 | Final ten-page visual review | OPEN | HQ | Items 1, 3, 5, 6 |
-| 12 | Actual-size print proof and press treatment | OPEN | Nick (physical print); HQ (acceptance) | Item 11; B2 still provisional |
-| 13 | Production master, archival manifest, publication authorization | OPEN | Production; HQ (authorization) | Items 1 to 12 |
+| # | Item | Status | Change since revision 1 | Owner | Blocked by |
+|---|---|---|---|---|---|
+| 1 | Art Desk commissions | OPEN | P03 v003, P05, P06, P07 delivered and passed intake; integrations prepared as labelled candidates | Art Desk (HQ); Production | Acceptance 002/003 text not on file; P09 patches R2-R4; P10 art |
+| 2 | UP-020A editorial closure | PREPARED | Sprint directive defines UP-020A as the Front Page banner correction; v004 built | Production; HQ (acceptance) | v004 render; HQ visual acceptance |
+| 3 | Front Page puzzle-answer disclosure | PREPARED (was DEFECT) | Fixed in candidate v004 (banner-only change, source-verified) | Production; HQ | Same as item 2 |
+| 4 | Golden Image vs execution benchmark labels | READY FOR HQ | none | HQ | HQ acceptance of the labels |
+| 5 | Final copyedit and Portland canon review | OPEN | Editorial review checklist prepared | Editorial (HQ) | Items 1, 2, 3; HQ review |
+| 6 | Business, calendar, classified, poll consistency | OPEN | none | Editorial (HQ) | ER-14 residual names; ER-05 to ER-09 wording |
+| 7 | Crossword provenance and human playtest | OPEN | Facilitator guide and results template prepared | Nick (testers); HQ | No playtest results recorded |
+| 8 | RPR-001 font reproducibility | CLOSED | none | Production | none |
+| 9 | RPR-002 press-render determinism | OPEN | none | HQ | Disposition decision, tied to item 12 |
+| 10 | RPR-003 remains closed | CLOSED | none | Production | none |
+| 11 | Final ten-page visual review | OPEN | Labelled ten-page proof builder prepared | HQ | Renders; items 1, 3, 5, 6 |
+| 12 | Actual-size print proof and press treatment | OPEN | none | Nick (print); HQ | Item 11; B2 provisional |
+| 13 | Production master, archival manifest, publication authorization | OPEN | none | Production; HQ (authorization) | Items 1 to 12 |
 
 ## 1. Art Desk commissions
 
-Each commission has three independent gates. Intake passing is not art acceptance; art acceptance is not integration; integration is not visual, print or publication approval. Repository state from `art-desk/replacements/STATUS.md` (regenerated by `tools/art_replacement_intake.py`, unchanged by that run) and each `replacements/AD-*/v001/` folder. HQ state from the closure directive.
+Full register with checksums: `issues/issue_001/production/sprint-2026-12-13/ART_INTEGRATION_REGISTER.md` (PR #43).
+Checksums recomputed 2026-12-13 (`sha256sum -c` of every Art Desk `SHA256SUMS.txt`: all OK).
 
-| Commission | Page | HQ state (directive) | Intake | Art acceptance | Integration | Next step / owner |
-|---|---|---|---|---|---|---|
-| AD-P01-01 Quick Steps at the Waterfront Door | 1 | done | PASSED (`8fabd6a`, `v001/intake_review.md`) | ACCEPTED art-only (`v001/approval.json`, sha256 `528db376…9c54`, re-verified) | Wired into candidate v003 only (`page-1-portland/v003/V003_NOTES.md`); not in any authoritative page | Waits on HQ visual decision for the Front Page candidate (and item 3) |
-| AD-P02-01 fog (reference, not outstanding) | 2 | done | n/a (recovered source) | ACCEPTED art-only (ER-13; sha256 `0b9c9fd7…8b32`, re-verified) | At existing placement | Physical print proof (item 12) |
-| AD-P03-01 Three Corridors, No Single Story | 3 | queued | AWAITING ART (`v001/` empty) | not started | not started | Art Desk to deliver |
-| AD-P05-01 Closing Time, Together | 5 | intake underway | AWAITING ART in repo (`v001/` empty); v001 ZIP not yet supplied to the intake | not started | not started | Nick to supply the v001 ZIP; intake report then returns to HQ |
-| AD-P06-01 Wrapped for the Walk Home (Harbor Wrap & Roll) | 6 | completed and packaged | AWAITING ART in repo (`v001/` empty); delivery ZIP not yet received | not started | not started | Nick to relay HQ's ZIP; page 06 intake task runs it |
-| AD-P07-01 In Defense of the Bulletin Board | 7 | generated, packaging | AWAITING ART (`v001/` empty) | not started | not started | Art Desk to deliver |
-| AD-P09-01 The Seagullotine (canonical correction) | 9 | four-region correction authorized | AWAITING SOURCE (`v001/source_raster.png` absent) | not started | not started | Separate page 09 task: retrieve UP-019 brief and original approved raster; correct only the four authorized regions |
-| AD-P10-01 Portland Harbor No. 002 | 10 | queued | AWAITING ART (`v001/` empty) | not started | not started | Art Desk to deliver |
-| Page 4, Page 8 | 4, 8 | no commissions | n/a | n/a | n/a | Confirmed by `ART_DESK_REGISTER.md` (no Page 4 commission authorized; Page 8 slots are frozen puzzle ink or furniture) |
+| Commission | Page | Intake | HQ art acceptance | Integration | Next step / owner |
+|---|---|---|---|---|---|
+| AD-P01-01 Quick Steps at the Waterfront Door | 1 | PASSED `8fabd6a` | ACCEPTED art-only, `528db376…9c54` (`v001/approval.json`) | Front Page candidates v003 and v004 only | HQ visual decision on v004 |
+| AD-P02-01 fog (reference) | 2 | n/a | ACCEPTED (ER-13), `0b9c9fd7…8b32` | Existing placement | Physical print proof (item 12) |
+| AD-P03-01 Three Corridors, No Single Story | 3 | v003 R1 PASSED `091bbcb` (0 px outside R1) | **Acceptance 003 reported by HQ; text not on file: UNVERIFIED**; no approval.json | PREPARED, NOT APPLIED: candidate labelled PENDING ACCEPTANCE (PR #43) | Nick: paste Acceptance 003 |
+| AD-P05-01 Closing Time, Together | 5 | PASSED `03ead0d` | **Acceptance 002 reported; text not on file: UNVERIFIED** | PREPARED, NOT APPLIED (PENDING ACCEPTANCE) | Nick: paste Acceptance 002 |
+| AD-P06-01 Wrapped for the Walk Home | 6 | PASSED `03ead0d` | **Acceptance 002 reported; UNVERIFIED** | PREPARED, NOT APPLIED (PENDING ACCEPTANCE) | Nick: paste Acceptance 002 |
+| AD-P07-01 In Defense of the Bulletin Board | 7 | PASSED `03ead0d` | **Acceptance 002 reported; UNVERIFIED** | PREPARED, NOT APPLIED (PENDING ACCEPTANCE) | Nick: paste Acceptance 002 |
+| AD-P09-01 The Seagullotine (canon correction) | 9 | Correction package v2 (PR #39, `43dbf10`); patch kit (PR #42, `d4ccc89`). R1 sign patch (PORTLAND BELOW) passed assembly: 3,581 px inside R1, 0 protected px; not committed | Not accepted; R1 lettering awaits HQ | Not started; page keeps the current raster | Art Desk: R2 (coupon), R3 (turtle-shell mark), R4 (utility-tunnel map); HQ: R1 lettering. Page 09 thread owns PRs #39, #42 |
+| AD-P10-01 Portland Harbor No. 002 | 10 | AWAITING ART | n/a | Labelled placeholder ("ARTWORK PENDING") stays | Art Desk delivery |
+| Pages 4, 8 | 4, 8 | no commissions | | | none |
 
-HQ note recorded: all later delivery ZIPs will include `CLAUDE_HANDOFF.md`.
+HQ count as of 2026-12-12 21:27: 5 of 8 art approved. If Acceptance 002 and 003 are as reported, the count is 6 of 8 with
+P09 (correction) and P10 (art) outstanding. Production cannot confirm this until the directive text is on file.
 
 ## 2. UP-020A editorial closure
 
-- Evidence: no file, commit, branch or PR in the repository mentions UP-020 or UP-020A (searched every remote branch tip, 2026-12-12). The newest editorial record is UP-019 (`up-019/editorial_decisions.json`, commit `b5f7310`).
-- Recorded state carried forward, not reopened: ER-10 CLOSED (UP-019 `er_updates`). UP-018 register (`up-018/editorial_decisions.json`) still lists ER-01, ER-02, ER-12, ER-13, ER-14, ER-15 and ER-16 as unresolved and ER-03 to ER-09, ER-11 as implemented-pending-review. UP-019 approvals UP18-A2 to A4 implemented the Quality Shop and Great Lost Bear parts of ER-14 and the Page 5 arts feature (ER-15), but only ER-10 has a recorded closure.
-- Status: OPEN. Owner: HQ / Nick to supply the UP-020A directive or its outcome, so it can be recorded here.
+- The sprint directive (2026-12-13, section C) names the Front Page banner replacement as UP-020A. No other UP-020A
+  record exists in the repository.
+- Implemented as Front Page candidate v004 (`templates/newspaper-pages/press_page1_v004.py`, notes in
+  `page-1-portland/v004/V004_NOTES.md`, PR #43). Status PREPARED: the source change is verified; the render and HQ visual
+  acceptance are outstanding.
 
 ## 3. Front Page puzzle-answer disclosure
 
-- Finding: **not corrected.** The yellow banner (`.note`, background `#d9a441`, strip at 14, 1104 pt, 764 x 52 pt) on the current Front Page candidate v003 reads **MEET BENEATH THE GREEN LAMP AT SEVEN.** The same text is on v002. Candidate v001 read THREE MARKS ARE NOT THREE PEOPLE.
-- Why it matters: the line is classified CLS-016 (`content/classifieds/inventory.json`), the stated source of the Pizza Cipher answer MEET ME BELOW / THE GREEN LAMP (`puzzle-dojo/original-v1/ANSWER_KEYS.md` sec.4, `assets/puzzle-dojo/original-v1/data/pizza_cipher.json`) and of 25-Across LAMP.
-- Source: `templates/newspaper-pages/press_page1_v002.py` line 54 (`TICKER`), inherited by `press_page1_v003.py`.
-- Files: `page-1-portland/v002/issue_001_page_1_portland_candidate_v002.html`, `page-1-portland/v003/issue_001_page_1_portland_candidate_v003.html` (search for `class='abs note'`).
-- Status: DEFECT. Suggested fix, not applied: change the banner text to THREE MARKS ARE NOT THREE PEOPLE. in a new candidate (v004), leaving v001, v002, v003 and the Golden Image untouched, and confirm renders differ only inside the banner. Owner: production; then HQ visual acceptance.
+- Revision 1 finding stands for v002 and v003: their banner reads MEET BENEATH THE GREEN LAMP AT SEVEN., the CLS-016
+  contact line that sources the Pizza Cipher answer and 25-Across LAMP.
+- Fix: v004 banner reads THREE MARKS ARE NOT THREE PEOPLE. (the incident-ledger pencil note in
+  `neighborhood-watch/COPY.md`; also v001's banner). v001, v002, v003 and the Golden Image untouched; puzzle, answer key
+  and classifieds inventory untouched. No other page prints the CLS-016 contact line.
+- Evidence (`tools/sprint_2026_12_13_checks.py`, check `v004_html`, PASS): the v004 HTML differs from a fresh v003 build
+  only in `<title>` and the banner text; the fresh v003 build is byte-identical to the committed v003 HTML. Check
+  `protected` PASS: Golden Image `d424a288…f39d9`; no change since `091bbcb` to v001-v003, the ad library, puzzle data,
+  answer keys or classifieds inventory.
+- Still to run: `v004_pixels` (every changed pixel inside the banner strip, with environment and press-grain variation
+  between a same-session v003 render and the committed v003 reported separately).
+- Status: PREPARED. Owner: Production (render), then HQ visual acceptance.
 
 ## 4. Golden Image vs execution benchmark checksum labels
 
-- Labels recorded in `VISUAL_ASSET_LABELS.json`. Neither asset, neither checksum and no contract or tool was changed.
-- Verified 2026-12-12:
-  - **Golden Image** (publication-wide visual canon): `design-system/references/the-underground-press-golden-image.png`, sha256 `d424a2885e763f6bd42e84603004b039931b9576df667eeb720bd996b95f39d9`, 1024 x 1536, only commit `85c3246`. Working file hash re-computed.
-  - **Page One execution benchmark** (exact approved execution benchmark for Issue #1 Page One): `issues/issue_001/production/page-one/issue_001_page_one_polished_press_v3.png`, sha256 `07d4e8332880a23b947d49ea4ea813ae558f4ada220529d63e5d37cd5bc43691`, 1009 x 1559, added `3527af7`. Hash re-computed from the file at the tips of `agent/repository-cleanup` and `feature/repeatable-newspaper-production`. The file is not on the PR #38 branch.
-  - Role text matches `design-system/references/visual_benchmarks.json` at `agent/repository-cleanup` (commit `6424114`).
-- Still mislabelled, unchanged on purpose: `design-system/issue-production-v1/page_contract.json` key `benchmark_sha256` holds the execution benchmark hash. Proposals 2 and 3 in `up-019/GOLDEN_IMAGE_CHECKSUM_INVESTIGATION.md` remain HQ decisions.
-- Status: READY FOR HQ.
+Unchanged from revision 1. Status: READY FOR HQ.
 
 ## 5. Final copyediting and Portland canon review
 
-- Evidence: no full-issue copyedit or canon-review record exists. `tools/validate_up019.py` passes (no development language on Pages 1-3, 5-7, 10; revised copy printed; notice present), which is a technical check, not a copyedit.
-- Known inputs: ER-01 and ER-02 depend on the Front Page candidate decision (Page 2 contingency `up-018/revisions/PAGE2.CONTINGENT.md`); item 3 banner.
-- Status: OPEN. Owner: Editorial (HQ). Depends on: items 1, 2, 3 (copy is final only after art integration).
+- New: `sprint-2026-12-13/EDITORIAL_REVIEW_CHECKLIST.md` (PR #43): the decisions waiting on HQ, general checks for every
+  page and page-by-page checks. Production fills nothing in on HQ's behalf.
+- Status: OPEN. Owner: Editorial (HQ). Depends on: items 1, 2, 3.
 
 ## 6. Fictional business, calendar, classified and poll consistency
 
-- Done: calendar and poll corrections implemented (UP18-A5, `up-019/revisions/calendar.up019.json`); green-lamp drop box consistent; GAP tags absent (`tools/validate_up019.py` pass).
-- Open:
-  - ER-14 residual: The Crust Bucket is still named in copy on Pages 3 and 6 and as an approved ad on the Front Page candidate; Page 2 copy names "Zory's Donuts" while the approved ad is "Tony's Donuts" (UP-016A accepted the Page 2 wording; the ad mismatch is still flagged in `up-019/PRODUCTION_REGISTER_UP019.md`). Needs HQ naming decision.
-  - Observation still standing: approved ad "The Gull & Ladle" on Page 6 near "The Wandering Gull Tap".
-  - Proposed schedule, location and drop-box wording (ER-05 to ER-09) awaits editor approval.
-- Approved ads are not to be changed by this item.
-- Status: OPEN. Owner: Editorial (HQ).
+Unchanged from revision 1: Crust Bucket (Pages 3, 6 copy; Front Page approved ad), Zory's vs Tony's Donuts (Page 2),
+Gull & Ladle near Wandering Gull Tap (Page 6), ER-05 to ER-09 proposed wording. Status: OPEN. Owner: Editorial (HQ).
 
 ## 7. Crossword provenance and human Puzzle Dojo playtest
 
-- Provenance: per-entry record for all 29 printed entries (`puzzle-dojo/original-v1/CROSSWORD_PROVENANCE.md`, seed 1991). 7-Across BEAR clue names a real establishment; UP-019 found it independently supported and requested no change (`up-019/CROSSWORD_DEPENDENCY_FINDING.md`). Editorial acceptance PENDING (`original-v1/STATUS.json`).
-- Validation: `tools/validate_puzzle_original.py` 39/39 checks pass (2026-12-12). Puzzle geometry untouched.
-- Playtest: human playtest PENDING for crossword, Sudoku, Neighborhood Search and Pizza Cipher; no `original-v1/playtests/` results exist. Pack: `original-v1/PLAYTEST_PACK.pdf`; procedure in `original-v1/README.md` (3+ testers, one who rarely solves puzzles).
-- Status: OPEN. Owner: Nick (testers); HQ (editorial acceptance of clues).
+- New: `sprint-2026-12-13/playtest/FACILITATOR_GUIDE.md` and `RESULTS_TEMPLATE.csv` (PR #43). They use the existing
+  `original-v1/PLAYTEST_PACK.pdf` (sha256 `9ca01fac…3107`) and `ANSWER_KEYS.pdf` (`054934b9…8597`), which carry the same
+  puzzle data as the styled Pages 8-9. Validator 39/39 PASS on 2026-12-13. No puzzle changed.
+- Status: OPEN. Owner: Nick (3+ testers, one who rarely solves puzzles); HQ (editorial acceptance).
 
 ## 8. RPR-001 font reproducibility
 
-- Verified 2026-12-12 from scratch: with no `*-latin.woff` present, `templates/newspaper-pages/fetch_fonts.py` cloned github.com/google/fonts and wrote all seven latin subsets; then `python -m pytest tests/test_rpr001_font_rebuild.py` gave 3 passed, none skipped (components rebuild identically once font blobs are ignored). This closes the clean-download limitation in `up-019/RPR_EVIDENCE_UP019.md`. Font files stay git-ignored; nothing committed.
-- Status: CLOSED.
+CLOSED (revision 1 evidence stands).
 
 ## 9. RPR-002 isolated press-render determinism
 
-- Evidence: `up-018/RPR-002_EVIDENCE.md` (isolated stream cuts visible changes from 64.2% to 0.21%); comparison crops `tools/experiments/press_grain_isolation/comparison_up019/`. Not promoted; B2 (`restrained_b2`) unchanged.
-- Disposition options for HQ: promote the isolated stream (visible change of grain pattern, needs visual approval), or keep B2 and accept whole-page grain re-roll on edits.
-- Status: OPEN. Owner: HQ. Depends on: item 12 (paper/ink calibration).
+Unchanged. Status: OPEN, pending HQ disposition (promote the isolated stream, or keep B2).
 
 ## 10. RPR-003 remains closed
 
-- Evidence: the styled Page 8-9 HTML masters and `templates/puzzle-dojo/styled-v1/build_html.py` are unchanged since `c9e5291`; the only later change to `tools/check_html_portability.py` (`5deb133`) rewords the docstring and builds the same pattern. Static half re-run 2026-12-12: 0 machine-specific references, all 15 local references resolve. `tools/validate_repo.py` passes.
-- Not re-run here: the Chromium relocation render (needs Playwright, absent in this environment). That is an environment limit, not a defect.
-- Status: CLOSED (remains closed).
+CLOSED. The Chromium relocation half still cannot run in this environment (no Playwright); that is an environment limit.
 
 ## 11. Final ten-page visual review
 
-- Evidence: no page has visual acceptance (`up-019/PRODUCTION_REGISTER_UP019.md`, Not granted). Latest integration proof `up-016/CHANGE_REPORT_UP019.md` (build output git-ignored; regenerate with `tools/build_integration_proof.py`).
+- New: `tools/build_sprint_proof.py proof` (PR #43) assembles a ten-page proof with a status label above every page:
+  Page 1 CANDIDATE v004; Pages 3, 5, 6, 7 ART INTEGRATION CANDIDATE, PENDING ACCEPTANCE; Page 9 Seagullotine correction
+  pending; Page 10 placeholder. Page pixels are not altered. It refuses to build while any page render is missing.
+- Not yet built: renders need Playwright, Chromium and fonts.
 - Status: OPEN. Owner: HQ. Depends on: items 1, 3, 5, 6.
 
 ## 12. Actual-size print proof and press-treatment acceptance
 
-- Evidence: on-screen calibration only (`calibration/up-012/CALIBRATION_GATE.md`, UP-013 B2 addendum). No physical proof is recorded. B2 remains provisional; Page 2 fog art and AD-P01-01 art await physical proof.
-- Status: OPEN. Owner: Nick (print at 100% on the target paper); HQ (acceptance). Depends on: item 11.
+Unchanged. Status: OPEN.
 
 ## 13. Production master, archival manifest and publication authorization
 
-- Evidence: none exists. Publication NOT AUTHORIZED.
-- Status: OPEN. Owner: production (master and manifest); HQ (authorization). Depends on: items 1 to 12.
+Unchanged. Publication NOT AUTHORIZED. Status: OPEN.
+
+## Consolidated decisions waiting on HQ
+
+1. Acceptance 002 (Pages 05, 06, 07) and 003 (Page 03 v003 R1): provide the directive text so checksums can be checked
+   and approval records written.
+2. Front Page v004 visual acceptance (UP-020A), and candidate vs Golden Image as Page One (ER-01, ER-02).
+3. Page 03 art: leave the cream caption band empty, or supply overlay text.
+4. Page 07 art: pull-quote in the quiet right 18%, or none.
+5. Page 05 baked-in wear and bright lamps; Page 06 scale past the left safe margin; Page 07 no distinct fresh card.
+6. Page 03 v003: soft bumps, body shadow behind the railing, faint left seam; latch scratch at actual-size proof.
+7. Page 09 R1 lettering (serifs, olive vs cream, faint smudges); then R2 to R4 from Art Desk.
+8. Page 10 Portland Harbor No. 002 art (Art Desk).
+9. Crust Bucket naming; Zory's vs Tony's Donuts; Gull & Ladle vs Wandering Gull Tap (ER-14 residual).
+10. ER-05 to ER-09 proposed schedule, location and drop-box wording.
+11. Pizza Cipher destination THE GREEN LAMP; crossword clue wording and freeform grid (after playtest).
+12. RPR-002 disposition.
+13. Golden Image vs execution benchmark labels; `page_contract.json` key name.
 
 ## Preserved
 
-Historical proofs, approved advertisements, the Golden Image and puzzle solving geometry are untouched by this register. No Figma work.
+Revision 1 of this register (`history/2026-12-12/`), historical proofs, approved advertisements, the Golden Image,
+Front Page v001-v003 and puzzle geometry are untouched. No Figma work.

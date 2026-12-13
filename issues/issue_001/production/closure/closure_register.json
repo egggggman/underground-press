@@ -1,15 +1,16 @@
 {
  "register": "Issue 001 closure register",
  "schema_version": 1,
- "directive": "HQ Issue 001 Closure Directive (2026-12-12)",
- "foundation": "puzzle-dojo/up-011-styled-spread 09f32d1",
- "verified_on": "2026-12-12",
+ "directive": "HQ Issue 001 Completion Sprint (2026-12-13); revision 1: HQ Issue 001 Closure Directive (2026-12-12)",
+ "foundation": "issue-001/closure-register bdb11b0; sprint work PR #43 issue-001/completion-sprint-2026-12-13 9292335 (stacked on #41 091bbcb)",
+ "verified_on": "2026-12-13",
  "note": "Gates are separate: intake, art acceptance, integration, visual acceptance, print acceptance, publication authorization. Nothing here is print approval or publication authorization. Human-readable: CLOSURE_REGISTER.md.",
  "status_words": {
   "CLOSED": "verified by repository evidence",
   "READY FOR HQ": "work done, HQ acceptance outstanding",
   "OPEN": "work or decision outstanding",
-  "DEFECT": "open with a demonstrated defect"
+  "DEFECT": "open with a demonstrated defect",
+  "PREPARED": "change built and source-verified; render and HQ acceptance outstanding"
  },
  "items": [
   {
@@ -20,9 +21,10 @@
    "depends_on": [],
    "evidence": [
     "issues/issue_001/art-desk/replacements/STATUS.md",
-    "issues/issue_001/art-desk/ART_DESK_REGISTER.md"
+    "issues/issue_001/art-desk/ART_DESK_REGISTER.md",
+    "issues/issue_001/production/sprint-2026-12-13/ART_INTEGRATION_REGISTER.md"
    ],
-   "next": "Deliver and intake AD-P05-01, 06-01, 07-01, 03-01, 10-01; AD-P09-01 correction",
+   "next": "Acceptance 002/003 text; P09 R2-R4 patches and R1 decision; P10 art",
    "commissions": [
     {
      "commission": "AD-P01-01",
@@ -30,8 +32,8 @@
      "hq_state": "done",
      "intake": "PASSED (8fabd6a)",
      "art_acceptance": "ACCEPTED art-only, sha256 528db3762eadef40d3c3f36a1941057610038f00b3db72b54646d9eb391d9c54",
-     "integration": "candidate v003 only",
-     "next": "HQ visual decision on Front Page candidate; item 3"
+     "integration": "Front Page candidates v003 and v004 only",
+     "next": "HQ visual decision on Front Page v004"
     },
     {
      "commission": "AD-P02-01",
@@ -45,56 +47,60 @@
     {
      "commission": "AD-P03-01",
      "page": 3,
-     "hq_state": "queued",
-     "intake": "AWAITING ART",
-     "art_acceptance": "not started",
-     "integration": "not started",
-     "next": "Art Desk delivery"
+     "hq_state": "v003 R1 reported accepted (Acceptance 003)",
+     "intake": "PASSED v003 R1 (091bbcb; 0 px outside R1)",
+     "art_acceptance": "REPORTED by sprint directive as Acceptance 003; directive text NOT ON FILE: UNVERIFIED; no approval.json",
+     "integration": "PREPARED, NOT APPLIED: PENDING_ACCEPTANCE candidate (PR #43)",
+     "next": "Nick to paste Acceptance 003 text",
+     "sha256": "96f438c56c0b82d4b55d2e91daf72c8140c75e2a1e0c47a21fcdaa30b10835f7"
     },
     {
      "commission": "AD-P05-01",
      "page": 5,
-     "hq_state": "intake underway",
-     "intake": "AWAITING ART in repo; v001 ZIP not yet supplied",
-     "art_acceptance": "not started",
-     "integration": "not started",
-     "next": "Nick supplies v001 ZIP; intake report to HQ"
+     "hq_state": "v001 reported accepted (Acceptance 002)",
+     "intake": "PASSED v001 (03ead0d)",
+     "art_acceptance": "REPORTED by sprint directive as Acceptance 002; directive text NOT ON FILE: UNVERIFIED; no approval.json",
+     "integration": "PREPARED, NOT APPLIED: PENDING_ACCEPTANCE candidate (PR #43)",
+     "next": "Nick to paste Acceptance 002 text",
+     "sha256": "f2657a9b490d34f4c790f069869cd8a1764c02c120398499e4e6c7930183e26c"
     },
     {
      "commission": "AD-P06-01",
      "page": 6,
-     "hq_state": "completed and packaged",
-     "intake": "AWAITING ART in repo; delivery ZIP not yet received",
-     "art_acceptance": "not started",
-     "integration": "not started",
-     "next": "Nick relays HQ ZIP; page 06 intake task"
+     "hq_state": "v001 reported accepted (Acceptance 002)",
+     "intake": "PASSED v001 (03ead0d)",
+     "art_acceptance": "REPORTED by sprint directive as Acceptance 002; directive text NOT ON FILE: UNVERIFIED; no approval.json",
+     "integration": "PREPARED, NOT APPLIED: PENDING_ACCEPTANCE candidate (PR #43)",
+     "next": "Nick to paste Acceptance 002 text",
+     "sha256": "967f1ec22b8f7c0b15ff694a6eb3ca81e0c73b7127d797bbaa2c0e24ac49edca"
     },
     {
      "commission": "AD-P07-01",
      "page": 7,
-     "hq_state": "generated, packaging",
-     "intake": "AWAITING ART",
-     "art_acceptance": "not started",
-     "integration": "not started",
-     "next": "Art Desk delivery"
+     "hq_state": "v001 reported accepted (Acceptance 002)",
+     "intake": "PASSED v001 (03ead0d)",
+     "art_acceptance": "REPORTED by sprint directive as Acceptance 002; directive text NOT ON FILE: UNVERIFIED; no approval.json",
+     "integration": "PREPARED, NOT APPLIED: PENDING_ACCEPTANCE candidate (PR #43)",
+     "next": "Nick to paste Acceptance 002 text",
+     "sha256": "4c40cad462c33094eb5b428fd0d51981908a84279c904f7b8aa1cd8b997a0b10"
     },
     {
      "commission": "AD-P09-01",
      "page": 9,
-     "hq_state": "four-region canonical correction authorized",
-     "intake": "AWAITING SOURCE (v001/source_raster.png absent)",
-     "art_acceptance": "not started",
+     "hq_state": "four-region patch correction in progress",
+     "intake": "package v2 43dbf10 (PR #39); patch kit d4ccc89 (PR #42); R1 patch passed assembly (3,581 px inside R1, 0 protected), not committed",
+     "art_acceptance": "not accepted; R1 lettering awaits HQ",
      "integration": "not started",
-     "next": "separate page 09 task retrieves UP-019 brief and original approved raster"
+     "next": "Art Desk R2-R4 patches; HQ R1 lettering decision"
     },
     {
      "commission": "AD-P10-01",
      "page": 10,
-     "hq_state": "queued",
+     "hq_state": "outstanding",
      "intake": "AWAITING ART",
      "art_acceptance": "not started",
      "integration": "not started",
-     "next": "Art Desk delivery"
+     "next": "Art Desk delivery; labelled placeholder stays"
     }
    ],
    "no_commission_pages": [
@@ -105,28 +111,30 @@
   {
    "id": 2,
    "title": "UP-020A editorial closure status",
-   "status": "OPEN",
+   "status": "PREPARED",
    "owner": "HQ / Nick",
    "depends_on": [],
    "evidence": [
-    "no UP-020/UP-020A record on any branch (searched 2026-12-12)",
-    "issues/issue_001/production/up-019/editorial_decisions.json",
-    "issues/issue_001/production/up-018/editorial_decisions.json"
+    "Sprint directive sec. C names the banner correction UP-020A",
+    "templates/newspaper-pages/press_page1_v004.py",
+    "issues/issue_001/production/page-1-portland/v004/V004_NOTES.md"
    ],
-   "next": "Supply UP-020A directive or outcome for recording"
+   "next": "Render v004; HQ visual acceptance"
   },
   {
    "id": 3,
    "title": "Front Page puzzle-answer disclosure (yellow banner)",
-   "status": "DEFECT",
+   "status": "PREPARED",
    "owner": "Production (fix); HQ (visual acceptance)",
    "depends_on": [],
    "evidence": [
     "page-1-portland/v003 banner reads MEET BENEATH THE GREEN LAMP AT SEVEN. (also v002); v001 read THREE MARKS ARE NOT THREE PEOPLE.",
     "templates/newspaper-pages/press_page1_v002.py:54 TICKER",
-    "puzzle-dojo/original-v1/ANSWER_KEYS.md sec.4"
+    "puzzle-dojo/original-v1/ANSWER_KEYS.md sec.4",
+    "v004 banner THREE MARKS ARE NOT THREE PEOPLE.; tools/sprint_2026_12_13_checks.py v004_html PASS, protected PASS"
    ],
-   "next": "New candidate v004 with banner THREE MARKS ARE NOT THREE PEOPLE.; v001-v003 and Golden Image untouched"
+   "next": "Run v004_pixels after render; HQ visual acceptance",
+   "previous_status": "DEFECT"
   },
   {
    "id": 4,
@@ -152,7 +160,8 @@
    ],
    "evidence": [
     "no full-issue copyedit record",
-    "tools/validate_up019.py passes (technical check only)"
+    "tools/validate_up019.py passes (technical check only)",
+    "issues/issue_001/production/sprint-2026-12-13/EDITORIAL_REVIEW_CHECKLIST.md"
    ],
    "next": "Run after art integration"
   },
@@ -178,7 +187,10 @@
    "evidence": [
     "puzzle-dojo/original-v1/CROSSWORD_PROVENANCE.md (29 entries)",
     "puzzle-dojo/original-v1/STATUS.json human_playtest PENDING x4",
-    "tools/validate_puzzle_original.py 39/39 pass (2026-12-12)"
+    "tools/validate_puzzle_original.py 39/39 pass (2026-12-12)",
+    "issues/issue_001/production/sprint-2026-12-13/playtest/FACILITATOR_GUIDE.md",
+    "issues/issue_001/production/sprint-2026-12-13/playtest/RESULTS_TEMPLATE.csv",
+    "tools/validate_puzzle_original.py 39/39 PASS 2026-12-13"
    ],
    "next": "Run PLAYTEST_PACK.pdf with 3+ testers; record in original-v1/playtests/"
   },
@@ -233,7 +245,8 @@
     6
    ],
    "evidence": [
-    "up-019/PRODUCTION_REGISTER_UP019.md: visual acceptance not granted"
+    "up-019/PRODUCTION_REGISTER_UP019.md: visual acceptance not granted",
+    "tools/build_sprint_proof.py (labelled ten-page proof; not yet built: renders pending)"
    ],
    "next": "HQ review of full ten-page proof"
   },
@@ -275,5 +288,25 @@
    ],
    "next": "After items 1-12"
   }
+ ],
+ "revision": 2,
+ "revised_on": "2026-12-13",
+ "history": [
+  "history/2026-12-12/closure_register.json"
+ ],
+ "hq_decisions": [
+  "Acceptance 002/003 directive text",
+  "Front Page v004 visual acceptance; candidate vs Golden Image (ER-01, ER-02)",
+  "Page 03 caption band: empty or overlay text",
+  "Page 07 pull-quote or none",
+  "P05 wear and lamps; P06 left safe margin; P07 fresh card",
+  "P03 v003 bumps, railing shadow, left seam; latch at proof",
+  "P09 R1 lettering; R2-R4 from Art Desk",
+  "P10 art",
+  "Crust Bucket; Zory's vs Tony's Donuts; Gull & Ladle vs Wandering Gull Tap",
+  "ER-05 to ER-09 wording",
+  "Pizza Cipher destination; crossword clues and freeform grid",
+  "RPR-002 disposition",
+  "Golden Image vs benchmark labels; page_contract.json key"
  ]
 }

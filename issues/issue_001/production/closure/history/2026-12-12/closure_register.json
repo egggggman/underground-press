@@ -1,0 +1,279 @@
+{
+ "register": "Issue 001 closure register",
+ "schema_version": 1,
+ "directive": "HQ Issue 001 Closure Directive (2026-12-12)",
+ "foundation": "puzzle-dojo/up-011-styled-spread 09f32d1",
+ "verified_on": "2026-12-12",
+ "note": "Gates are separate: intake, art acceptance, integration, visual acceptance, print acceptance, publication authorization. Nothing here is print approval or publication authorization. Human-readable: CLOSURE_REGISTER.md.",
+ "status_words": {
+  "CLOSED": "verified by repository evidence",
+  "READY FOR HQ": "work done, HQ acceptance outstanding",
+  "OPEN": "work or decision outstanding",
+  "DEFECT": "open with a demonstrated defect"
+ },
+ "items": [
+  {
+   "id": 1,
+   "title": "Remaining Art Desk commissions",
+   "status": "OPEN",
+   "owner": "Art Desk (HQ); intake: production",
+   "depends_on": [],
+   "evidence": [
+    "issues/issue_001/art-desk/replacements/STATUS.md",
+    "issues/issue_001/art-desk/ART_DESK_REGISTER.md"
+   ],
+   "next": "Deliver and intake AD-P05-01, 06-01, 07-01, 03-01, 10-01; AD-P09-01 correction",
+   "commissions": [
+    {
+     "commission": "AD-P01-01",
+     "page": 1,
+     "hq_state": "done",
+     "intake": "PASSED (8fabd6a)",
+     "art_acceptance": "ACCEPTED art-only, sha256 528db3762eadef40d3c3f36a1941057610038f00b3db72b54646d9eb391d9c54",
+     "integration": "candidate v003 only",
+     "next": "HQ visual decision on Front Page candidate; item 3"
+    },
+    {
+     "commission": "AD-P02-01",
+     "page": 2,
+     "hq_state": "done (reference, not outstanding)",
+     "intake": "n/a (recovered source)",
+     "art_acceptance": "ACCEPTED art-only (ER-13), sha256 0b9c9fd7d9065b4c6154752b3814284d3741481ce0b64d0b3977af46d45f8b32",
+     "integration": "existing placement",
+     "next": "physical print proof (item 12)"
+    },
+    {
+     "commission": "AD-P03-01",
+     "page": 3,
+     "hq_state": "queued",
+     "intake": "AWAITING ART",
+     "art_acceptance": "not started",
+     "integration": "not started",
+     "next": "Art Desk delivery"
+    },
+    {
+     "commission": "AD-P05-01",
+     "page": 5,
+     "hq_state": "intake underway",
+     "intake": "AWAITING ART in repo; v001 ZIP not yet supplied",
+     "art_acceptance": "not started",
+     "integration": "not started",
+     "next": "Nick supplies v001 ZIP; intake report to HQ"
+    },
+    {
+     "commission": "AD-P06-01",
+     "page": 6,
+     "hq_state": "completed and packaged",
+     "intake": "AWAITING ART in repo; delivery ZIP not yet received",
+     "art_acceptance": "not started",
+     "integration": "not started",
+     "next": "Nick relays HQ ZIP; page 06 intake task"
+    },
+    {
+     "commission": "AD-P07-01",
+     "page": 7,
+     "hq_state": "generated, packaging",
+     "intake": "AWAITING ART",
+     "art_acceptance": "not started",
+     "integration": "not started",
+     "next": "Art Desk delivery"
+    },
+    {
+     "commission": "AD-P09-01",
+     "page": 9,
+     "hq_state": "four-region canonical correction authorized",
+     "intake": "AWAITING SOURCE (v001/source_raster.png absent)",
+     "art_acceptance": "not started",
+     "integration": "not started",
+     "next": "separate page 09 task retrieves UP-019 brief and original approved raster"
+    },
+    {
+     "commission": "AD-P10-01",
+     "page": 10,
+     "hq_state": "queued",
+     "intake": "AWAITING ART",
+     "art_acceptance": "not started",
+     "integration": "not started",
+     "next": "Art Desk delivery"
+    }
+   ],
+   "no_commission_pages": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": 2,
+   "title": "UP-020A editorial closure status",
+   "status": "OPEN",
+   "owner": "HQ / Nick",
+   "depends_on": [],
+   "evidence": [
+    "no UP-020/UP-020A record on any branch (searched 2026-12-12)",
+    "issues/issue_001/production/up-019/editorial_decisions.json",
+    "issues/issue_001/production/up-018/editorial_decisions.json"
+   ],
+   "next": "Supply UP-020A directive or outcome for recording"
+  },
+  {
+   "id": 3,
+   "title": "Front Page puzzle-answer disclosure (yellow banner)",
+   "status": "DEFECT",
+   "owner": "Production (fix); HQ (visual acceptance)",
+   "depends_on": [],
+   "evidence": [
+    "page-1-portland/v003 banner reads MEET BENEATH THE GREEN LAMP AT SEVEN. (also v002); v001 read THREE MARKS ARE NOT THREE PEOPLE.",
+    "templates/newspaper-pages/press_page1_v002.py:54 TICKER",
+    "puzzle-dojo/original-v1/ANSWER_KEYS.md sec.4"
+   ],
+   "next": "New candidate v004 with banner THREE MARKS ARE NOT THREE PEOPLE.; v001-v003 and Golden Image untouched"
+  },
+  {
+   "id": 4,
+   "title": "Golden Image vs execution benchmark checksum labels",
+   "status": "READY FOR HQ",
+   "owner": "HQ",
+   "depends_on": [],
+   "evidence": [
+    "issues/issue_001/production/closure/VISUAL_ASSET_LABELS.json",
+    "issues/issue_001/production/up-019/GOLDEN_IMAGE_CHECKSUM_INVESTIGATION.md"
+   ],
+   "next": "HQ accepts labels; contract key rename and carrying the v3 file stay HQ decisions"
+  },
+  {
+   "id": 5,
+   "title": "Final copyediting and Portland canon review",
+   "status": "OPEN",
+   "owner": "Editorial (HQ)",
+   "depends_on": [
+    1,
+    2,
+    3
+   ],
+   "evidence": [
+    "no full-issue copyedit record",
+    "tools/validate_up019.py passes (technical check only)"
+   ],
+   "next": "Run after art integration"
+  },
+  {
+   "id": 6,
+   "title": "Fictional business, calendar, classified and poll consistency",
+   "status": "OPEN",
+   "owner": "Editorial (HQ)",
+   "depends_on": [],
+   "evidence": [
+    "ER-14 residual: The Crust Bucket (Pages 3, 6; Front Page ad); Zory's Donuts copy vs Tony's Donuts ad",
+    "Gull & Ladle ad near The Wandering Gull Tap",
+    "ER-05 to ER-09 proposed wording awaits editor approval"
+   ],
+   "next": "HQ naming decision and editor approval; approved ads unchanged"
+  },
+  {
+   "id": 7,
+   "title": "Crossword provenance and human Puzzle Dojo playtest",
+   "status": "OPEN",
+   "owner": "Nick (testers); HQ (editorial acceptance)",
+   "depends_on": [],
+   "evidence": [
+    "puzzle-dojo/original-v1/CROSSWORD_PROVENANCE.md (29 entries)",
+    "puzzle-dojo/original-v1/STATUS.json human_playtest PENDING x4",
+    "tools/validate_puzzle_original.py 39/39 pass (2026-12-12)"
+   ],
+   "next": "Run PLAYTEST_PACK.pdf with 3+ testers; record in original-v1/playtests/"
+  },
+  {
+   "id": 8,
+   "title": "RPR-001 font reproducibility",
+   "status": "CLOSED",
+   "owner": "Production",
+   "depends_on": [],
+   "evidence": [
+    "2026-12-12: fetch_fonts.py from github.com/google/fonts wrote 7 latin subsets from empty; tests/test_rpr001_font_rebuild.py 3 passed, 0 skipped"
+   ],
+   "next": null
+  },
+  {
+   "id": 9,
+   "title": "RPR-002 isolated press-render determinism disposition",
+   "status": "OPEN",
+   "owner": "HQ",
+   "depends_on": [
+    12
+   ],
+   "evidence": [
+    "issues/issue_001/production/up-018/RPR-002_EVIDENCE.md",
+    "tools/experiments/press_grain_isolation/comparison_up019/"
+   ],
+   "next": "HQ decides promote isolated stream or keep B2"
+  },
+  {
+   "id": 10,
+   "title": "RPR-003 remains closed",
+   "status": "CLOSED",
+   "owner": "Production",
+   "depends_on": [],
+   "evidence": [
+    "styled Page 8-9 HTML and build_html.py unchanged since c9e5291",
+    "static check 2026-12-12: 0 absolute refs, 15/15 refs resolve",
+    "tools/validate_repo.py passes",
+    "Chromium render half not re-run (no Playwright here)"
+   ],
+   "next": null
+  },
+  {
+   "id": 11,
+   "title": "Final ten-page visual review",
+   "status": "OPEN",
+   "owner": "HQ",
+   "depends_on": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "evidence": [
+    "up-019/PRODUCTION_REGISTER_UP019.md: visual acceptance not granted"
+   ],
+   "next": "HQ review of full ten-page proof"
+  },
+  {
+   "id": 12,
+   "title": "Actual-size print proof and press-treatment acceptance",
+   "status": "OPEN",
+   "owner": "Nick (print); HQ (acceptance)",
+   "depends_on": [
+    11
+   ],
+   "evidence": [
+    "calibration/up-012/CALIBRATION_GATE.md (on-screen only)",
+    "B2 provisional"
+   ],
+   "next": "Physical proof at 100% on target paper"
+  },
+  {
+   "id": 13,
+   "title": "Production master, archival manifest, publication authorization",
+   "status": "OPEN",
+   "owner": "Production; HQ (authorization)",
+   "depends_on": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "evidence": [
+    "none exists; publication NOT AUTHORIZED"
+   ],
+   "next": "After items 1-12"
+  }
+ ]
+}
