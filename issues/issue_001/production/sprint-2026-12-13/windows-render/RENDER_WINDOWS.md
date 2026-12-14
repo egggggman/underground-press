@@ -31,7 +31,7 @@ Not tried on Windows yet: no Windows machine is available to Production. The Pyt
 | numpy | 2.5.3 | PyPI |
 | pytest | 9.1.1 | PyPI |
 | fontTools | 4.69.1 (optional; only `fetch_fonts.py` uses it, and these proofs do not) | PyPI |
-| scipy | no version is recorded anywhere in the repository; install the newest release pip offers for Python 3.13 and record it | PyPI |
+| scipy | 1.18.1 (installed and tested on the cloud computer 2026-12-14 under Nick's authorization; press-treatment tests 8/8 pass) | PyPI |
 | tesseract | 5.x command line, on PATH; record the version | the Windows build that the tesseract-ocr project's documentation points to |
 
 The script records what was actually used (`pip-freeze.txt`, `python-version.txt`, `playwright-version.txt`,
@@ -49,7 +49,7 @@ git log -1 --format=%H -- issues/issue_001/production/sprint-2026-12-13/windows-
 
 py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install --upgrade pip
-.venv\Scripts\python.exe -m pip install playwright==1.66.0 pillow==13.0.0 numpy==2.5.3 pytest==9.1.1 fonttools==4.69.1 scipy
+.venv\Scripts\python.exe -m pip install playwright==1.66.0 pillow==13.0.0 numpy==2.5.3 pytest==9.1.1 fonttools==4.69.1 scipy==1.18.1
 .venv\Scripts\python.exe -m playwright install chromium
 ```
 

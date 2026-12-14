@@ -31,7 +31,7 @@ Why it stopped here: this cloud computer refuses Playwright's browser download (
 | fontTools | 4.69.1 | only `fetch_fonts.py` needs it; not needed if you restore fonts as in step 3.1 |
 | Pillow | 13.0.0 | |
 | numpy | 2.5.3 | |
-| scipy | any current release | needed only for Pages 8 and 9 (`compose_press.py`) and `validate_puzzle_styled`; not installed here |
+| scipy | 1.18.1 | needed for Pages 8 and 9 (`compose_press.py`), `validate_puzzle_styled` and `tests/test_press_treatment.py`; installed here 2026-12-14, press-treatment tests 8/8 pass |
 | tesseract | command-line `tesseract` on PATH | needed only for `validate_puzzle_styled` |
 | pytest | 9.1.1 | |
 
