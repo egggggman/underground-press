@@ -5,14 +5,18 @@ directive; revision 3 (2026-12-13T22:45Z) recorded HQ Art Acceptance 002 and 003
 revision 4 (2026-12-13T23:10Z) marked Acceptance 002's original approval date UNVERIFIED (HQ correction);
 revision 5 (2026-12-13T23:55Z) recorded the continuation audits, the portable rendering handoff and decisions 14 to 23;
 **revision 6, 2026-12-14T03:00Z**, records HQ's "Production Execution Continuation": checkout operational, nothing
-ruled-on left to apply, the 2026-12-14 validation run and the Windows rendering package. Revision 1 (2026-12-12, closure
+ruled-on left to apply, the 2026-12-14 validation run and the Windows rendering package;
+**revision 7, 2026-12-14T03:40Z**, records HQ's "Production Checkpoint Reconciliation": HQ Art Acceptances 004 and 005
+and rulings on decisions 13 to 23 were searched for and not found, Collector's File r4 remains staged on PR #45, the
+accepted art checksums are verified in the candidate HTML, and scipy 1.18.1 is installed (press-treatment tests 8/8).
+Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
 - Foundation: PR #40 branch `issue-001/closure-register` at `bdb11b0`. Sprint work: PR #43, branch
-  `issue-001/completion-sprint-2026-12-13` at `dd9f9f3` (stacked on PR #41 `091bbcb`). Page 10 art intake: PR #45 (another session, `203cf70`). All of
+  `issue-001/completion-sprint-2026-12-13` at `e51571e` (stacked on PR #41 `091bbcb`). Page 10 art intake: PR #45 (another session, `203cf70`). All of
   PRs #38 to #45 are drafts and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
@@ -34,7 +38,7 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
 | 6 | Business, calendar, classified, poll consistency | OPEN | Audit done (rev 5): classifieds and polls match inventory; calendar conflicts found | Editorial (HQ) | Decisions 9, 10, 20, 21, 22 |
 | 7 | Crossword provenance and human playtest | OPEN | Guide, template; provenance re-checked, playtest ready (rev 5) | Nick (testers); HQ | No playtest results recorded |
 | 8 | RPR-001 font reproducibility | CLOSED | none | Production | none |
-| 9 | RPR-002 press-render determinism | OPEN | Press-treatment tests not runnable here (scipy not authorized) | HQ | Disposition decision, tied to item 12 |
+| 9 | RPR-002 press-render determinism | OPEN | Press-treatment tests pass here (8/8, scipy 1.18.1, 2026-12-14) | HQ | Disposition decision, tied to item 12 |
 | 10 | RPR-003 remains closed | CLOSED | none | Production | none |
 | 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6) | HQ; Production | Renders; items 1, 3, 5, 6 |
 | 12 | Actual-size print proof and press treatment | OPEN | none | Nick (print); HQ | Item 11; B2 provisional |
@@ -128,8 +132,8 @@ committed subsets from the Page 1 HTML and checks them against `render_environme
 
 ## 9. RPR-002 isolated press-render determinism
 
-Unchanged. Revision 6: `tests/test_press_treatment.py` still cannot run here; it needs scipy, which no authorization
-covers. It is step 12 of the Windows package. Status: OPEN, pending HQ disposition (promote the isolated stream, or keep B2).
+Revision 7: scipy 1.18.1 installed under HQ's 2026-12-14 reconciliation; `tests/test_press_treatment.py` passes 8/8 here.
+Pages 8-9 `compose_press.py` still needs Chromium layers, so it runs on the Windows workstation (steps 07 and 11). Status: OPEN, pending HQ disposition (promote the isolated stream, or keep B2).
 
 ## 10. RPR-003 remains closed
 
@@ -193,7 +197,17 @@ Revision 6: no HQ ruling is on record yet for decisions 2 to 4 or 7 to 23, so th
 22. Crossword 7-Across BEAR clue names a real Portland establishment.
 23. Crossword 25-Across LAMP clue points to the classifieds, but CLS-016 is not printed (clue wording only).
 
+## Revision 7 reconciliation (2026-12-14)
+
+- HQ Art Acceptance 004: not found in the channel, its threads, the repository or the project files. No record written.
+- HQ Art Acceptance 005: not found. No record written.
+- Collector's File r4: staged as draft on PR #45 (203cf70) per HQ's Editorial Disposition, which keeps the live Page 10
+  text until a versioned correction is authorized; no such authorization on record. Live copy unchanged.
+- Decisions 13 to 23: no HQ ruling on record. They remain open below, and no copy was changed.
+- Accepted art in the production sources: Page 01 528db376…, 03 96f438c5…, 05 f2657a9b…, 06 967f1ec2…, 07 4c40cad4…, each
+  declared hash == file hash == `ART_BINDINGS.json` (`sprint-2026-12-13/RECONCILIATION_2026-12-14.md`, PR #43 `e51571e`).
+
 ## Preserved
 
-Revisions 1 to 5 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
+Revisions 1 to 6 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
 Front Page v001-v003 and puzzle geometry are untouched. No Figma work.

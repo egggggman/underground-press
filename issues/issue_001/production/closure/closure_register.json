@@ -223,7 +223,7 @@
       "evidence": [
         "issues/issue_001/production/up-018/RPR-002_EVIDENCE.md",
         "tools/experiments/press_grain_isolation/comparison_up019/",
-        "2026-12-14: tests/test_press_treatment.py not runnable here (scipy not authorized); step 12 of the Windows package"
+        "2026-12-14 rev7: scipy 1.18.1 installed; tests/test_press_treatment.py 8 passed (PR #43 e51571e)"
       ],
       "next": "HQ decides promote isolated stream or keep B2"
     },
@@ -301,14 +301,20 @@
       "next": "After items 1-12"
     }
   ],
-  "revision": 6,
-  "revised_on": "2026-12-14T03:00Z",
+  "revision": 7,
+  "revised_on": "2026-12-14T03:40Z",
   "history": [
     "history/2026-12-12/closure_register.json",
     "history/2026-12-13-rev2/closure_register.json",
     "history/2026-12-13-rev3/closure_register.json",
     "history/2026-12-13-rev4/closure_register.json",
-    "history/2026-12-13-rev5/closure_register.json"
+    "history/2026-12-13-rev5/closure_register.json",
+    {
+      "revision": 7,
+      "on": "2026-12-14T03:40Z",
+      "directive": "HQ Production Checkpoint Reconciliation (2026-12-14T02:55Z)",
+      "kept_at": "history/2026-12-14-rev6/"
+    }
   ],
   "hq_decisions": [
     "CLOSED 2026-12-13: Acceptance 002/003 recorded and verified; open only: Acceptance 002 original approval date (UNVERIFIED; 2026-12-13 is the relay and recording date)",
@@ -335,5 +341,6 @@
     "Crossword 7A BEAR names a real Portland establishment",
     "Crossword 25A LAMP clue points to CLS-016, which is not printed"
   ],
-  "note_rev6": "No HQ ruling on record for decisions 2-4 and 7-23 as of 2026-12-14; copy unchanged."
+  "note_rev6": "No HQ ruling on record for decisions 2-4 and 7-23 as of 2026-12-14; copy unchanged.",
+  "note_rev7": "Acceptances 004/005 and rulings on decisions 13-23 not found anywhere on record; nothing implemented for them. Collector's File r4 staged on PR #45 only. Accepted art checksums verified in candidate HTML (PR #43 e51571e). scipy 1.18.1 installed; press-treatment tests 8/8."
 }
