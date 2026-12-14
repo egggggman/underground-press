@@ -1,0 +1,120 @@
+# Windows rendering package: Issue 001 sprint proofs (2026-12-14)
+
+HQ "Production Execution Continuation" (2026-12-14) asks for the exact portable rendering package for an isolated
+Windows workstation. This folder is that package. It runs the same steps as `../RENDER_HANDOFF.md` (which stays the
+reference for what each step makes and what must be true), with Windows commands and the two fixes Windows needs.
+**Rendering produces review proofs only. It is not visual, print or publication approval, and nothing here authorizes a
+merge.** Keep every PR draft. The Chromium blocker on the Claude cloud computer stays as recorded in
+`../RENDER_ENVIRONMENT.md`; nothing here works around it.
+
+Not tried on Windows yet: no Windows machine is available to Production. The Python helpers were tested on Linux
+(`tests/test_lf_run_and_preflight.py`, including a simulation of Windows line endings). Report any step that fails.
+
+## 1. Files
+
+| File | What it does |
+|---|---|
+| `render_issue001.ps1` | Runs every step in order, stops at the first failure, writes one log per step, records versions and SHA-256 of every output. Installs, downloads, commits and pushes nothing. |
+| `../../../../../tools/render_preflight.py` | Reads the machine and the checkout and says PASS or FAIL per check (Python 3.13, Playwright 1.66.0, Chromium present, scipy, tesseract, clean checkout, LF line endings, recorded HTML checksums, font subsets). Changes nothing. |
+| `../../../../../tools/lf_run.py` | Runs a repository script so the text files it writes keep LF line endings (see section 5). |
+
+## 2. Versions
+
+| Tool | Version | Source |
+|---|---|---|
+| Windows | 10 or 11, 64-bit | |
+| Git for Windows | any current release | git-scm.com |
+| Python | 3.13, 64-bit (the cloud computer used 3.13.18; if python.org has no Windows installer for that exact release, use the newest 3.13.x installer and record it) | python.org |
+| Playwright (Python) | **1.66.0** exactly | PyPI |
+| Chromium | Playwright build v1259 (Chrome for Testing 160.0.8195.19), installed by `playwright install chromium` | Playwright's own download, nothing else |
+| Pillow | 13.0.0 | PyPI |
+| numpy | 2.5.3 | PyPI |
+| pytest | 9.1.1 | PyPI |
+| fontTools | 4.69.1 (optional; only `fetch_fonts.py` uses it, and these proofs do not) | PyPI |
+| scipy | no version is recorded anywhere in the repository; install the newest release pip offers for Python 3.13 and record it | PyPI |
+| tesseract | 5.x command line, on PATH; record the version | the Windows build that the tesseract-ocr project's documentation points to |
+
+The script records what was actually used (`pip-freeze.txt`, `python-version.txt`, `playwright-version.txt`,
+`tesseract-version.txt`).
+
+## 3. Setup (PowerShell, once)
+
+Use a short folder without spaces. The checkout **must** keep LF line endings (section 5).
+
+```powershell
+git clone --config core.autocrlf=false https://github.com/egggggman/underground-press.git C:\up
+cd C:\up
+git checkout issue-001/completion-sprint-2026-12-13
+git log -1 --format=%H -- issues/issue_001/production/sprint-2026-12-13/windows-render/RENDER_WINDOWS.md   # must print the checkpoint commit (or the branch is newer)
+
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
+.venv\Scripts\python.exe -m pip install playwright==1.66.0 pillow==13.0.0 numpy==2.5.3 pytest==9.1.1 fonttools==4.69.1 scipy
+.venv\Scripts\python.exe -m playwright install chromium
+```
+
+The repository is private, so the clone needs a GitHub account that can read it. Install tesseract and add its folder
+to PATH, then open a new PowerShell window. `.venv` is git-ignored.
+
+## 4. Run
+
+```powershell
+cd C:\up
+.venv\Scripts\python.exe tools\render_preflight.py
+powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1
+```
+
+The preflight must end with `preflight PASSED`. The `-ExecutionPolicy Bypass` applies to this one run only; it does not
+change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` section 3):
+
+| Step | Command (run through `tools\lf_run.py`) |
+|---|---|
+| 00 | `tools\render_preflight.py` |
+| 01 | `tools\restore_committed_font_subsets.py` (never `fetch_fonts.py` for these proofs) |
+| 02 | `templates\newspaper-pages\press_page1_v004.py` |
+| 03 | `tools\build_sprint_proof.py v003-baseline` |
+| 04 | `tools\build_sprint_proof.py evidence` |
+| 05 | `templates\newspaper-pages\press_pages_art_up020.py --with-baseline` |
+| 06 | `templates\newspaper-pages\build_pages_5_10.py 10` (Page 10 only) |
+| 07 | `templates\puzzle-dojo\styled-v1\compose_press.py --profile stronger --pages 8,9` |
+| 08 | `tools\sprint_2026_12_13_checks.py --json ...\validation.json` |
+| 09 | `tools\validate_page1_candidate.py --v003` |
+| 10 | `tools\validate_repo.py` |
+| 11 | `tools\validate_puzzle_styled.py` (never `--rebuild`) |
+| 12 | `python -m pytest -q` (includes `test_press_treatment` and `test_rpr003_portability`) |
+| 13 | `tools\build_sprint_proof.py proof` |
+
+Logs, versions and `OUTPUT_SHA256.txt` go to `windows-render\generated\run-<time>\` (git-ignored). To repeat a run after
+fixing a failure, run the script again; add `-SkipPreflight` only if the preflight already passed on this machine.
+
+## 5. What Windows changes, and how the package handles it
+
+| Difference | Effect | Handling |
+|---|---|---|
+| Line endings in git | `core.autocrlf=true` would turn the committed HTML into CRLF, so every recorded HTML checksum fails | Clone with `core.autocrlf=false`; the preflight fails if HTML has CRLF |
+| Line endings when Python writes | Windows text mode writes CRLF, so rebuilt HTML and JSON would differ byte for byte from the committed files | Every build step runs through `tools\lf_run.py`, which makes text writes LF; it changes nothing on Linux |
+| Text rasterizing | Chromium on Windows may draw the same fonts with slightly different pixels than on Linux | Expected. `v004_pixels` and `art_pixels` compare against fresh baselines rendered in the same run, never against committed Linux PNGs. Record the environment-drift count the report gives for fresh v003 vs committed v003 (`d7434ec5…76c5`) |
+| OCR | a different tesseract build can read some characters differently | If `11_puzzle_styled` fails, keep its log and report which reads failed; do not change puzzles |
+| Proof label font | the label strip above each page uses Arial Bold on Windows (DejaVu Sans Bold on Linux) | Labels only; page pixels are untouched |
+| Console encoding | non-ASCII output could fail in the Windows console | The script sets `PYTHONUTF8=1` |
+
+## 6. After the run
+
+Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
+
+1. `git-status-after.txt` must list only the tracked outputs in `RENDER_HANDOFF.md` section 4. If an HTML file appears
+   in `git diff`, stop: discard it with `git checkout -- <file>` and report the difference instead of sending it.
+2. Make one patch of the tracked outputs: `git diff --binary > C:\up-render.patch`.
+3. Send back to Production: `C:\up-render.patch`, the whole `run-<time>` folder, and the ten-page proof PDF
+   (`sprint-2026-12-13\proof\_generated\issue_001_ten_page_proof_sprint_2026_12_13.pdf`).
+4. Production checks the patch and logs, commits the outputs to draft PR #43 with the recorded versions and drift
+   count, and updates the closure register (items 1, 2, 3, 11). Do not push, merge or publish from the workstation.
+
+## 7. Stop and report (do not work around)
+
+- `playwright install chromium` fails: report the exact message. Do not download a browser from anywhere else.
+- Preflight FAIL on line endings or HTML checksums: re-clone with `core.autocrlf=false`; do not edit files to match.
+- Any step fails: send its `.out.log` and `.err.log`.
+
+Not redone (already committed and verified): art intake, checksums and approval records for Pages 01, 03, 05, 06, 07;
+Front Page v004 HTML; the five candidate HTML files; ART_BINDINGS; audits; playtest kit; closure register.

@@ -61,5 +61,37 @@
   "PLAYWRIGHT_BROWSERS_PATH_contents": "empty",
   "action": "unchanged, so the browser install was not retried and no other source was tried",
   "limitation": "Chromium cannot be installed in this environment; enabling it needs the environment's administrator"
+ },
+ "run_2026-12-14T02:50Z": {
+  "directive": "directives/HQ_PRODUCTION_EXECUTION_CONTINUATION.md",
+  "checkout": "operational: /completion-sprint branch at 71d63ed equals origin; fonts restored subsets verify (7 of 7)",
+  "validators_pass": [
+   "validate_repo",
+   "validate_puzzle_dojo",
+   "validate_puzzle_original 39/39",
+   "validate_puzzle_functional 67/67",
+   "validate_up019",
+   "validate_editorial_inventory",
+   "validate_page_4_selection",
+   "validate_pages_5_10_content (62 uses)",
+   "verify_ad_library (17 assets)",
+   "art_replacement_intake",
+   "validate_page1_candidate (default, --v002, --v003)",
+   "sprint checks: bindings, art_html, v004_html, protected PASS; v004_pixels, art_pixels SKIPPED (not rendered)"
+  ],
+  "browser_dependent_not_run": [
+   "verify_ads_integration (launches Chromium)",
+   "check_html_portability (launches Chromium)",
+   "tests/test_rpr003_portability.py (same)"
+  ],
+  "blocked_scipy": [
+   "tests/test_press_treatment.py (all press-treatment tests)",
+   "tools/validate_puzzle_styled.py",
+   "templates/puzzle-dojo/styled-v1/compose_press.py"
+  ],
+  "pytest": "61 passed (incl. 4 new for lf_run and preflight), 1 failed (test_rpr003_portability: no Chromium); test_press_treatment not collected (scipy)",
+  "local_trial_merge": "71d63ed + PR #42 d4ccc89 + PR #44 7fe1cbe + PR #45 203cf70: no conflicts; intake STATUS regenerated identical; validators above pass; pytest 70 passed with the Chromium test deselected and press tests not collected. Not pushed.",
+  "scipy": "still not installed: no authorization covers it, and all existing limits remain in force (HQ 2026-12-14)",
+  "windows_package": "windows-render/ (RENDER_WINDOWS.md, render_issue001.ps1), tools/lf_run.py, tools/render_preflight.py"
  }
 }

@@ -73,7 +73,8 @@ TONES = {"plain": ((40, 38, 34), (235, 228, 205)), "amber": ((217, 164, 65), (23
 
 
 def _font(size):
-    for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf"):
+    for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
+              "C:/Windows/Fonts/arialbd.ttf"):  # label font only; page pixels never use it
         if Path(f).exists():
             return ImageFont.truetype(f, size)
     return ImageFont.load_default()

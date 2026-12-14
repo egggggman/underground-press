@@ -5,6 +5,9 @@ without repeating finished production work. Everything except the browser render
 is left and how to check it. **Rendering produces review proofs only. It is not visual, print or publication approval,
 and nothing here authorizes a merge.** Keep every PR draft.
 
+**Windows workstation:** use `windows-render/RENDER_WINDOWS.md` and `windows-render/render_issue001.ps1` (HQ, 2026-12-14);
+they run these same steps with the line-ending and console fixes Windows needs.
+
 Why it stopped here: this cloud computer refuses Playwright's browser download (`render_environment.json`,
 `RENDER_ENVIRONMENT.md`); HQ accepted that as an environmental blocker. Do not work around it here.
 

@@ -73,3 +73,12 @@ copy, ads, puzzles or art changed:
 - `RENDER_HANDOFF.md` and `tools/restore_committed_font_subsets.py` (with tests): resume rendering elsewhere.
 
 Decisions for HQ continue the closure register's list (revision 5).
+
+## 9. Production execution continuation (HQ, 2026-12-14T02:33Z)
+
+`directives/HQ_PRODUCTION_EXECUTION_CONTINUATION.md`. The checkout works. Every editorial and art change HQ has ruled
+on was already in place, so no copy, ads, puzzles or art changed; unruled decisions stay open in the closure register.
+All non-browser validators were re-run (`render_environment.json`, key `run_2026-12-14T02:50Z`). Press-treatment tests
+still need scipy, which no authorization covers. Windows rendering package: `windows-render/RENDER_WINDOWS.md`,
+`windows-render/render_issue001.ps1`, `tools/lf_run.py`, `tools/render_preflight.py`. Consolidated report:
+`IMPLEMENTATION_REPORT_2026-12-14.md`.
