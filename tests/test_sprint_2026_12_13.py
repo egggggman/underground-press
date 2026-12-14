@@ -75,3 +75,34 @@ def test_accepted_bindings_have_checksum_bound_art_only_approvals():
         assert hashlib.sha256(d.read_bytes()).hexdigest() == a["directive_record_sha256"], x["commission"]
         assert x["sha256"] in d.read_text(), x["commission"]  # the checksum HQ quoted
         assert not any(a.get(k) for k in ("print_approved", "publication_approved", "press_treatment_approved"))
+
+
+def test_decision_13_contract_names_both_assets():
+    """HQ Decision 13 (2026-12-14): the contract labels the Golden Image and the Page One execution benchmark separately."""
+    import json
+    c = json.loads((ROOT / "design-system/issue-production-v1/page_contract.json").read_text())
+    assert "benchmark_sha256" not in c
+    assert c["golden_image_sha256"] == "d424a2885e763f6bd42e84603004b039931b9576df667eeb720bd996b95f39d9"
+    assert c["page_one_execution_benchmark_sha256"] == "07d4e8332880a23b947d49ea4ea813ae558f4ada220529d63e5d37cd5bc43691"
+    assert c["golden_image_sha256"] == S.GOLD_SHA
+    gi = ROOT / "design-system/references/the-underground-press-golden-image.png"
+    import hashlib
+    assert hashlib.sha256(gi.read_bytes()).hexdigest() == c["golden_image_sha256"]
+
+
+def test_hq_2026_12_14_candidate_rebuilds_and_carries_decisions_14_to_23():
+    S.check_art_html()   # same module state as the sprint tool (fonts left out)
+    ok, rows = S.check_candidate_hq20261214()
+    assert ok, rows
+
+
+def test_decision_23_keeps_answer_and_geometry():
+    xw = json.loads((ROOT / "issues/issue_001/assets/puzzle-dojo/original-v1/data/crossword.json").read_text(encoding="utf-8"))
+    lamp = [e for e in xw["entries"] if e["answer"] == "LAMP"]
+    bear = [e for e in xw["entries"] if e["answer"] == "BEAR"]
+    assert len(lamp) == 1 and lamp[0]["clue"] == "Green ___ community room, listed in the City Beat calendar"
+    assert (lamp[0]["number"], lamp[0]["dir"], lamp[0]["row"], lamp[0]["col"]) == (25, "A", 13, 8)
+    assert len(bear) == 1 and (bear[0]["number"], bear[0]["dir"]) == (7, "A")   # Decision 22: kept
+    vocab = (ROOT / "tools/data/crossword_vocab.psv").read_text(encoding="utf-8")
+    assert "LAMP|Green ___ community room, listed in the City Beat calendar|lore" in vocab
+    assert "Green one marks" not in vocab

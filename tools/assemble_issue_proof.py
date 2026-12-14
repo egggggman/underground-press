@@ -27,9 +27,12 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PROD = ROOT / "issues/issue_001/production"
-BENCHMARK_SHA = json.loads((ROOT / "design-system/issue-production-v1/page_contract.json").read_text())["benchmark_sha256"] \
-    if "benchmark_sha256" in json.loads((ROOT / "design-system/issue-production-v1/page_contract.json").read_text()) else \
-    "07d4e8332880a23b947d49ea4ea813ae558f4ada220529d63e5d37cd5bc43691"
+CONTRACT = json.loads((ROOT / "design-system/issue-production-v1/page_contract.json").read_text())
+# HQ Decision 13 (2026-12-14): the contract names both assets for their roles. This legacy assembler checks the
+# Page One EXECUTION BENCHMARK raster it was written for; the Golden Image (golden_image_sha256) is the visual canon
+# and is checked by tools/validate_page1_candidate.py.
+BENCHMARK_SHA = CONTRACT["page_one_execution_benchmark_sha256"]
+GOLDEN_IMAGE_SHA = CONTRACT["golden_image_sha256"]
 W_IN, H_IN, DPI = 11, 17, 150
 SIZE = (W_IN * DPI, H_IN * DPI)
 
@@ -73,7 +76,7 @@ def main() -> int:
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     if sha(a.page1) != BENCHMARK_SHA:
-        print(f"Page One file is not the approved benchmark (sha {sha(a.page1)[:12]}...)", file=sys.stderr)
+        print(f"Page One file is not the Page One execution benchmark (sha {sha(a.page1)[:12]}...)", file=sys.stderr)
         return 1
     sources = {1: a.page1}
     sources.update(HTML_PAGES)

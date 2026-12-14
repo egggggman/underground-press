@@ -49,6 +49,14 @@ PROTECTED_PATHS = ["issues/issue_001/production/page-1-portland/v001", "issues/i
                    "issues/issue_001/assets/puzzle-dojo", "content/classifieds/inventory.json",
                    "issues/issue_001/production/puzzle-dojo", "templates/puzzle-dojo", "design-system/references"]
 
+# HQ 2026-12-14 Decision 23 (LAMP clue): the only authorized changes inside the protected paths. Answer, letter count,
+# crossings and grid stay as they were (validate_puzzle_original.py); the original-v1 playtest PDFs and key stay as v1.
+HQ_AUTHORIZED = ["issues/issue_001/assets/puzzle-dojo/original-v1/data/crossword.json",
+                 "issues/issue_001/production/puzzle-dojo/original-v1/CROSSWORD_PROVENANCE.md",
+                 "issues/issue_001/production/puzzle-dojo/styled-v1/issue_001_page_8_puzzle_dojo_styled.html",
+                 "templates/puzzle-dojo/original-v1/build_pack.py"]
+CAND = PROD / "candidate-2026-12-14/pages"
+
 _FONT = re.compile(r"@font-face\{[^}]*\}")
 
 
@@ -82,7 +90,9 @@ def check_art_html():
     import press_pages_art_up020 as A
     rows, ok = [], True
     for k, path in AUTH.items():
-        new, b, _ = A.build(k)
+        # the committed UP-020 candidate (built before the HQ 2026-12-14 editorial layer) against the committed master
+        _, b, _ = A.build(k)
+        new = (SPRINT / "pages" / f"{A.NAMES[k]}_art_candidate_up020.html").read_text(encoding="utf-8")
         old = _FONT.sub("", path.read_text(encoding="utf-8"))
         new = _FONT.sub("", new)
         i = new.index("<div class='abs artwrap'")
@@ -125,8 +135,11 @@ def check_protected():
     rows["golden_image_sha256"] = g
     ok &= g == GOLD_SHA
     try:
-        out = subprocess.run(["git", "-C", str(ROOT), "diff", "--stat", BASE, "--", *PROTECTED_PATHS],
+        out = subprocess.run(["git", "-C", str(ROOT), "diff", "--stat", BASE, "--", *PROTECTED_PATHS,
+                              *(f":(exclude){x}" for x in HQ_AUTHORIZED)],
                              capture_output=True, text=True, check=True).stdout.strip()
+        rows["hq_authorized_changes"] = subprocess.run(["git", "-C", str(ROOT), "diff", "--stat", BASE, "--", *HQ_AUTHORIZED],
+                                                       capture_output=True, text=True, check=True).stdout.strip() or "none"
         missing = [p for p in PROTECTED_PATHS if not (ROOT / p).exists()]
         rows["changed_since_base"] = out or "none"
         rows["missing_paths"] = missing
@@ -134,6 +147,43 @@ def check_protected():
         ok &= not out
     except (subprocess.CalledProcessError, FileNotFoundError) as e:
         rows["changed_since_base"] = f"not checked: {e}"
+    return ok, rows
+
+
+def check_candidate_hq20261214():
+    """The 2026-12-14 candidate HTML rebuilds byte-identically and carries the HQ 2026-12-14 wording (Decisions 14-23)."""
+    import build_candidate_hq20261214 as C
+    import press_page1_v005 as P5
+    rows, ok = {}, True
+    for k in ("2", "3", "5", "6", "7", "10"):
+        f = CAND / f"{C.NAMES[k]}{C.SUFFIX}.html"
+        same = f.exists() and _FONT.sub("", C.build(k)) == _FONT.sub("", f.read_text(encoding="utf-8"))   # fonts: restore step
+        rows[f"page_{k}_rebuilds_identically"] = same
+        ok &= same
+    p1 = PROD / "page-1-portland/v005/issue_001_page_1_portland_candidate_v005.html"
+    same = p1.exists() and _FONT.sub("", P5.build()) == _FONT.sub("", p1.read_text(encoding="utf-8"))
+    rows["page_1_v005_rebuilds_identically"] = same
+    ok &= same
+    def text(f):
+        t = re.sub(r"<[^>]+>", " ", f.read_text(encoding="utf-8").split("</style>")[-1].split("<script>")[0])
+        return re.sub(r"\s+", " ", __import__("html").unescape(t))
+    T = {k: text(CAND / f"{C.NAMES[k]}{C.SUFFIX}.html") for k in ("2", "3", "6", "7")}
+    T["1"] = text(p1)
+    T["8"] = text(PROD / "puzzle-dojo/styled-v1/issue_001_page_8_puzzle_dojo_styled.html")
+    want = [("1", "The newsroom has not confirmed that an organized group caused these incidents.", "14"),
+            ("3", "Separate witness accounts give conflicting counts. No faces or loss confirmed. Source withheld.", "15"),
+            ("3", "Witnesses described similar dark clothing.", "16"), ("1", "witnesses described similar dark clothing;", "16"),
+            ("2", "LOUDER IS NOT CLEARER.", "17"), ("2", "details on Page 1,", "18"), ("6", "— A reader", "19"),
+            ("7", "MENDING CIRCLE. Wednesday, after the evening bell.", "20"), ("2", "THURSDAY, EARLY AFTERNOON — LOCAL HISTORY LISTENING HOUR.", "20"),
+            ("7", "SOUP EXCHANGE. Sunday, two bells after noon.", "20"), ("7", "COMMUNITY NOTICEBOARD REFRESH. Monday, morning bell.", "20"),
+            ("7", "Held at the staffed press drop for two weeks.", "21"), ("2", "missing from the staffed press drop", "21"),
+            ("1", "missing from the staffed press drop", "21"), ("8", "Green ___ community room, listed in the City Beat calendar", "23")]
+    gone = [("1", "such a group"), ("1", "black clothing"), ("3", "black clothing"), ("2", "LOUDER IS NOT CLOSER"), ("2", "Page One"),
+            ("6", "D. K."), ("7", "Press counter"), ("7", "First day of the week"), ("2", "SEVEN BELLS"), ("8", "Green one marks")]
+    miss = [f"Decision {d}, page {p}: {w}" for p, w, d in want if w not in T[p]]
+    left = [f"page {p}: {w}" for p, w in gone if w in T[p]]
+    rows.update({"hq_wording_missing": miss, "superseded_wording_printed": left})
+    ok &= not miss and not left
     return ok, rows
 
 
@@ -194,7 +244,7 @@ def check_art_pixels():
 def main(argv):
     res, ok = {}, True
     for name, fn in [("bindings", check_bindings), ("art_html", check_art_html), ("v004_html", check_v004_html),
-                     ("protected", check_protected), ("v004_pixels", check_v004_pixels), ("art_pixels", check_art_pixels)]:
+                     ("protected", check_protected), ("candidate_hq20261214", check_candidate_hq20261214), ("v004_pixels", check_v004_pixels), ("art_pixels", check_art_pixels)]:
         r, detail = fn()
         res[name] = {"pass": r, "detail": detail}
         print(f"{name:12s} {'SKIPPED (not rendered)' if r is None else ('PASS' if r else 'FAIL')}")

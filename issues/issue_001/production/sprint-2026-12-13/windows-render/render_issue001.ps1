@@ -68,23 +68,35 @@ Invoke-Step "04_v004_evidence"   @("tools\lf_run.py", "tools\build_sprint_proof.
 # 3.3 Pages 03, 05, 06, 07 art-integration candidates plus fresh authoritative baselines
 Invoke-Step "05_art_pages"       @("tools\lf_run.py", "templates\newspaper-pages\press_pages_art_up020.py", "--with-baseline")
 
+# 3.3a Candidate 2026-12-14 (HQ Decisions 13-23): Front Page v005 and Pages 2, 3, 5, 6, 7, 10
+Invoke-Step "05a_page1_v005"     @("tools\lf_run.py", "templates\newspaper-pages\press_page1_v005.py")
+Invoke-Step "05b_candidate_pages" @("tools\lf_run.py", "templates\newspaper-pages\build_candidate_hq20261214.py")
+
 # 3.4 Pages 10, 8 and 9 for the ten-page proof (2 and 4 are committed PNGs)
 Invoke-Step "06_page10"          @("tools\lf_run.py", "templates\newspaper-pages\build_pages_5_10.py", "10")
 Invoke-Step "07_pages8_9_press"  @("tools\lf_run.py", "templates\puzzle-dojo\styled-v1\compose_press.py", "--profile", "stronger", "--pages", "8,9")
+# Puzzle Dojo playtest pack v2 (Decision 23 LAMP clue); original-v1 PDFs stay as the v1 pack
+Invoke-Step "07a_playtest_v2"    @("tools\lf_run.py", "templates\puzzle-dojo\original-v1\build_pack.py", "--out", "issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14")
 
 # 3.5 Checks
 Invoke-Step "08_sprint_checks"   @("tools\lf_run.py", "tools\sprint_2026_12_13_checks.py", "--json", "$Sprint\validation.json")
 Invoke-Step "09_page1_guard"     @("tools\validate_page1_candidate.py", "--v003")
+Invoke-Step "09a_page1_v005"     @("tools\validate_page1_candidate.py", "--v005")
+Invoke-Step "09b_candidate_copy" @("tools\validate_pages_5_10_content.py", "--candidate")
 Invoke-Step "10_validate_repo"   @("tools\validate_repo.py")
 Invoke-Step "11_puzzle_styled"   @("tools\lf_run.py", "tools\validate_puzzle_styled.py")   # never --rebuild
 Invoke-Step "12_pytest"          @("-m", "pytest", "-q", "-p", "no:cacheprovider")
 
 # 3.6 Ten-page proof
 Invoke-Step "13_ten_page_proof"  @("tools\lf_run.py", "tools\build_sprint_proof.py", "proof")
+Invoke-Step "13a_proof_2026_12_14" @("tools\lf_run.py", "tools\build_sprint_proof.py", "proof-hq20261214")
 
 # Checksums of every output, and what changed in git
 $Outputs = @(
   "issues\issue_001\production\page-1-portland\v004",
+  "issues\issue_001\production\page-1-portland\v005",
+  "issues\issue_001\production\candidate-2026-12-14",
+  "issues\issue_001\production\puzzle-dojo\playtest-v2-2026-12-14",
   "$Sprint\front-page-v004",
   "$Sprint\pages",
   "$Sprint\proof",

@@ -5,7 +5,8 @@ Checks: no New York / non-Portland terms; Issue 001 / First Edition / 50¢ and n
 ten-page map; story sentences are verbatim from accepted Page 2 / Page 3 copy; the Page 2 'Page One' reference is supported
 by the candidate; approved ads referenced are untouched approved library files; Golden Image checksum unchanged.
 
-    python tools/validate_page1_candidate.py
+    python tools/validate_page1_candidate.py [--v001 | --v003 | --v005]
+--v005 checks the HQ 2026-12-14 candidate against copy with the HQ layer; earlier versions against the UP-019 copy they were built from.
 """
 from __future__ import annotations
 
@@ -21,8 +22,9 @@ PROD = ROOT / "issues/issue_001/production"
 H1 = PROD / "page-1-portland/v001/issue_001_page_1_portland_candidate.html"
 H3 = PROD / "page-1-portland/v003/issue_001_page_1_portland_candidate_v003.html"
 H2 = PROD / "page-1-portland/v002/issue_001_page_1_portland_candidate_v002.html"
+H5 = PROD / "page-1-portland/v005/issue_001_page_1_portland_candidate_v005.html"
 GOLD = ROOT / "design-system/references/the-underground-press-golden-image.png"
-GOLD_SHA = "d424a2885e763f6bd42e84603004b039931b9576df667eeb720bd996b95f39d9"   # blob committed in 85c3246 "Establish visual Golden Image" (never modified since). NOTE: page_contract.json benchmark_sha256 (07d4e833...) names a different artifact; flagged for HQ in UP-018 report.
+GOLD_SHA = "d424a2885e763f6bd42e84603004b039931b9576df667eeb720bd996b95f39d9"   # blob committed in 85c3246 "Establish visual Golden Image" (never modified since). page_contract.json golden_image_sha256 holds the same value; page_one_execution_benchmark_sha256 (07d4e833...) is the separate execution benchmark (HQ Decision 13).
 BAD = ["new york", "manhattan", "brooklyn", "canal street", "franklin street", "con edison", "east river", "riverside park", "columbus park",
        "midtown", "walker gallery", "five boroughs", "subway", "lower manhattan", "212", "tony's pizza", "1991", "may 13"]
 MAP = [("City Beat", "2"), ("Crime & Neighborhood Watch", "3"), ("Editorial & Opinion", "4"), ("Arts, Music & Entertainment", "5"),
@@ -34,12 +36,13 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
-def edited(name: str) -> str:
-    """COPY.md text with the UP-019 reader-facing copy edits applied (the file on disk stays the original)."""
+def edited(name: str, hq: bool = False) -> str:
+    """COPY.md text with the UP-019 reader-facing copy edits applied, and with hq=True the HQ 2026-12-14 edits too
+    (the file on disk stays the original)."""
     sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
     import up018
     text = (PROD / name / "COPY.md").read_text(encoding="utf-8")
-    for old, new in up018.COPY_EDITS.get(name, []):
+    for old, new in (up018.COPY_EDITS if hq else up018.COPY_EDITS_UP019).get(name, []):
         pat = (r"\s+" if old.startswith(" ") else "") + r"\s+".join(re.escape(w) for w in old.split())
         text, n = re.subn(pat, lambda m, r=new: r, text, count=1)
         assert n == 1, old
@@ -47,9 +50,10 @@ def edited(name: str) -> str:
 
 
 def main() -> int:
-    v3 = "--v003" in sys.argv
+    v5 = "--v005" in sys.argv
+    v3 = "--v003" in sys.argv or v5
     v2 = "--v001" not in sys.argv
-    H = H3 if v3 else (H2 if v2 else H1)
+    H = H5 if v5 else H3 if v3 else (H2 if v2 else H1)
     err = []
     raw = H.read_text(encoding="utf-8")
     page = norm(raw.split("</style>")[-1].split("<script>")[0])
@@ -68,6 +72,8 @@ def main() -> int:
             err.append(f"index entry missing/mismatched: {name} {p}")
     sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
     if v2:
+        if v5:
+            import press_page1_v005 as P5   # patches the shared v002 module (v004 banner, Decisions 14, 16, 21)
         import press_page1_v002 as P1
         if v3:
             sys.path.insert(0, str(ROOT / "tools"))
@@ -77,7 +83,15 @@ def main() -> int:
                 err.append("AD-P01-01 approval/checksum mismatch")
             if "AD-P01-01/v001/art.png" not in raw:
                 err.append("v003 does not reference the approved AD-P01-01 v001 art")
-        src = {"city-beat": norm(edited("city-beat")), "neighborhood-watch": norm(edited("neighborhood-watch"))}
+        src = {"city-beat": norm(edited("city-beat", v5)), "neighborhood-watch": norm(edited("neighborhood-watch", v5))}
+        if v5:
+            src.update({k: norm(t) for k, t in P5.HQ_TEXT.items()})
+            for need in ("three marks are not three people", "an organized group caused these incidents", "witnesses described similar dark clothing", "missing from the staffed press drop"):
+                if need not in page:
+                    err.append(f"v005 HQ wording missing: {need!r}")
+            for gone in ("such a group", "black clothing", "meet beneath the green lamp"):
+                if gone in page:
+                    err.append(f"v005 still prints superseded wording: {gone!r}")
         for dev in ("fictional issue 001", "in-universe", "not a real", "working title", "placeholder", "confirmed for this"):
             if dev in page:
                 err.append(f"production-only language printed: {dev!r}")
@@ -104,7 +118,7 @@ def main() -> int:
         err.append("GOLDEN IMAGE CHECKSUM CHANGED")
     if err:
         print("\n".join("- " + x for x in err)); return 1
-    print(f"Portland Front Page candidate {'v003' if v3 else 'v002' if v2 else 'v001'} valid; Golden Image checksum unchanged; index matches the ten-page map; no date; no GAP tags")
+    print(f"Portland Front Page candidate {'v005' if v5 else 'v003' if v3 else 'v002' if v2 else 'v001'} valid; Golden Image checksum unchanged; index matches the ten-page map; no date; no GAP tags")
     return 0
 
 

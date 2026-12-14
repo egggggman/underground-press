@@ -1,0 +1,43 @@
+{
+ "revision": "HQ-2026-12-14-copy-r1",
+ "authority": "HQ Issue 001 Production Continuation, 2026-12-14 (relayed by Nick, 03:04Z), section A",
+ "status": "implemented for review; HQ editorial authorization; no visual, print or publication approval",
+ "applies_after": "up-019/revisions/copy_immersion.up019.json (each edit must match exactly once in the UP-019-edited text)",
+ "originals": "city-beat/COPY.md and neighborhood-watch/COPY.md unchanged on disk",
+ "edits": {
+  "city-beat": [
+   [
+    "The reports resemble details on Page One,",
+    "The reports resemble details on Page 1,",
+    "Decision 18"
+   ],
+   [
+    "**THURSDAY, SEVEN BELLS — LOCAL HISTORY LISTENING HOUR.**",
+    "**THURSDAY, EARLY AFTERNOON — LOCAL HISTORY LISTENING HOUR.**",
+    "Decision 20"
+   ],
+   [
+    "A produce crate missing from the press drop reappeared",
+    "A produce crate missing from the staffed press drop reappeared",
+    "Decision 21"
+   ],
+   [
+    "**LOUDER IS NOT CLOSER.**",
+    "**LOUDER IS NOT CLEARER.**",
+    "Decision 17"
+   ]
+  ],
+  "neighborhood-watch": [
+   [
+    "three muddy marks observed later. No confirmed loss. Source withheld.",
+    "three muddy marks observed later. Separate witness accounts give conflicting counts. No faces or loss confirmed. Source withheld.",
+    "Decision 15"
+   ],
+   [
+    "a single group caused every incident; the black clothing matches;",
+    "a single group caused every incident; witnesses described similar dark clothing;",
+    "Decision 16"
+   ]
+  ]
+ }
+}

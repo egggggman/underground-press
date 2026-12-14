@@ -1,0 +1,25 @@
+{
+ "revision": "HQ-2026-12-14-credits-r1",
+ "authority": "HQ Issue 001 Production Continuation, 2026-12-14 (relayed by Nick, 03:04Z), section A, Decisions 19 and 21",
+ "status": "implemented for review",
+ "caption_credits": {
+  "P06-LTR-010": {
+   "credit": "A reader",
+   "replaces": "D. K.",
+   "decision": "19",
+   "provenance_check": "Caption quote 'Harbor Wrap & Roll wraps an Italian for travel.' is the first sentence of content/letters/revisions/LTR-010.up019.json body, verbatim; LTR-010 itself is not printed in Issue 001 and its byline record is unchanged."
+  }
+ },
+ "classified_overrides": {
+  "CLS-021": {
+   "contact": "Held at the staffed press drop for two weeks.",
+   "replaces": "Held at the Press counter for two weeks.",
+   "decision": "21",
+   "note": "public collection point; content/classifieds/inventory.json unchanged"
+  }
+ },
+ "retained": [
+  "'Press drop workbench' (Page 2 calendar, Page 5 calendar and feature): specific work area, Decision 21",
+  "Poll wording unchanged, Decision 21"
+ ]
+}

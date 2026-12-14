@@ -17,7 +17,7 @@ Per-entry record for the 29 entries used in the printed grid. Full vocabulary: `
 | 21A | MYRTLE | Hissy neighborhood cat whose ink mark authenticates the paper | lore | world/WORLD_BIBLE.md, design-system/ad-library/README.md, issues/issue_001/production/pages-5-10/SELECTIONS.md |
 | 23A | COIN | Change in your pocket | general | common-knowledge definition written fresh; no copied crossword clue |
 | 24A | EDGE | Border | general | common-knowledge definition written fresh; no copied crossword clue |
-| 25A | LAMP | Green one marks a meeting spot in the classifieds | lore | content/classifieds/inventory.json CLS-016 ('Meet beneath the green lamp at seven.', status approved-inventory) (located UP-012A) |
+| 25A | LAMP | Green ___ community room, listed in the City Beat calendar | lore | issues/issue_001/production/city-beat/COPY.md (Page 2 calendar: 'Green-lamp community room', printed); clue revised by HQ Decision 23, 2026-12-14 |
 | 2D | BEE | Honey maker | general | common-knowledge definition written fresh; no copied crossword clue |
 | 3D | TAR | Road paving material | general | common-knowledge definition written fresh; no copied crossword clue |
 | 4D | EARN | Make money | general | common-knowledge definition written fresh; no copied crossword clue |
@@ -56,3 +56,12 @@ Keyword search of canon files only; entries marked NOT LOCATED must not be used 
 | PIZZA | Pie with a crust | docs/BUSINESS_BIBLE.md, docs/CANON.md, world/WORLD_BIBLE.md |
 
 Local (33) and general (440) entries carry no canon claim: local = generic Maine flavour, general = common-knowledge definitions written fresh.
+
+## Revision 2026-12-14 (HQ Decision 23)
+
+25A LAMP: the clue "Green one marks a meeting spot in the classifieds" cited CLS-016, which Issue 001 does not print
+(sprint audit, 2026-12-13). HQ ruled the replacement "Green ___ community room, listed in the City Beat calendar".
+The Page 2 calendar prints "Green-lamp community room" (Fog-safety talk, Local History Listening Hour). Answer, letter
+count, crossings and grid are unchanged (validate_puzzle_original.py 39/39). Earlier wording kept in git history and in
+the original-v1 ANSWER_KEYS.md / PDFs, which are the v1 playtest pack. Current pack: ../playtest-v2-2026-12-14/.
+7A BEAR kept with its existing provenance (HQ Decision 22).

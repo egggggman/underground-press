@@ -5,6 +5,7 @@ integration proof.
     python tools/build_sprint_proof.py v003-baseline   # render the committed v003 HTML in this session (for v004 diffing)
     python tools/build_sprint_proof.py evidence        # banner crops: committed v003 | fresh v003 | v004 | changed pixels
     python tools/build_sprint_proof.py proof           # ten-page proof PDF + contact sheet + manifest
+    python tools/build_sprint_proof.py proof-hq20261214  # same, for the 2026-12-14 candidate (HQ Decisions 13-23)
 
 The proof shows every page exactly as rendered, on a taller sheet with a status label ABOVE the page, so a candidate,
 a pending-acceptance integration or a placeholder can never be mistaken for an accepted page. Page pixels are not
@@ -119,8 +120,36 @@ def evidence():
     print(json.dumps(rep, indent=1))
 
 
-def proof():
-    rows = pages()
+CAND = PROD / "candidate-2026-12-14"
+
+
+def pages_hq20261214():
+    g = CAND / "pages/_generated"
+    c = lambda stem: g / f"{stem}_candidate_hq20261214.png"
+    acc = lambda a: f"CANDIDATE 2026-12-14: {a} art accepted; HQ copy decisions applied; page not visually accepted"
+    return [
+        (1, "Front Page", PROD / "page-1-portland/v005/issue_001_page_1_portland_candidate_v005.png",
+         "CANDIDATE v005 (HQ Decisions 14, 16, 21) - REVIEW ONLY; Golden Image remains the locked Page One", "amber"),
+        (2, "City Beat", c("issue_001_page_2_city_beat"), "CANDIDATE 2026-12-14: HQ Decisions 17, 18, 20, 21 applied", "amber"),
+        (3, "Crime & Neighborhood Watch", c("issue_001_page_3_neighborhood_watch"), acc("AD-P03-01 v003"), "amber"),
+        (4, "Editorial & Opinion", PROD / "page-4/issue_001_page_4_editorial_opinion.png", "CURRENT PRODUCTION PAGE", "plain"),
+        (5, "Arts, Music & Entertainment", c("issue_001_page_5_arts_music_entertainment"), acc("AD-P05-01 v001"), "amber"),
+        (6, "Business & Neighborhood Life", c("issue_001_page_6_business_neighborhood_life"), acc("AD-P06-01 v001"), "amber"),
+        (7, "Community & Classifieds", c("issue_001_page_7_community_classifieds"), acc("AD-P07-01 v001"), "amber"),
+        (8, "Puzzle Dojo", PROD / "puzzle-dojo/styled-v1/_generated/issue_001_page_8_puzzle_dojo_styled.png",
+         "CANDIDATE: LAMP clue revised (HQ Decision 23) - puzzles not yet human-playtested", "amber"),
+        (9, "Puzzle Dojo", PROD / "puzzle-dojo/styled-v1/_generated/issue_001_page_9_puzzle_dojo_styled.png",
+         "SEAGULLOTINE: uncorrected art - Acceptance 005 raster (dfc9ad16) not received; not integrated", "red"),
+        (10, "Back Page", c("issue_001_page_10_back_page"),
+         "PLACEHOLDER: AD-P10-01 (07321b51) awaits HQ Acceptance 004 text; not integrated", "red"),
+    ]
+
+
+def proof(rows=None, out=None, stem="issue_001_ten_page_proof_sprint_2026_12_13"):
+    rows = rows or pages()
+    global PROOF, GEN
+    if out:
+        PROOF, GEN = out, out / "_generated"
     missing = [str(p.relative_to(ROOT)) for _, _, p, _, _ in rows if not Path(p).exists()]
     if missing:
         print("Not built. Render these first:\n  " + "\n  ".join(missing))
@@ -139,13 +168,13 @@ def proof():
         s.paste(im, (0, BAR))
         sheets.append(s)
         man.append({"page": n, "department": dept, "source": str(Path(p).relative_to(ROOT)), "sha256": sha(p), "label": label})
-    pdf = GEN / "issue_001_ten_page_proof_sprint_2026_12_13.pdf"
+    pdf = GEN / f"{stem}.pdf"
     sheets[0].save(pdf, "PDF", resolution=192.0, save_all=True, append_images=sheets[1:], quality=95)
     tw, th = 420, round(420 * (H + BAR) / W)
     cs = Image.new("RGB", (tw * 5 + 60, th * 2 + 30), (30, 28, 24))
     for i, s in enumerate(sheets):
         cs.paste(s.resize((tw, th), Image.LANCZOS), (10 + (i % 5) * (tw + 10), 10 + (i // 5) * (th + 10)))
-    cs.save(PROOF / "issue_001_ten_page_proof_sprint_2026_12_13_contact_sheet.jpg", quality=86)
+    cs.save(PROOF / f"{stem}_contact_sheet.jpg", quality=86)
     (PROOF / "PROOF_MANIFEST.json").write_text(json.dumps({"proof": pdf.name, "pdf_sha256": sha(pdf), "pages": man,
                                                            "note": "Review proof only. Labels sit above each page; page pixels unaltered."}, indent=1) + "\n")
     print("proof ->", pdf.relative_to(ROOT))
@@ -154,4 +183,5 @@ def proof():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "proof"
-    sys.exit({"v003-baseline": v003_baseline, "evidence": evidence, "proof": proof}[cmd]() or 0)
+    sys.exit({"v003-baseline": v003_baseline, "evidence": evidence, "proof": proof,
+              "proof-hq20261214": lambda: proof(pages_hq20261214(), CAND / "proof", "issue_001_ten_page_proof_candidate_2026_12_14")}[cmd]() or 0)

@@ -4,6 +4,8 @@ Everything Production did for the sprint, mapped to HQ's seven return items. Not
 print or publication approval. No art was generated, no approved advertisement or puzzle geometry changed, nothing was
 merged, and PRs #38 to #42 stay draft.
 
+**Latest: `CONTINUATION_REPORT_2026-12-14.md`** (HQ Decisions 13–23, candidate 2026-12-14).
+
 ## 1. Repository checkpoint (2026-12-13, read from GitHub)
 
 | PR | Branch | Head | State | Newer work since last report |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the spoiler-free playtest pack and the separate answer-key document from data/*.json.
-  python3 templates/puzzle-dojo/original-v1/build_pack.py
+  python3 templates/puzzle-dojo/original-v1/build_pack.py [--out issues/issue_001/production/puzzle-dojo/<folder>] [--md-only]
 Outputs (issues/issue_001/production/puzzle-dojo/original-v1/):
   PLAYTEST_PACK.pdf   - what a tester receives: 4 puzzles + record sheet. Contains NO answers, NO difficulty label.
   ANSWER_KEYS.pdf / ANSWER_KEYS.md - separate; facilitator only.
@@ -12,6 +12,9 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 D = f"{ROOT}/issues/issue_001/assets/puzzle-dojo/original-v1/data"
 OUT = f"{ROOT}/issues/issue_001/production/puzzle-dojo/original-v1"
+import sys
+if "--out" in sys.argv:   # versioned pack folder (e.g. playtest-v2-2026-12-14); default stays original-v1
+    OUT = os.path.join(ROOT, sys.argv[sys.argv.index("--out") + 1])
 os.makedirs(OUT, exist_ok=True)
 xw, su, ns, pc = (json.load(open(f"{D}/{n}.json")) for n in ("crossword", "sudoku", "neighborhood_search", "pizza_cipher"))
 E = html.escape
@@ -182,6 +185,8 @@ def keys_html():
 
 if __name__ == "__main__":
     open(f"{OUT}/ANSWER_KEYS.md", "w").write(keys_md())
+    if "--md-only" in sys.argv:   # no Chromium: answer-key Markdown only
+        print("built", OUT, "(ANSWER_KEYS.md only)"); sys.exit(0)
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for name, h in (("PLAYTEST_PACK", pack()), ("ANSWER_KEYS", keys_html())):

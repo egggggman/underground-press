@@ -11,6 +11,35 @@ they run these same steps with the line-ending and console fixes Windows needs.
 Why it stopped here: this cloud computer refuses Playwright's browser download (`render_environment.json`,
 `RENDER_ENVIRONMENT.md`); HQ accepted that as an environmental blocker. Do not work around it here.
 
+## 0. Current target: production candidate 2026-12-14
+
+HQ's Production Continuation (2026-12-14) applied Decisions 13–23 in the sources. The candidate is described in
+`../candidate-2026-12-14/README.md` (pages, sources, HTML SHA-256, checks). Check out the PR #43 commit that adds that
+README or later: `git log -1 --format=%H -- issues/issue_001/production/candidate-2026-12-14/README.md`.
+
+```
+# 3.3a Candidate 2026-12-14 (after 3.3)
+python3 templates/newspaper-pages/press_page1_v005.py                    # Front Page v005 HTML/PNG/PDF
+python3 templates/newspaper-pages/build_candidate_hq20261214.py          # Pages 2, 3, 5, 6, 7, 10
+# 3.4a (after 3.4; 3.4 re-renders Page 8 from its Decision 23 HTML)
+python3 templates/puzzle-dojo/original-v1/build_pack.py --out issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14
+# 3.5a (after 3.5)
+python3 tools/validate_page1_candidate.py --v005
+python3 tools/validate_pages_5_10_content.py --candidate
+# 3.6a (after 3.6)
+python3 tools/build_sprint_proof.py proof-hq20261214
+```
+
+Expected: `page-1-portland/v005/issue_001_page_1_portland_candidate_v005.{png,pdf,preview.jpg,fit.json}` (tracked);
+`candidate-2026-12-14/pages/_generated/*.{png,pdf}` (not tracked) and `candidate-2026-12-14/pages/*.{fit.json,preview.jpg}`
+(tracked); `puzzle-dojo/playtest-v2-2026-12-14/{PLAYTEST_PACK,ANSWER_KEYS}.pdf` (tracked);
+`candidate-2026-12-14/proof/_generated/issue_001_ten_page_proof_candidate_2026_12_14.pdf` (not tracked) with its contact
+sheet and `PROOF_MANIFEST.json` (tracked). The candidate HTML must not change: its SHA-256 values are in
+`render_environment.json` `outputs_sha256` and the sprint check `candidate_hq20261214` rebuilds it. Pass: every
+candidate render has zero overflowing zones (the longer Decision 23 clue and the Decision 15 ledger line are the ones to
+watch), and both validators pass. The proof labels Page 9 (Acceptance 005 raster not received) and Page 10
+(Acceptance 004 text not recovered) as not integrated.
+
 ## 1. Repository checkpoint
 
 | What | Value |
@@ -95,7 +124,7 @@ outstanding). Page pixels are not altered.
 | Check | Pass condition |
 |---|---|
 | Fonts | `restore_committed_font_subsets.py` exits 0 (7 SHA-256 values, recorded in `render_environment.json`) |
-| HTML unchanged | SHA-256 of the five sprint HTML files still equals `render_environment.json` `outputs_sha256` (v004 `3cdc5ad8…a19f`, P3 `6a00c76e…05d`, P5 `0c66beb4…ff6b`, P6 `92b47760…1ba8`, P7 `61d2340d…a068`) |
+| HTML unchanged | SHA-256 of the sprint and 2026-12-14 candidate HTML files still equals `render_environment.json` `outputs_sha256` (v004 `3cdc5ad8…a19f`, P3 `6a00c76e…05d`, P5 `0c66beb4…ff6b`, P6 `92b47760…1ba8`, P7 `61d2340d…a068`; candidate files listed in section 0's README) |
 | Front Page v004 pixels | `v004_pixels` PASS: same size as fresh v003, and every changed pixel inside the banner strip (14, 1104, 764 x 52 pt = px 37, 2944 to 2075, 3083 at 2112 px wide, 4 px tolerance) |
 | Environment drift | the same report gives fresh v003 vs committed v003 (`d7434ec5…76c5`). Record the count; a non-zero count means this machine renders differently and pixel comparisons must use the fresh baseline, never the committed PNG |
 | Art pixels | `art_pixels` PASS: for Pages 3, 5, 6, 7, changes vs the fresh authoritative page are only inside the art slot plus its frame (6 px) |

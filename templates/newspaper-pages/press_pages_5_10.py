@@ -66,6 +66,9 @@ for _inv_name, _store in (("business_spotlights", BSP), ("letters", LTR)):
     for _rp in sorted((CONTENT / _inv_name / "revisions").glob("*.json")) if (CONTENT / _inv_name / "revisions").exists() else []:
         _r = json.loads(_rp.read_text(encoding="utf-8"))
         _store[_r["id"]] = dict(_store[_r["id"]], **{k: _r[k] for k in ("body", "headline", "byline", "related_business", "dek") if k in _r}, revision=_r["revision"])
+# HQ 2026-12-14 Decision 21: classified overrides (inventory.json unchanged)
+for _cid, _ov in U.CLS_OVERRIDES.items():
+    CLS[_cid] = dict(CLS[_cid], **_ov)
 AD_LIB = {a["id"]: a for a in json.loads((LIB / "ad_library.json").read_text(encoding="utf-8"))["ads"]}
 
 
@@ -268,7 +271,7 @@ def page6():
     qs = sentences(q["body"])
     body = ""
     body += art(p2.shop_scene(470, 300))(14, 262, 470, 300)
-    body += text(f"<b>&ldquo;{e(sentences(LTR['LTR-010']['body'])[0])}&rdquo;</b> <i>&mdash; {e(LTR['LTR-010']['byline'])}</i>", "cap", 10.5, 8)(14, 568, 470, 24)
+    body += text(f"<b>&ldquo;{e(sentences(LTR['LTR-010']['body'])[0])}&rdquo;</b> <i>&mdash; {e(U.CAPTION_CREDITS.get('P06-LTR-010', LTR['LTR-010']['byline']))}</i>", "cap", 10.5, 8)(14, 568, 470, 24)
     body += stack(494, 262, 284, [(161, adb("harbor-heights-hardware")), (161, adb("gull-ladle"))])
     sp = lambda i, n: f"<p class='it'><b>{e(BSP[i]['headline']).upper()}.</b> {e(trim(BSP[i]['body'], n))}</p>"
     body += bx("red", "THE WANDERING GULL TAP", sp("BSP-003", 3), pp.crate(22), mx=12)(14, 600, 250, 200)

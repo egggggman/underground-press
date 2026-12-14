@@ -1,0 +1,21 @@
+{
+ "revision": "HQ-2026-12-14-cal-r1",
+ "authority": "HQ Issue 001 Production Continuation, 2026-12-14 (relayed by Nick, 03:04Z), section A, Decision 20",
+ "status": "implemented for review; relative in-world scheduling only",
+ "supersedes_entries": "calendar.up018.json and calendar.up019.json (both retained)",
+ "entries": {
+  "CAL-002": {
+   "when": "Wednesday, after the evening bell",
+   "where": "Volunteer repair table, green-lamp community room"
+  },
+  "CAL-011": {
+   "when": "Sunday, two bells after noon",
+   "where": "Green-lamp community room"
+  },
+  "CAL-020": {
+   "when": "Monday, morning bell",
+   "where": "Harbor Steps notice board"
+  }
+ },
+ "page2_listing": "Local History Listening Hour moves in city-beat copy (copy_edits.hq20261214.json): Thursday, seven bells -> Thursday, early afternoon"
+}
