@@ -1,0 +1,18 @@
+{
+ "_comment": "DRAFT ONLY. Not an approval record and not read by any tool. It becomes replacements/AD-P05-01/v001/approval.json only after HQ's acceptance directive text is on file and its stated checksum equals sha256 below. Fields marked <FROM DIRECTIVE> are left blank on purpose: Production never pre-fills or signs on HQ's behalf.",
+ "commission": "AD-P05-01",
+ "version": "v001",
+ "file": "art.png",
+ "sha256": "f2657a9b490d34f4c790f069869cd8a1764c02c120398499e4e6c7930183e26c",
+ "art_approved": "<FROM DIRECTIVE>",
+ "scope": "art-only",
+ "approved_by": "<FROM DIRECTIVE: HQ, relayed by the user>",
+ "approved_on": "<FROM DIRECTIVE>",
+ "directive": "Acceptance 002 (per HQ Completion Sprint 2026-12-13, sec. B)",
+ "directive_checksum_matches": "<TO VERIFY: checksum quoted in the directive must equal sha256>",
+ "accepted_deviations": [
+  "<FROM DIRECTIVE: the deviations HQ accepted for this page>"
+ ],
+ "intake_commit": "03ead0d",
+ "not_approved": "press treatment, print, visual (page) acceptance and publication are NOT approved by this record"
+}

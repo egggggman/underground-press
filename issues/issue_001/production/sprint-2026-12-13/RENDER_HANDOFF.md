@@ -1,0 +1,147 @@
+# Portable rendering handoff: Issue 001 proofs (2026-12-13)
+
+HQ "Completion Sprint Continuation" asks for a handoff that lets rendering resume in another authorized environment
+without repeating finished production work. Everything except the browser render is done; this file says exactly what
+is left and how to check it. **Rendering produces review proofs only. It is not visual, print or publication approval,
+and nothing here authorizes a merge.** Keep every PR draft.
+
+**Windows workstation:** use `windows-render/RENDER_WINDOWS.md` and `windows-render/render_issue001.ps1` (HQ, 2026-12-14);
+they run these same steps with the line-ending and console fixes Windows needs.
+
+Why it stopped here: this cloud computer refuses Playwright's browser download (`render_environment.json`,
+`RENDER_ENVIRONMENT.md`); HQ accepted that as an environmental blocker. Do not work around it here.
+
+## 0. Current target: production candidate 2026-12-14
+
+HQ's Production Continuation (2026-12-14) applied Decisions 13–23 in the sources. The candidate is described in
+`../candidate-2026-12-14/README.md` (pages, sources, HTML SHA-256, checks). Check out the PR #43 commit that adds that
+README or later: `git log -1 --format=%H -- issues/issue_001/production/candidate-2026-12-14/README.md`.
+
+```
+# 3.3a Candidate 2026-12-14 (after 3.3)
+python3 templates/newspaper-pages/press_page1_v005.py                    # Front Page v005 HTML/PNG/PDF
+python3 templates/newspaper-pages/build_candidate_hq20261214.py          # Pages 2, 3, 5, 6, 7, 10
+# 3.4a (after 3.4; 3.4 re-renders Page 8 from its Decision 23 HTML)
+python3 templates/puzzle-dojo/original-v1/build_pack.py --out issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14
+# 3.5a (after 3.5)
+python3 tools/validate_page1_candidate.py --v005
+python3 tools/validate_pages_5_10_content.py --candidate
+# 3.6a (after 3.6)
+python3 tools/build_sprint_proof.py proof-hq20261214
+```
+
+Expected: `page-1-portland/v005/issue_001_page_1_portland_candidate_v005.{png,pdf,preview.jpg,fit.json}` (tracked);
+`candidate-2026-12-14/pages/_generated/*.{png,pdf}` (not tracked) and `candidate-2026-12-14/pages/*.{fit.json,preview.jpg}`
+(tracked); `puzzle-dojo/playtest-v2-2026-12-14/{PLAYTEST_PACK,ANSWER_KEYS}.pdf` (tracked);
+`candidate-2026-12-14/proof/_generated/issue_001_ten_page_proof_candidate_2026_12_14.pdf` (not tracked) with its contact
+sheet and `PROOF_MANIFEST.json` (tracked). The candidate HTML must not change: its SHA-256 values are in
+`render_environment.json` `outputs_sha256` and the sprint check `candidate_hq20261214` rebuilds it. Pass: every
+candidate render has zero overflowing zones (the longer Decision 23 clue and the Decision 15 ledger line are the ones to
+watch), and both validators pass. The proof labels Page 9 (Acceptance 005 raster not received) and Page 10
+(Acceptance 004 text not recovered) as not integrated.
+
+## 1. Repository checkpoint
+
+| What | Value |
+|---|---|
+| Repository | `egggggman/underground-press` (five g's) |
+| Branch to check out | `issue-001/completion-sprint-2026-12-13` (draft PR #43), at the commit that adds this file or later: `git log -1 --format=%H -- issues/issue_001/production/sprint-2026-12-13/RENDER_HANDOFF.md` |
+| It contains | #41 `091bbcb` (Page 03 v003 R1), #38 `38df529` (Pages 05, 06, 07, 03 intakes) and everything below them |
+| Not on this branch (render separately if wanted) | #42 Page 09 patch kit (no corrected art yet), #45 Page 10 No. 002 intake (not approved, not wired) |
+| Clean tree | `git status --porcelain` must print nothing before you start, and must still print nothing for tracked files after the build except the outputs listed in section 4 |
+
+## 2. Environment
+
+| Tool | Version used for every committed file | Notes |
+|---|---|---|
+| Python | 3.13.18 | The repo's tools run on plain `python3`; no requirements file. A venv with `--system-site-packages` is fine. |
+| Playwright (Python) | 1.66.0 | `pip install playwright==1.66.0` |
+| Chromium | Playwright build v1259 (Chrome for Testing 160.0.8195.19) | `python -m playwright install chromium` (official source only; add `--with-deps` on Debian/Ubuntu) |
+| fontTools | 4.69.1 | only `fetch_fonts.py` needs it; not needed if you restore fonts as in step 3.1 |
+| Pillow | 13.0.0 | |
+| numpy | 2.5.3 | |
+| scipy | 1.18.1 | needed for Pages 8 and 9 (`compose_press.py`), `validate_puzzle_styled` and `tests/test_press_treatment.py`; installed here 2026-12-14, press-treatment tests 8/8 pass |
+| tesseract | command-line `tesseract` on PATH | needed only for `validate_puzzle_styled` |
+| pytest | 9.1.1 | |
+
+Record the versions you actually used: `python -c "from importlib.metadata import version as v; print({p: v(p) for p in ['playwright','fonttools','pillow','numpy','scipy','pytest']})"` and `python -m playwright --version`.
+
+## 3. Commands, in order (from the repository root)
+
+```
+# 3.1 Fonts: use the subsets embedded in the committed pages (do NOT run fetch_fonts.py for these proofs)
+python3 tools/restore_committed_font_subsets.py          # must print OK for all 7 and exit 0
+
+# 3.2 Front Page v004 and its difference evidence
+python3 templates/newspaper-pages/press_page1_v004.py
+python3 tools/build_sprint_proof.py v003-baseline        # re-renders committed v003 in the same environment
+python3 tools/build_sprint_proof.py evidence             # banner crops and banner_difference.json
+
+# 3.3 Pages 03, 05, 06, 07 art-integration candidates plus fresh authoritative baselines
+python3 templates/newspaper-pages/press_pages_art_up020.py --with-baseline
+
+# 3.4 Pages the ten-page proof also needs (2 and 4 are committed PNGs already)
+python3 templates/newspaper-pages/build_pages_5_10.py 10              # Page 10 only; its HTML rebuilds byte-identical (checked 2026-12-13)
+python3 templates/puzzle-dojo/styled-v1/compose_press.py --profile stronger --pages 8,9   # needs scipy
+
+# 3.5 Checks
+python3 tools/sprint_2026_12_13_checks.py --json issues/issue_001/production/sprint-2026-12-13/validation.json
+python3 tools/validate_page1_candidate.py --v003
+python3 tools/validate_repo.py
+python3 tools/validate_puzzle_styled.py                 # no --rebuild: it would rewrite the committed Page 8 HTML
+python3 -m pytest -q
+
+# 3.6 Ten-page proof (refuses to build if any page render is missing)
+python3 tools/build_sprint_proof.py proof
+```
+
+If `build_pages_5_10.py` with no argument or `validate_puzzle_styled.py --rebuild` is run by mistake, check
+`git status`: they rewrite committed HTML. With the restored fonts the rewrite should be byte-identical; if it is not,
+discard it with `git checkout -- <file>` and report the difference rather than committing it.
+
+## 4. Expected outputs
+
+| Step | File | Tracked? |
+|---|---|---|
+| 3.2 | `page-1-portland/v004/issue_001_page_1_portland_candidate_v004.{png,pdf,fit.json,preview.jpg}` | yes (as v003) |
+| 3.2 | `sprint-2026-12-13/front-page-v004/_generated/fresh_v003_same_environment.png` | no |
+| 3.2 | `sprint-2026-12-13/front-page-v004/banner_evidence_v003_v004.png`, `banner_difference.json` | yes |
+| 3.3 | `sprint-2026-12-13/pages/_generated/<page>_art_candidate_up020.{png,pdf}` and `<page>_fresh_authoritative.{png,pdf}` for Pages 3, 5, 6, 7 | no |
+| 3.3 | `sprint-2026-12-13/pages/<page>_art_candidate_up020.fit.json` | yes |
+| 3.4 | `pages-5-10/_generated/issue_001_page_10_back_page.{png,pdf}` | no |
+| 3.4 | `pages-5-10/issue_001_page_10_back_page.{html,preview.jpg,fit.json}` rewritten; the HTML must stay byte-identical | yes |
+| 3.4 | `puzzle-dojo/styled-v1/_generated/issue_001_page_{8,9}_puzzle_dojo_styled.png` | no |
+| 3.5 | `sprint-2026-12-13/validation.json` | yes |
+| 3.6 | `sprint-2026-12-13/proof/_generated/issue_001_ten_page_proof_sprint_2026_12_13.pdf` | no |
+| 3.6 | `sprint-2026-12-13/proof/issue_001_ten_page_proof_sprint_2026_12_13_contact_sheet.jpg`, `PROOF_MANIFEST.json` | yes |
+
+Paths are under `issues/issue_001/production/`. The proof labels every page above its sheet: Page 1 CANDIDATE v004;
+Pages 3, 5, 6, 7 ART INTEGRATION CANDIDATE; Page 9 Seagullotine correction pending; Page 10 placeholder (No. 002 art
+outstanding). Page pixels are not altered.
+
+## 5. What must be true (validation procedure)
+
+| Check | Pass condition |
+|---|---|
+| Fonts | `restore_committed_font_subsets.py` exits 0 (7 SHA-256 values, recorded in `render_environment.json`) |
+| HTML unchanged | SHA-256 of the sprint and 2026-12-14 candidate HTML files still equals `render_environment.json` `outputs_sha256` (v004 `3cdc5ad8…a19f`, P3 `6a00c76e…05d`, P5 `0c66beb4…ff6b`, P6 `92b47760…1ba8`, P7 `61d2340d…a068`; candidate files listed in section 0's README) |
+| Front Page v004 pixels | `v004_pixels` PASS: same size as fresh v003, and every changed pixel inside the banner strip (14, 1104, 764 x 52 pt = px 37, 2944 to 2075, 3083 at 2112 px wide, 4 px tolerance) |
+| Environment drift | the same report gives fresh v003 vs committed v003 (`d7434ec5…76c5`). Record the count; a non-zero count means this machine renders differently and pixel comparisons must use the fresh baseline, never the committed PNG |
+| Art pixels | `art_pixels` PASS: for Pages 3, 5, 6, 7, changes vs the fresh authoritative page are only inside the art slot plus its frame (6 px) |
+| Bindings and protected assets | `bindings`, `art_html`, `v004_html`, `protected` PASS (they already pass here) |
+| Page 1 Golden Image guard | `validate_page1_candidate.py` passes (Golden Image `d424a288…f39d9` untouched) |
+| Puzzles | `validate_puzzle_styled.py` passes; it OCRs the press-treated Pages 8 and 9 |
+| Tests | pytest all pass, including `test_rpr003_portability` and `test_press_treatment` |
+| Committed page PNGs used as-is | Page 2 `c031035a…3f1c`, Page 4 `8ff55d8a…d239` |
+
+## 6. What not to redo
+
+Art intake, checksum verification and approval records for Pages 01, 03, 05, 06, 07; Front Page v004 HTML; the five
+candidate HTML files; ART_BINDINGS; the playtest kit; the audits in `audit/`; the closure register. All are committed
+and verified. Re-rendering does not need any of them rebuilt.
+
+## 7. Returning the result
+
+Commit only the tracked outputs listed in section 4 to the sprint branch (draft PR #43), plus a short note of the
+versions used and the environment-drift count. Large `_generated` files stay out of git (they are git-ignored); share
+the ten-page proof PDF with HQ directly. Then update the closure register (items 1, 2, 3, 11).

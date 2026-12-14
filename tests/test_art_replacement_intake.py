@@ -59,3 +59,15 @@ def test_latest_version_wins_and_old_untouched(tmp_path, monkeypatch):
     r = A.check(s)
     assert r["state"].startswith("v002") and "fails intake" in r["state"] and r["versions"] == 2
     assert (v1.parent / "approval.json").exists()
+
+
+
+def test_unverified_approval_date_needs_a_recording_date(tmp_path, monkeypatch):
+    # An HQ acceptance that states no approval date is recorded as approved_on "UNVERIFIED" plus recorded_on;
+    # "UNVERIFIED" alone, or any other non-date, stays invalid.
+    monkeypatch.setattr(A, "RP", tmp_path); s = slot()
+    f = put(tmp_path, s["id"], "v001", (1958, 1250))
+    approval(f, approved_on="UNVERIFIED", recorded_on="2026-12-13")
+    assert "ART APPROVED (art only)" in A.check(s)["state"]
+    approval(f, approved_on="UNVERIFIED"); assert "APPROVAL INVALID" in A.check(s)["state"]
+    approval(f, approved_on="soon", recorded_on="2026-12-13"); assert "APPROVAL INVALID" in A.check(s)["state"]

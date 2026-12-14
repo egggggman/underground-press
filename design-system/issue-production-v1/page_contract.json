@@ -10,7 +10,8 @@
   "minimum_typographic_scales": 3,
   "minimum_safe_area_occupancy": 0.82,
   "maximum_empty_region_ratio": 0.18,
-  "benchmark_sha256": "07d4e8332880a23b947d49ea4ea813ae558f4ada220529d63e5d37cd5bc43691",
+  "page_one_execution_benchmark_sha256": "07d4e8332880a23b947d49ea4ea813ae558f4ada220529d63e5d37cd5bc43691",
+  "golden_image_sha256": "d424a2885e763f6bd42e84603004b039931b9576df667eeb720bd996b95f39d9",
   "motto": "WE'RE ALL LOOKING FOR A PLACE TO LAND."
 }
 

@@ -1,0 +1,117 @@
+<#
+Issue 001 sprint proofs: render on an isolated Windows workstation.
+Read RENDER_WINDOWS.md first. Run from the repository root, after setup (section 3 of that file):
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1
+
+It runs the steps of RENDER_HANDOFF.md section 3 in order, stops at the first failure, keeps a log per step and
+writes checksums of every output. It never installs, downloads, commits, pushes or merges anything.
+Review proofs only: not visual, print or publication approval.
+#>
+[CmdletBinding()]
+param(
+    [string]$Python = ".venv\Scripts\python.exe",   # the project venv made in setup
+    [switch]$SkipPreflight                          # only to re-run after a fixed failure; the preflight must pass once
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$env:PYTHONUTF8 = "1"              # UTF-8 for files and console output
+$env:PYTHONIOENCODING = "utf-8"
+$env:PYTHONDONTWRITEBYTECODE = "1"
+
+$Root = (& git rev-parse --show-toplevel).Trim()
+Set-Location $Root
+if ($Root -match "\s") { throw "The repository path contains a space ($Root). Clone it to a short path such as C:\up." }
+if (-not (Test-Path $Python)) { throw "Python not found at $Python. Run the setup in RENDER_WINDOWS.md section 3." }
+$Py = (Resolve-Path $Python).Path
+
+$Sprint = "issues\issue_001\production\sprint-2026-12-13"
+$Out = Join-Path $Sprint "windows-render\generated"           # git-ignored (issues/**/generated/)
+$Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+$Log = Join-Path $Out "run-$Stamp"
+New-Item -ItemType Directory -Force -Path $Log | Out-Null
+
+function Invoke-Step {
+    param([string]$Name, [string[]]$Arguments)
+    $o = Join-Path $Log "$Name.out.log"
+    $e = Join-Path $Log "$Name.err.log"
+    Write-Host ("== {0}: python {1}" -f $Name, ($Arguments -join " "))
+    $p = Start-Process -FilePath $Py -ArgumentList $Arguments -NoNewWindow -Wait -PassThru `
+        -RedirectStandardOutput $o -RedirectStandardError $e
+    Get-Content $o -Tail 8 | ForEach-Object { Write-Host "   $_" }
+    if ($p.ExitCode -ne 0) {
+        Get-Content $e -Tail 15 | ForEach-Object { Write-Host "   $_" -ForegroundColor Red }
+        throw "Step '$Name' failed with exit code $($p.ExitCode). Logs: $Log"
+    }
+}
+
+# 0. Record versions (pip freeze, Playwright, tesseract), then preflight (reads only)
+& $Py -c "import platform; print(platform.python_version(), platform.platform())" | Set-Content -Encoding utf8 (Join-Path $Log "python-version.txt")
+& $Py -m pip freeze | Set-Content -Encoding utf8 (Join-Path $Log "pip-freeze.txt")
+& $Py -m playwright --version | Set-Content -Encoding utf8 (Join-Path $Log "playwright-version.txt")
+try {
+    $ErrorActionPreference = "Continue"
+    (& tesseract --version 2>&1 | Select-Object -First 1 | Out-String) | Set-Content -Encoding utf8 (Join-Path $Log "tesseract-version.txt")
+} catch { "tesseract not found" | Set-Content -Encoding utf8 (Join-Path $Log "tesseract-version.txt") }
+finally { $ErrorActionPreference = "Stop" }
+if (-not $SkipPreflight) { Invoke-Step "00_preflight" @("tools\render_preflight.py", "--json", (Join-Path $Log "preflight.json")) }
+
+# 3.1 Fonts: restore the subsets embedded in the committed pages (never fetch_fonts.py for these proofs)
+Invoke-Step "01_restore_fonts" @("tools\lf_run.py", "tools\restore_committed_font_subsets.py")
+
+# 3.2 Front Page v004 and its difference evidence
+Invoke-Step "02_page1_v004"      @("tools\lf_run.py", "templates\newspaper-pages\press_page1_v004.py")
+Invoke-Step "03_v003_baseline"   @("tools\lf_run.py", "tools\build_sprint_proof.py", "v003-baseline")
+Invoke-Step "04_v004_evidence"   @("tools\lf_run.py", "tools\build_sprint_proof.py", "evidence")
+
+# 3.3 Pages 03, 05, 06, 07 art-integration candidates plus fresh authoritative baselines
+Invoke-Step "05_art_pages"       @("tools\lf_run.py", "templates\newspaper-pages\press_pages_art_up020.py", "--with-baseline")
+
+# 3.3a Candidate 2026-12-14 (HQ Decisions 13-23): Front Page v005 and Pages 2, 3, 5, 6, 7, 10
+Invoke-Step "05a_page1_v005"     @("tools\lf_run.py", "templates\newspaper-pages\press_page1_v005.py")
+Invoke-Step "05b_candidate_pages" @("tools\lf_run.py", "templates\newspaper-pages\build_candidate_hq20261214.py")
+
+# 3.4 Pages 10, 8 and 9 for the ten-page proof (2 and 4 are committed PNGs)
+Invoke-Step "06_page10"          @("tools\lf_run.py", "templates\newspaper-pages\build_pages_5_10.py", "10")
+Invoke-Step "07_pages8_9_press"  @("tools\lf_run.py", "templates\puzzle-dojo\styled-v1\compose_press.py", "--profile", "stronger", "--pages", "8,9")
+# Puzzle Dojo playtest pack v2 (Decision 23 LAMP clue); original-v1 PDFs stay as the v1 pack
+Invoke-Step "07a_playtest_v2"    @("tools\lf_run.py", "templates\puzzle-dojo\original-v1\build_pack.py", "--out", "issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14")
+
+# 3.5 Checks
+Invoke-Step "08_sprint_checks"   @("tools\lf_run.py", "tools\sprint_2026_12_13_checks.py", "--json", "$Sprint\validation.json")
+Invoke-Step "09_page1_guard"     @("tools\validate_page1_candidate.py", "--v003")
+Invoke-Step "09a_page1_v005"     @("tools\validate_page1_candidate.py", "--v005")
+Invoke-Step "09b_candidate_copy" @("tools\validate_pages_5_10_content.py", "--candidate")
+Invoke-Step "10_validate_repo"   @("tools\validate_repo.py")
+Invoke-Step "11_puzzle_styled"   @("tools\lf_run.py", "tools\validate_puzzle_styled.py")   # never --rebuild
+Invoke-Step "12_pytest"          @("-m", "pytest", "-q", "-p", "no:cacheprovider")
+
+# 3.6 Ten-page proof
+Invoke-Step "13_ten_page_proof"  @("tools\lf_run.py", "tools\build_sprint_proof.py", "proof")
+Invoke-Step "13a_proof_2026_12_14" @("tools\lf_run.py", "tools\build_sprint_proof.py", "proof-hq20261214")
+
+# Checksums of every output, and what changed in git
+$Outputs = @(
+  "issues\issue_001\production\page-1-portland\v004",
+  "issues\issue_001\production\page-1-portland\v005",
+  "issues\issue_001\production\candidate-2026-12-14",
+  "issues\issue_001\production\puzzle-dojo\playtest-v2-2026-12-14",
+  "$Sprint\front-page-v004",
+  "$Sprint\pages",
+  "$Sprint\proof",
+  "issues\issue_001\production\pages-5-10\_generated",
+  "issues\issue_001\production\puzzle-dojo\styled-v1\_generated",
+  "$Sprint\validation.json"
+)
+Get-ChildItem -Path $Outputs -Recurse -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Extension -in ".png", ".pdf", ".jpg", ".json", ".html" } |
+    Get-FileHash -Algorithm SHA256 |
+    ForEach-Object { "{0}  {1}" -f $_.Hash.ToLower(), (Resolve-Path -Relative $_.Path).TrimStart(".\").Replace("\", "/") } |
+    Set-Content -Encoding utf8 (Join-Path $Log "OUTPUT_SHA256.txt")
+& git status --porcelain | Set-Content -Encoding utf8 (Join-Path $Log "git-status-after.txt")
+& git diff --stat | Set-Content -Encoding utf8 (Join-Path $Log "git-diff-stat-after.txt")
+
+Write-Host ""
+Write-Host "Done. Logs, versions and checksums: $Log"
+Write-Host "Before committing anything, read RENDER_WINDOWS.md section 6."
