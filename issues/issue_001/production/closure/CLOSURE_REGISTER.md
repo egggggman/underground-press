@@ -3,14 +3,16 @@
 The one durable register for closing Issue 001. **Revision 2, 2026-12-13**, under the HQ "Issue 001 Completion Sprint"
 directive; revision 3 (2026-12-13T22:45Z) recorded HQ Art Acceptance 002 and 003 and the render environment;
 revision 4 (2026-12-13T23:10Z) marked Acceptance 002's original approval date UNVERIFIED (HQ correction);
-**revision 5, 2026-12-13T23:55Z**, records the HQ "Completion Sprint Continuation" audits, the portable rendering handoff and
-decisions 14 to 23. Revision 1 (2026-12-12, closure directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 4 in
-`history/2026-12-13-rev2/`, `history/2026-12-13-rev3/` and `history/2026-12-13-rev4/`; the `up-017/`,
+revision 5 (2026-12-13T23:55Z) recorded the continuation audits, the portable rendering handoff and decisions 14 to 23;
+**revision 6, 2026-12-14T03:00Z**, records HQ's "Production Execution Continuation": checkout operational, nothing
+ruled-on left to apply, the 2026-12-14 validation run and the Windows rendering package. Revision 1 (2026-12-12, closure
+directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
+`history/2026-12-13-rev5/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
 - Foundation: PR #40 branch `issue-001/closure-register` at `bdb11b0`. Sprint work: PR #43, branch
-  `issue-001/completion-sprint-2026-12-13` at `71d63ed` (stacked on PR #41 `091bbcb`). Page 10 art intake: PR #45 (another session, `6879bbe`). All of
+  `issue-001/completion-sprint-2026-12-13` at `dd9f9f3` (stacked on PR #41 `091bbcb`). Page 10 art intake: PR #45 (another session, `203cf70`). All of
   PRs #38 to #45 are drafts and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
@@ -24,7 +26,7 @@ decisions 14 to 23. Revision 1 (2026-12-12, closure directive) is kept unchanged
 
 | # | Item | Status | Change since revision 1 | Owner | Blocked by |
 |---|---|---|---|---|---|
-| 1 | Art Desk commissions | OPEN | P03 v003, P05, P06, P07 art accepted (HQ Acceptance 002, 003), checksums verified, approval records written; integrations prepared as versioned candidates | Art Desk (HQ); Production | Page renders (Chromium blocked here; HQ accepted the block); P09 patches R2-R4; P10 v001 HQ review (intake passed, PR #45) |
+| 1 | Art Desk commissions | OPEN | P03 v003, P05, P06, P07 art accepted (HQ Acceptance 002, 003), checksums verified, approval records written; integrations prepared as versioned candidates | Art Desk (HQ); Production | Page renders (Chromium blocked here; HQ accepted the block); P09 patches R2-R4; P10 v001 checksum-bound acceptance (PR #45; HQ wording staged as draft) |
 | 2 | UP-020A editorial closure | PREPARED | Sprint directive defines UP-020A as the Front Page banner correction; v004 built | Production; HQ (acceptance) | v004 render; HQ visual acceptance |
 | 3 | Front Page puzzle-answer disclosure | PREPARED (was DEFECT) | Fixed in candidate v004 (banner-only change, source-verified) | Production; HQ | Same as item 2 |
 | 4 | Golden Image vs execution benchmark labels | READY FOR HQ | Re-verified on three branches (rev 5) | HQ | HQ acceptance of the labels |
@@ -32,9 +34,9 @@ decisions 14 to 23. Revision 1 (2026-12-12, closure directive) is kept unchanged
 | 6 | Business, calendar, classified, poll consistency | OPEN | Audit done (rev 5): classifieds and polls match inventory; calendar conflicts found | Editorial (HQ) | Decisions 9, 10, 20, 21, 22 |
 | 7 | Crossword provenance and human playtest | OPEN | Guide, template; provenance re-checked, playtest ready (rev 5) | Nick (testers); HQ | No playtest results recorded |
 | 8 | RPR-001 font reproducibility | CLOSED | none | Production | none |
-| 9 | RPR-002 press-render determinism | OPEN | none | HQ | Disposition decision, tied to item 12 |
+| 9 | RPR-002 press-render determinism | OPEN | Press-treatment tests not runnable here (scipy not authorized) | HQ | Disposition decision, tied to item 12 |
 | 10 | RPR-003 remains closed | CLOSED | none | Production | none |
-| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); portable rendering handoff written (rev 5) | HQ; Production | Renders; items 1, 3, 5, 6 |
+| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6) | HQ; Production | Renders; items 1, 3, 5, 6 |
 | 12 | Actual-size print proof and press treatment | OPEN | none | Nick (print); HQ | Item 11; B2 provisional |
 | 13 | Production master, archival manifest, publication authorization | OPEN | none | Production; HQ (authorization) | Items 1 to 12 |
 
@@ -52,7 +54,7 @@ Checksums recomputed 2026-12-13 (`sha256sum -c` of every Art Desk `SHA256SUMS.tx
 | AD-P06-01 Wrapped for the Walk Home | 6 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002; checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; deli scale recognizable at printed size |
 | AD-P07-01 In Defense of the Bulletin Board | 7 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002; checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; protect ink #171812; readability and cork texture at actual size |
 | AD-P09-01 The Seagullotine (canon correction) | 9 | Correction package v2 (PR #39, `43dbf10`); patch kit (PR #42, `d4ccc89`). R1 sign patch (PORTLAND BELOW) passed assembly: 3,581 px inside R1, 0 protected px; not committed | Not accepted; R1 lettering awaits HQ | Not started; page keeps the current raster | Art Desk: R2 (coupon), R3 (turtle-shell mark), R4 (utility-tunnel map); HQ: R1 lettering. Page 09 thread owns PRs #39, #42 |
-| AD-P10-01 Portland Harbor No. 002 | 10 | v001 PASSED intake, draft PR #45 (`6879bbe`, another session); intake report lists exceptions that differ from the Page 10 Collector's File text | Not accepted | Labelled placeholder ("ARTWORK PENDING") stays | HQ review of v001 (decision 8) |
+| AD-P10-01 Portland Harbor No. 002 | 10 | v001 PASSED intake, draft PR #45 (`203cf70`, another session), art `07321b51…b244`; HQ's revised Collector's File wording staged as a draft beside the unchanged live copy; HQ dispositions on five deviations recorded there, subject to proofing | Not accepted (checksum-bound acceptance pending) | Labelled placeholder ("ARTWORK PENDING") stays | HQ review of v001 (decision 8) |
 | Pages 4, 8 | 4, 8 | no commissions | | | none |
 
 Art count with Acceptance 002 and 003 on file: 6 of 8 commissions art-approved (P01, P02, P03, P05, P06, P07); P09
@@ -126,7 +128,8 @@ committed subsets from the Page 1 HTML and checks them against `render_environme
 
 ## 9. RPR-002 isolated press-render determinism
 
-Unchanged. Status: OPEN, pending HQ disposition (promote the isolated stream, or keep B2).
+Unchanged. Revision 6: `tests/test_press_treatment.py` still cannot run here; it needs scipy, which no authorization
+covers. It is step 12 of the Windows package. Status: OPEN, pending HQ disposition (promote the isolated stream, or keep B2).
 
 ## 10. RPR-003 remains closed
 
@@ -143,6 +146,11 @@ CLOSED. The Chromium relocation half still cannot run in this environment (no Pl
   expected outputs, pass conditions and what not to redo, so another authorized environment can render.
   `audit/BRANCH_RECONCILIATION_PLAN.md`: a local trial merge of PRs #42, #43, #44 and #45 had no conflicts (not pushed);
   merge order is proposed only.
+- Revision 6: `sprint-2026-12-13/windows-render/` (PR #43 `dd9f9f3`): `RENDER_WINDOWS.md`, `render_issue001.ps1`, with
+  `tools/lf_run.py` (LF text writes on Windows) and `tools/render_preflight.py` (read-only machine check). Not yet run
+  on Windows. Validation run 2026-12-14: every non-browser validator passes; pytest 61 passed, 1 failed (Chromium);
+  press-treatment tests and validate_puzzle_styled need scipy. A local trial merge of PRs #43, #42, #44 and #45 (at
+  `203cf70`) again had no conflicts (not pushed). Report: `sprint-2026-12-13/IMPLEMENTATION_REPORT_2026-12-14.md`.
 - Status: OPEN. Owner: HQ. Depends on: items 1, 3, 5, 6.
 
 ## 12. Actual-size print proof and press-treatment acceptance
@@ -155,6 +163,9 @@ Unchanged. Publication NOT AUTHORIZED. Status: OPEN.
 
 ## Consolidated decisions waiting on HQ
 
+Revision 6: no HQ ruling is on record yet for decisions 2 to 4 or 7 to 23, so their copy stays as printed.
+
+
 1. CLOSED 2026-12-13: Acceptance 002 and 003 recorded, checksums verified, approval records written. Open only: Acceptance
    002's original approval date is UNVERIFIED (HQ, 2026-12-13); records show 2026-12-13 only as the relay and
    recording date. HQ can supply the original date.
@@ -164,7 +175,7 @@ Unchanged. Publication NOT AUTHORIZED. Status: OPEN.
 5. CLOSED by Acceptance 002: Page 05 wear and lamps, Page 06 cropped scale, Page 07 no distinct fresh card (proof checks remain).
 6. CLOSED by Acceptance 003: Page 03 soft shadow contours, body shadow behind the railing, faint left seam; latch scratch still checked at printed size.
 7. Page 09 R1 lettering (serifs, olive vs cream, faint smudges); then R2 to R4 from Art Desk.
-8. Page 10 Portland Harbor No. 002 v001 (intake passed, PR #45): HQ to judge the intake exceptions that differ from the Page 10 Collector's File text.
+8. Page 10 Portland Harbor No. 002 v001: checksum-bound art acceptance of `07321b51…b244` and authorization of the staged Collector's File wording (PR #45).
 9. Crust Bucket naming and its tie to the crime-watch story; Zory's vs Tony's Donuts; Gull & Ladle vs Wandering Gull Tap (ER-14 residual).
 10. ER-05 to ER-09 proposed schedule, location and drop-box wording (see decision 20 for the calendar conflicts).
 11. Pizza Cipher destination THE GREEN LAMP; crossword clue wording and freeform grid (after playtest).
@@ -184,5 +195,5 @@ Unchanged. Publication NOT AUTHORIZED. Status: OPEN.
 
 ## Preserved
 
-Revisions 1 to 4 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
+Revisions 1 to 5 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
 Front Page v001-v003 and puzzle geometry are untouched. No Figma work.
