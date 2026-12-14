@@ -9,14 +9,17 @@ ruled-on left to apply, the 2026-12-14 validation run and the Windows rendering 
 **revision 7, 2026-12-14T03:40Z**, records HQ's "Production Checkpoint Reconciliation": HQ Art Acceptances 004 and 005
 and rulings on decisions 13 to 23 were searched for and not found, Collector's File r4 remains staged on PR #45, the
 accepted art checksums are verified in the candidate HTML, and scipy 1.18.1 is installed (press-treatment tests 8/8).
+**Revision 8, 2026-12-14T04:45Z**, records HQ's "Issue 001 Production Continuation": Decisions 13 to 23 implemented in
+the production sources as candidate 2026-12-14 (PR #43 `f4cb173`); Acceptance 005 blocked (assembled raster not received);
+Acceptance 004 text still not recovered.
 Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
 - Foundation: PR #40 branch `issue-001/closure-register` at `bdb11b0`. Sprint work: PR #43, branch
-  `issue-001/completion-sprint-2026-12-13` at `e51571e` (stacked on PR #41 `091bbcb`). Page 10 art intake: PR #45 (another session, `203cf70`). All of
+  `issue-001/completion-sprint-2026-12-13` at `f4cb173` (stacked on PR #41 `091bbcb`). Page 10 art intake: PR #45 (another session, `203cf70`). All of
   PRs #38 to #45 are drafts and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
@@ -30,13 +33,13 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
 
 | # | Item | Status | Change since revision 1 | Owner | Blocked by |
 |---|---|---|---|---|---|
-| 1 | Art Desk commissions | OPEN | P03 v003, P05, P06, P07 art accepted (HQ Acceptance 002, 003), checksums verified, approval records written; integrations prepared as versioned candidates | Art Desk (HQ); Production | Page renders (Chromium blocked here; HQ accepted the block); P09 patches R2-R4; P10 v001 checksum-bound acceptance (PR #45; HQ wording staged as draft) |
+| 1 | Art Desk commissions | OPEN | P03 v003, P05, P06, P07 art accepted (HQ Acceptance 002, 003), checksums verified, approval records written; integrations prepared as versioned candidates | Art Desk (HQ); Production | Page renders (Chromium blocked here; HQ accepted the block); P09 Acceptance 005 raster (dfc9ad16) not received, not integrated; P10 v001 checksum-bound acceptance (PR #45; HQ wording staged as draft) |
 | 2 | UP-020A editorial closure | PREPARED | Sprint directive defines UP-020A as the Front Page banner correction; v004 built | Production; HQ (acceptance) | v004 render; HQ visual acceptance |
 | 3 | Front Page puzzle-answer disclosure | PREPARED (was DEFECT) | Fixed in candidate v004 (banner-only change, source-verified) | Production; HQ | Same as item 2 |
-| 4 | Golden Image vs execution benchmark labels | READY FOR HQ | Re-verified on three branches (rev 5) | HQ | HQ acceptance of the labels |
-| 5 | Final copyedit and Portland canon review | OPEN | Checklist prepared; production audit done (rev 5), decisions 14 to 19 | Editorial (HQ) | Items 1, 2, 3; HQ review |
-| 6 | Business, calendar, classified, poll consistency | OPEN | Audit done (rev 5): classifieds and polls match inventory; calendar conflicts found | Editorial (HQ) | Decisions 9, 10, 20, 21, 22 |
-| 7 | Crossword provenance and human playtest | OPEN | Guide, template; provenance re-checked, playtest ready (rev 5) | Nick (testers); HQ | No playtest results recorded |
+| 4 | Golden Image vs execution benchmark labels | CLOSED | Decision 13 applied (rev 8): `page_one_execution_benchmark_sha256` and `golden_image_sha256` in page_contract.json, consumers and test updated, PR #43 `f4cb173` | Production | none |
+| 5 | Final copyedit and Portland canon review | PREPARED | Decisions 14 to 19 applied after the witness and LTR-010 checks (rev 8, PR #43 `f4cb173`) | Editorial (HQ) | Items 1, 2, 3; HQ review |
+| 6 | Business, calendar, classified, poll consistency | PREPARED | Decisions 20 and 21 applied, rooms and weekdays rechecked with no clashes; 22 kept (rev 8, PR #43 `f4cb173`) | Editorial (HQ) | Decisions 9, 10; candidate render |
+| 7 | Crossword provenance and human playtest | OPEN | Decision 23 clue applied, geometry unchanged; playtest pack v2 (rev 8, PR #43 `f4cb173`) | Nick (testers); HQ | No playtest results recorded |
 | 8 | RPR-001 font reproducibility | CLOSED | none | Production | none |
 | 9 | RPR-002 press-render determinism | OPEN | Press-treatment tests pass here (8/8, scipy 1.18.1, 2026-12-14) | HQ | Disposition decision, tied to item 12 |
 | 10 | RPR-003 remains closed | CLOSED | none | Production | none |
@@ -206,6 +209,21 @@ Revision 6: no HQ ruling is on record yet for decisions 2 to 4 or 7 to 23, so th
 - Decisions 13 to 23: no HQ ruling on record. They remain open below, and no copy was changed.
 - Accepted art in the production sources: Page 01 528db376…, 03 96f438c5…, 05 f2657a9b…, 06 967f1ec2…, 07 4c40cad4…, each
   declared hash == file hash == `ART_BINDINGS.json` (`sprint-2026-12-13/RECONCILIATION_2026-12-14.md`, PR #43 `e51571e`).
+
+## Revision 8: HQ Issue 001 Production Continuation (2026-12-14)
+
+Directive kept verbatim on PR #43 (`sprint-2026-12-13/directives/HQ_ISSUE_001_PRODUCTION_CONTINUATION_2026-12-14.md`).
+Report: `sprint-2026-12-13/CONTINUATION_REPORT_2026-12-14.md`; candidate: `candidate-2026-12-14/README.md`, both on PR #43 `f4cb173`.
+
+- Decisions 13 to 23: implemented in the sources (13 contract keys; 14 Front Page v005; 15, 16 Page 3; 17, 18 Page 2;
+  19 Page 6 credit; 20 calendar; 21 staffed press drop; 22 BEAR kept; 23 LAMP clue, playtest pack v2). Copy edits are
+  the versioned layer `hq-2026-12-14/revisions/`; masters and inventory kept.
+- Acceptance 005 (AD-P09-01, `dfc9ad16…8e71`): BLOCKED. No file with that SHA-256 in uploads, project files, any
+  branch or the page 09 thread. No record; Page 9 unchanged. HQ to send the assembled raster or the R1 to R4 patches.
+- Acceptance 004 (AD-P10-01, `07321b51…b244`): text not recovered; no record; Page 10 and PR #45 untouched.
+- Validation: validate_repo passed; pytest 72 passed, 1 failed (Chromium); press tests 8/8; sprint checks PASS
+  (pixel checks need renders); content and Page 1 validators pass, including `--candidate` and `--v005`.
+- Windows package updated for the candidate (steps 05a, 05b, 07a, 09a, 09b, 13a).
 
 ## Preserved
 
