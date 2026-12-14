@@ -1,0 +1,64 @@
+{
+ "revision": "UP-019-p10-r4-HQ-DRAFT",
+ "status": "DRAFT. HQ's final proposed Collector's File for No. 002 (HQ AD-P10-01 final editorial review, relayed by Nick 2026-12-14). Staged only: page10.up019.json (r2) stays the live copy the page builds from until HQ authorizes the versioned correction. Not wired.",
+ "would_supersede": "page10.up019.json (UP-019-p10-r2); also supersedes the earlier draft page10.r3-cap002.DRAFT.json, which is kept",
+ "verbatim_source": "page10.r4-hq-final.DRAFT.source.md (exact text as supplied by HQ; headings are plain lines in HQ's text)",
+ "source_sha256": "bad98c5926ff1f956c3b553c55c210be17a32a73cfab09edacefe355d4de4050",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "#002 — PORTLAND HARBOR"
+  },
+  {
+   "type": "paragraph",
+   "text": "Where No. 001 kept to the neighborhood and its green lamp, No. 002 turns toward the water."
+  },
+  {
+   "type": "paragraph",
+   "text": "An invented harbor with a distinctly Portland character. Nobody below seems to know where the design first appeared."
+  },
+  {
+   "type": "paragraph",
+   "text": "Cut it out, collect it, trade it. Numbers keep counting from issue to issue."
+  },
+  {
+   "type": "heading",
+   "text": "FIELD NOTES — WHAT TO LOOK FOR"
+  },
+  {
+   "type": "paragraph",
+   "text": "Look for the knotted rope border, the harbor buoy riding the swell, the gull that has claimed the best seat in the harbor, and the numbered plate at the bottom."
+  },
+  {
+   "type": "heading",
+   "text": "DESIGN HISTORY"
+  },
+  {
+   "type": "paragraph",
+   "text": "The Portland Harbor design is told as a bit of waterfront lore: an imagined harbor scene with a green lamp that nods to where No. 001 began."
+  },
+  {
+   "type": "paragraph",
+   "text": "Nobody has found the workshop. Nobody is looking very hard."
+  },
+  {
+   "type": "heading",
+   "text": "TRADING TIP"
+  },
+  {
+   "type": "paragraph",
+   "text": "Cut along the rim, keep your corners square, and trade face up. A clean No. 001 for a clean No. 002 is considered a fair swap, and a gull is never a fair swap for anything."
+  },
+  {
+   "type": "paragraph",
+   "text": "Collect • clip • trade • do not feed to alligators."
+  },
+  {
+   "type": "paragraph",
+   "text": "These caps are fictional collectibles, not copies of actual municipal hardware."
+  }
+ ],
+ "field_mapping": "not decided: mapping onto r2's file_head, file_text, distinction, feature_title and feature fields is left to the wiring change",
+ "art_reference": "issues/issue_001/art-desk/replacements/AD-P10-01/v001/cap-002.png (sha256 07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244)",
+ "review": "issues/issue_001/art-desk/replacements/AD-P10-01/v001/final_review_r4.md"
+}

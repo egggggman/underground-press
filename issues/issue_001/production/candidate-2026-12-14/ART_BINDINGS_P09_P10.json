@@ -1,0 +1,52 @@
+{
+ "_comment": "Art bindings for the 2026-12-14 art-integration candidate (Pages 9 and 10). Each page is bound to exactly this file and checksum; the builder refuses to build otherwise. Kept apart from sprint-2026-12-13/ART_BINDINGS.json, which stays as the Pages 3, 5, 6 and 7 record.",
+ "generated": "2026-12-14",
+ "bindings": [
+  {
+   "page": 9,
+   "commission": "AD-P09-01",
+   "version": "v001",
+   "title": "Seagullotine",
+   "file": "issues/issue_001/art-desk/replacements/AD-P09-01/v001/source_raster.png",
+   "sha256": "dfc9ad16972dd09e1b6addbcc526e5838985463e705ffffec4d72985e1c78e71",
+   "sha256_source": "HQ Acceptance 005 (relay 2026-12-14) == Art Desk package SHA256SUMS.txt == independent reassembly with tools/ad_p09_01_patch_kit.py (byte-identical)",
+   "slot_pt": {"x": 22, "y": 676, "w": 476, "h": 248},
+   "seam": "seagullotine-panel.svg in templates/puzzle-dojo/styled-v1/build_html.py PAGE9 (same ink-matte panel, pad 8)",
+   "target_px": [1536, 1024],
+   "alt": "Seagullotine editorial panel",
+   "acceptance": {
+    "status": "ACCEPTED_ON_FILE",
+    "reference": "HQ Art Acceptance 005",
+    "approved_on": "UNVERIFIED",
+    "approval_record": "issues/issue_001/art-desk/replacements/AD-P09-01/v001/approval.json",
+    "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md",
+    "recorded_on": "2026-12-14",
+    "date_note": "The relay gives no original authorization date and says not to infer one; 2026-12-14 is the relay and repository-recording date only."
+   }
+  },
+  {
+   "page": 10,
+   "commission": "AD-P10-01",
+   "version": "v001",
+   "title": "Portland Harbor No. 002",
+   "file": "issues/issue_001/art-desk/replacements/AD-P10-01/v001/cap-002.png",
+   "sha256": "07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244",
+   "sha256_source": "HQ Acceptance 004 (relay 2026-12-14) == Art Desk package SHA256SUMS.txt == PR #45 intake commit 203cf70",
+   "intake_commit": "203cf70",
+   "slot_pt": {"x": 19.5, "y": 283.5, "w": 289, "h": 303},
+   "seam": "collector frame mat in templates/newspaper-pages/press_pages_5_10.py page10() (placeholder mat replaced; tab text unchanged)",
+   "target_px": [1204, 1262],
+   "alt": "Sewer cap No. 002, Portland Harbor",
+   "copy_revision": "issues/issue_001/production/up-019/revisions/page10.r4.json",
+   "acceptance": {
+    "status": "ACCEPTED_ON_FILE",
+    "reference": "HQ Art Acceptance 004",
+    "approved_on": "UNVERIFIED",
+    "approval_record": "issues/issue_001/art-desk/replacements/AD-P10-01/v001/approval.json",
+    "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md",
+    "recorded_on": "2026-12-14",
+    "date_note": "The relay gives no original authorization date and says not to infer one; 2026-12-14 is the relay and repository-recording date only."
+   }
+  }
+ ]
+}

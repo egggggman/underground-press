@@ -1,0 +1,51 @@
+{
+ "revision": "UP-019-p10-r4",
+ "status": "Collector's File r4, integrated as a separate versioned production change (HQ Art Acceptance 004 relay, recorded 2026-12-14). Used by templates/newspaper-pages/build_candidate_art20261214.py only. page10.up019.json (r2) is kept and still drives the earlier masters and candidates; the r3 and r4 DRAFT files are kept as staged.",
+ "supersedes_for_candidate_art20261214": "page10.up019.json (UP-019-p10-r2)",
+ "verbatim_source": "page10.r4-hq-final.DRAFT.source.md",
+ "source_sha256": "bad98c5926ff1f956c3b553c55c210be17a32a73cfab09edacefe355d4de4050",
+ "recovered_from": "PR #45 head 203cf70 (art-desk/ad-p10-01-v001-intake), byte-identical",
+ "authorization": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md (Acceptance 004)",
+ "frame_head": "PORTLAND HARBOR",
+ "tab": "NO. 002",
+ "placeholder": "ARTWORK PENDING",
+ "file_head": "#002 — PORTLAND HARBOR",
+ "file_text": [
+  "Where No. 001 kept to the neighborhood and its green lamp, No. 002 turns toward the water.",
+  "An invented harbor with a distinctly Portland character. Nobody below seems to know where the design first appeared.",
+  "Cut it out, collect it, trade it. Numbers keep counting from issue to issue.",
+  "Collect • clip • trade • do not feed to alligators."
+ ],
+ "distinction": "These caps are fictional collectibles, not copies of actual municipal hardware.",
+ "feature_title": "COLLECTOR'S DESK",
+ "feature_tab": "COLLECTOR'S DESK",
+ "feature": [
+  [
+   "FIELD NOTES — WHAT TO LOOK FOR",
+   "Look for the knotted rope border, the harbor buoy riding the swell, the gull that has claimed the best seat in the harbor, and the numbered plate at the bottom."
+  ],
+  [
+   "DESIGN HISTORY",
+   "The Portland Harbor design is told as a bit of waterfront lore: an imagined harbor scene with a green lamp that nods to where No. 001 began. Nobody has found the workshop. Nobody is looking very hard."
+  ],
+  [
+   "TRADING TIP",
+   "Cut along the rim, keep your corners square, and trade face up. A clean No. 001 for a clean No. 002 is considered a fair swap, and a gull is never a fair swap for anything."
+  ]
+ ],
+ "field_mapping": {
+  "file_head": "r4 heading 1, verbatim (no trailing full stop; r2 had one)",
+  "file_text": "r4 paragraphs 1-3 and the 'Collect • clip • trade' line, verbatim, in r4 order (the collect line stays in the Collector's File as in r2)",
+  "distinction": "r4 closing paragraph, verbatim",
+  "feature": "r4 headings 2-4 with their paragraphs, verbatim; DESIGN HISTORY's two paragraphs are joined with one space because each feature column is one paragraph. The page builder prints each heading followed by a full stop, as for r2.",
+  "feature_title": "r4 gives no title for the feature box; r2's FIELD NOTES: READING A HARBOR CAP would repeat r4's FIELD NOTES heading, so the box uses r2's own label COLLECTOR'S DESK. Flagged for HQ proofing.",
+  "frame_head, tab, placeholder": "unchanged from r2 (the frame tab text is unchanged per placement.json; the placeholder no longer prints because the art fills the frame)"
+ },
+ "art": {
+  "commission": "AD-P10-01",
+  "version": "v001",
+  "file": "issues/issue_001/art-desk/replacements/AD-P10-01/v001/cap-002.png",
+  "sha256": "07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244"
+ },
+ "not_approved": "No proofing, physical print, press-treatment or publication approval."
+}

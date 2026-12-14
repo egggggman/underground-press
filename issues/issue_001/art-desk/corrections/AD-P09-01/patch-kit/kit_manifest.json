@@ -1,0 +1,119 @@
+{
+ "commission": "AD-P09-01",
+ "original": {
+  "path": "issues/issue_001/assets/puzzle-dojo/art/seagullotine-issue-001.png",
+  "identical_copies": [
+   "issues/issue_001/art-desk/packets/p09_05.source_raster_1536x1024.png",
+   "issues/issue_001/art-desk/transfer/AD-P09-01/source_raster_1536x1024.png"
+  ],
+  "sha256": "ffedc48bf4eae625daf1df85edefd2fc87a31b9129750f2c72c9772e98773759",
+  "size_px": [
+   1536,
+   1024
+  ],
+  "mode": "RGB"
+ },
+ "official_masks": {
+  "R1": "146ae230d0abb8e545546ff9415dd4c7bc7f32bb56fbe2fc79488dfa8040cc6e",
+  "R2": "30583fb239c67511debd5cb08b74e3cb8fe55894c3af845268951888e219ed6d",
+  "R3": "9dd844cbdad96d4185fbe63d4162f2786ba1c2256f679106d13fb29f04846451",
+  "R4": "42c19c290d122d87a21800089fb33bdb017533f301a51ede6f950bf933b65bc6"
+ },
+ "authorized_pixels": 98372,
+ "protected_pixels": 1474492,
+ "regions": {
+  "R1": {
+   "bbox": [
+    51,
+    51,
+    265,
+    119
+   ],
+   "size_px": [
+    214,
+    68
+   ],
+   "mask_pixels": 14552,
+   "protected_pixels_in_crop": 0,
+   "patch_file": "R1_patch.png",
+   "template": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R1_canal_street_sign_TEMPLATE.png",
+   "template_sha256": "6e65044ca2e9bebee58dda29384453ccab18779c8323a89d2f1e1c0554f6f2a3",
+   "mask_crop": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R1_canal_street_sign_MASK.png",
+   "mask_crop_sha256": "63bb965d0e832bd0966fb7e45e6da22a74162886be32e209a0f0b43719f68429",
+   "guide": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R1_canal_street_sign_GUIDE.png",
+   "guide_sha256": "34defca0e7f7a333e8cf28a16a78fb422b4ac55a3c2c2afad11e2a888a641448",
+   "enlarged": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/enlarged/R1_canal_street_sign_GUIDE_x4.png",
+   "enlarged_sha256": "dbbd99c1b6340415c0e797a96fd829789db17451a1ca2fe4458881fe6e4b795b"
+  },
+  "R2": {
+   "bbox": [
+    439,
+    54,
+    559,
+    224
+   ],
+   "size_px": [
+    120,
+    170
+   ],
+   "mask_pixels": 20400,
+   "protected_pixels_in_crop": 0,
+   "patch_file": "R2_patch.png",
+   "template": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R2_tonys_pizza_poster_TEMPLATE.png",
+   "template_sha256": "616ae041a3c6d50f43f0d0c083ce244c20ded0c83f12d7d185c543dd9c1233ea",
+   "mask_crop": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R2_tonys_pizza_poster_MASK.png",
+   "mask_crop_sha256": "597c26b8312f11273231174666cdebe9e0e5f16787f47a30d5fa8a11d156a937",
+   "guide": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R2_tonys_pizza_poster_GUIDE.png",
+   "guide_sha256": "be06cffabb926f0d9c62851eb2c2a58dbe9a907a8d39b21b8bf38b8b01e71e70",
+   "enlarged": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/enlarged/R2_tonys_pizza_poster_GUIDE_x4.png",
+   "enlarged_sha256": "45689530f63bdbc75aaafa78a374e0098b2ad1d1924f760846bad57a872d408f"
+  },
+  "R3": {
+   "bbox": [
+    613,
+    72,
+    724,
+    193
+   ],
+   "size_px": [
+    111,
+    121
+   ],
+   "mask_pixels": 10531,
+   "protected_pixels_in_crop": 2900,
+   "patch_file": "R3_patch.png",
+   "template": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R3_manhattan_sewer_plaque_face_TEMPLATE.png",
+   "template_sha256": "06bc6547121d006f963ef72edd0f3250624fe63fb2cfe81d78d9520b15860ecf",
+   "mask_crop": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R3_manhattan_sewer_plaque_face_MASK.png",
+   "mask_crop_sha256": "8bc174e2aef891da5280ab6d98031e8c5143bca9edc022896384f4c68bf6e68a",
+   "guide": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R3_manhattan_sewer_plaque_face_GUIDE.png",
+   "guide_sha256": "7caf53dcf6e56a9d4d00eb7203e0419bacf4ce5828e5e10097f0bba1a4b0899d",
+   "enlarged": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/enlarged/R3_manhattan_sewer_plaque_face_GUIDE_x4.png",
+   "enlarged_sha256": "fdf42497d356fa6f890318232af2855441ff4641c5714965485f56ec14f8910b"
+  },
+  "R4": {
+   "bbox": [
+    38,
+    119,
+    301,
+    399
+   ],
+   "size_px": [
+    263,
+    280
+   ],
+   "mask_pixels": 52889,
+   "protected_pixels_in_crop": 20751,
+   "patch_file": "R4_patch.png",
+   "template": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R4_subway_style_map_TEMPLATE.png",
+   "template_sha256": "8c1a4c30b7b509effb355059be83ebcc88676b4c12ef47328959c1d86e80861c",
+   "mask_crop": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R4_subway_style_map_MASK.png",
+   "mask_crop_sha256": "20f0e5a08c61d0e66a86e21eb1934baa59ba5b6fa5d60d28696b9ec7cc4325ff",
+   "guide": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/templates/R4_subway_style_map_GUIDE.png",
+   "guide_sha256": "3ff4eb96a5e08a7bbe41df384a2869b91674679739a910fb3f440f38186010b4",
+   "enlarged": "issues/issue_001/art-desk/corrections/AD-P09-01/patch-kit/enlarged/R4_subway_style_map_GUIDE_x4.png",
+   "enlarged_sha256": "4bee2559c91ba9fbd1337b4938cf2a095f4c518850b4873f486e2ee96f992291"
+  }
+ },
+ "note": "Generated by tools/ad_p09_01_patch_kit.py templates. Templates are the original pixels; nothing is painted."
+}

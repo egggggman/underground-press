@@ -41,7 +41,9 @@
   "candidate-2026-12-14/pages/issue_001_page_5_arts_music_entertainment_candidate_hq20261214.html": "0c66beb4f68c03330d139f2d9d3cb30c22c775dc9b7ef50a7d74b884cbe9ff6b",
   "candidate-2026-12-14/pages/issue_001_page_6_business_neighborhood_life_candidate_hq20261214.html": "c9cbaffb505b68641b200d8ff7f95b7e66093387c54d819bfe9788e24291d7a8",
   "candidate-2026-12-14/pages/issue_001_page_7_community_classifieds_candidate_hq20261214.html": "a739f6fb072d1cdf2d027052dcb880e594dc5dc163dcb05ce6890392bb17365b",
-  "puzzle-dojo/styled-v1/issue_001_page_8_puzzle_dojo_styled.html": "6f7f6031049a61017a962b4f0055790740ef25c5e4affb493d23367871b2d65a"
+  "puzzle-dojo/styled-v1/issue_001_page_8_puzzle_dojo_styled.html": "6f7f6031049a61017a962b4f0055790740ef25c5e4affb493d23367871b2d65a",
+  "candidate-2026-12-14/pages/issue_001_page_9_puzzle_dojo_styled_candidate_art20261214.html": "79df178e395fb7880043ff70b4596bad890969e3b448fff009de69862bb335c8",
+  "candidate-2026-12-14/pages/issue_001_page_10_back_page_candidate_art20261214.html": "7619865aee08d8798d9d8ddab847b608320c2fb1737405d7e99818c583a44a0b"
  },
  "suites": {
   "pytest": "52 passed, 1 failed (tests/test_rpr003_portability.py: no Chromium executable), tests/test_press_treatment.py not collected (scipy missing)",
@@ -146,5 +148,19 @@
    "build_pack.py PDFs (Chromium)"
   ],
   "note": "Page 8 styled HTML rebuilt from data for Decision 23 (was c324c054...5483). Candidate HTML SHA-256 added to outputs_sha256."
+ },
+ "run_2026-12-14T23:20Z_art_integration": {
+  "directive": "sprint-2026-12-13/directives/HQ_ARTWORK_HANDOFF_RECOVERED_2026-12-14.md (Nick 2026-12-14T23:08Z) and HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md",
+  "starting_checkpoints": {
+   "PR #43": "f4cb173",
+   "PR #44": "59a7599",
+   "PR #45": "203cf70",
+   "PR #42": "d4ccc89"
+  },
+  "upload_integrity": "both zips pass zip test; every file matches its package SHA256SUMS.txt; source_raster.png dfc9ad16..., cap-002.png 07321b51... match HQ",
+  "page_9_reassembly": "tools/ad_p09_01_patch_kit.py assemble from the original (ffedc48b...) and the four final patches: PASS, 98,372 authorized px, 0 protected px changed, all four regions changed, byte-identical to the delivered raster (from the upload and again from the committed copies)",
+  "collectors_file_r4": "PR #45 source byte-identical, sha bad98c59...",
+  "results": "filled in by ART_INTEGRATION_REPORT_2026-12-14.md section D",
+  "not_run_here": "renders, art20261214_pixels, validate_puzzle_styled, ten-page proofs (Chromium blocked by the environment, accepted by HQ 2026-12-13)"
  }
 }

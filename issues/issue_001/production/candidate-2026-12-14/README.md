@@ -64,7 +64,7 @@ Editorial layers are versioned overlays read by `templates/newspaper-pages/up018
 - **Decision 23.** The Page 2 calendar prints "Green-lamp community room" twice, so the new clue is answerable from the
   issue. The clue is 7 characters longer; its fit in the Page 8 clue column can only be judged on the Windows render.
 
-## Not integrated (blocked)
+## Not integrated at revision 8 (resolved by the art integration below)
 
 - **HQ Art Acceptance 005 (AD-P09-01 Seagullotine, `dfc9ad16…8e71`).** No file with that SHA-256 exists in the uploads,
   the project files, the repository (all branches) or the Page 9 thread. Only the Art Desk's R1 patch (`a8c4c7f9…`) and
@@ -72,3 +72,49 @@ Editorial layers are versioned overlays read by `templates/newspaper-pages/up018
   Page 9 not changed. Needs: the assembled raster, or the four final patches, sent to this project.
 - **Acceptance 004 (AD-P10-01, `07321b51…b244`).** Text not recovered; no record written. AD-P10-01 v001, Collector's
   File r4, alpha channel, Sewer Cap No. 001 and the collector frame are untouched (PR #45, page 10 thread).
+
+## Art integration (2026-12-14, HQ Art Acceptances 005 and 004, Collector's File r4)
+
+Nick relayed HQ's "Artwork Handoff Recovered" on 2026-12-14T23:08Z with the Page 9 and Page 10 art packages and HQ's
+authorization relay (`../sprint-2026-12-13/directives/HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md`). This is a
+separate versioned change on branch `issue-001/art-integration-2026-12-14`, stacked on PR #43 (`f4cb173`). Everything
+above is unchanged; Pages 9 and 10 below replace the Page 9 and Page 10 rows for the current candidate.
+
+| Page | Candidate | HTML sha256 (fonts embedded) |
+|---|---|---|
+| 9 | `pages/…page_9_puzzle_dojo_styled_candidate_art20261214.html`: the styled Page 9 with the Seagullotine panel showing AD-P09-01 v001 (`source_raster.png`, `dfc9ad16…8e71`) through `templates/newspaper-pages/components-art20261214/seagullotine-panel.ap005.svg` (`09302e44…0837`), same ink-matte panel as before | `79df178e395fb7880043ff70b4596bad890969e3b448fff009de69862bb335c8` |
+| 10 | `pages/…page_10_back_page_candidate_art20261214.html`: candidate 2026-12-14 Page 10 with AD-P10-01 v001 (`cap-002.png`, `07321b51…b244`) in the collector-frame mat, alpha kept, tab unchanged, and Collector's File r4 (`../up-019/revisions/page10.r4.json`) | `7619865aee08d8798d9d8ddab847b608320c2fb1737405d7e99818c583a44a0b` |
+
+Builder: `templates/newspaper-pages/build_candidate_art20261214.py [--html-only] [9 10]`, bound by
+`ART_BINDINGS_P09_P10.json`: it refuses to build unless each art file has its accepted SHA-256 and an art-only
+`approval.json` for that exact file. The styled Page 9 master and component, the earlier candidates and
+`page10.up019.json` (r2) stay as they are.
+
+What the sprint check `candidate_art20261214` proves (source level, no browser): both pages rebuild byte-identically;
+the panel generator reproduces the committed styled Seagullotine component when given the original art, and Page 9
+differs from the committed styled master only in that one panel reference; Page 10 differs from the candidate
+2026-12-14 Page 10 only in the frame mat, the Collector's File text, the feature box title and the feature columns;
+every r4 block is printed verbatim; "ARTWORK PENDING" is gone.
+
+### Collector's File r4 mapping (for HQ proofing)
+
+- Collector's File: r4 heading "#002 — PORTLAND HARBOR" (r4 has no full stop; r2 had one), r4's three opening
+  paragraphs, then "Collect • clip • trade • do not feed to alligators." and the italic closing line "These caps are
+  fictional collectibles, not copies of actual municipal hardware."
+- Feature box: r4's three headed sections, verbatim. DESIGN HISTORY's two paragraphs run together, because each column
+  is one paragraph. The page prints a full stop after each run-in heading, as it did for r2.
+- Feature box title: r4 gives none, and r2's "FIELD NOTES: READING A HARBOR CAP" would repeat r4's "FIELD NOTES —
+  WHAT TO LOOK FOR". The box uses r2's own approved label "COLLECTOR'S DESK". HQ can change this in proofing.
+
+### Records
+
+- `art-desk/replacements/AD-P09-01/v001/`: the full Art Desk package (assembled raster, four final patches, earlier R1
+  patch in `history/`, evidence, checksums), `note.md`, and `approval.json` for Acceptance 005. The correction masks,
+  regions and patch kit are under `art-desk/corrections/AD-P09-01/` (from PR #42, unchanged). The original
+  Seagullotine (`ffedc48b…`) in `assets/puzzle-dojo/art/` is unchanged.
+- `art-desk/replacements/AD-P10-01/v001/`: the intake from PR #45 (`203cf70`), unchanged, plus `approval.json` for
+  Acceptance 004.
+- Both records say `approved_on: UNVERIFIED`; 2026-12-14 is the relay and recording date only, as the relay asks.
+
+Renders, `art20261214_pixels` and the ten-page proof `tools/build_sprint_proof.py proof-art20261214` run on the Windows
+workstation (`../sprint-2026-12-13/windows-render/`, steps 05c, 09c, 13b).

@@ -1,9 +1,10 @@
 # Windows rendering package: Issue 001 sprint proofs (2026-12-14)
 
-**Current target: production candidate 2026-12-14** (HQ Decisions 13–23; `../../candidate-2026-12-14/README.md`).
-Steps 05a, 05b, 07a, 09a, 09b and 13a below render and check it; the earlier steps still produce the v004 and UP-020
-evidence the sprint checks compare against. The candidate checkpoint is the PR #43 commit given in
-`../RENDER_HANDOFF.md` section 0.
+**Current target: production candidate 2026-12-14 with the art integration** (HQ Decisions 13–23, Art Acceptances
+004 and 005, Collector's File r4; `../../candidate-2026-12-14/README.md`). Check out branch
+`issue-001/art-integration-2026-12-14` at the commit given in `../RENDER_HANDOFF.md` section 0. Steps 05a, 05b, 05c,
+07a, 09a, 09b, 09c, 13a and 13b below render and check it; the earlier steps still produce the v004, UP-020 and styled
+Page 9 baselines the sprint checks compare against.
 
 HQ "Production Execution Continuation" (2026-12-14) asks for the exact portable rendering package for an isolated
 Windows workstation. This folder is that package. It runs the same steps as `../RENDER_HANDOFF.md` (which stays the
@@ -82,6 +83,7 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 05 | `templates\newspaper-pages\press_pages_art_up020.py --with-baseline` |
 | 05a | `templates\newspaper-pages\press_page1_v005.py` (Front Page v005) |
 | 05b | `templates\newspaper-pages\build_candidate_hq20261214.py` (Pages 2, 3, 5, 6, 7, 10 of the 2026-12-14 candidate) |
+| 05c | `templates\newspaper-pages\build_candidate_art20261214.py` (Pages 9 and 10 with the accepted art and Collector's File r4) |
 | 06 | `templates\newspaper-pages\build_pages_5_10.py 10` (Page 10 only) |
 | 07 | `templates\puzzle-dojo\styled-v1\compose_press.py --profile stronger --pages 8,9` (Page 8 now carries the Decision 23 clue) |
 | 07a | `templates\puzzle-dojo\original-v1\build_pack.py --out issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14` (playtest pack v2 PDFs) |
@@ -89,11 +91,13 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 09 | `tools\validate_page1_candidate.py --v003` |
 | 09a | `tools\validate_page1_candidate.py --v005` |
 | 09b | `tools\validate_pages_5_10_content.py --candidate` |
+| 09c | `tools\validate_pages_5_10_content.py --candidate-art` |
 | 10 | `tools\validate_repo.py` |
 | 11 | `tools\validate_puzzle_styled.py` (never `--rebuild`) |
 | 12 | `python -m pytest -q` (includes `test_press_treatment` and `test_rpr003_portability`) |
 | 13 | `tools\build_sprint_proof.py proof` |
-| 13a | `tools\build_sprint_proof.py proof-hq20261214` (ten-page proof of the 2026-12-14 candidate) |
+| 13a | `tools\build_sprint_proof.py proof-hq20261214` (ten-page proof of the 2026-12-14 candidate before the art integration) |
+| 13b | `tools\build_sprint_proof.py proof-art20261214` (ten-page proof of the current candidate: all ten pages with accepted art) |
 
 Logs, versions and `OUTPUT_SHA256.txt` go to `windows-render\generated\run-<time>\` (git-ignored). To repeat a run after
 fixing a failure, run the script again; add `-SkipPreflight` only if the preflight already passed on this machine.
@@ -116,12 +120,13 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 1. `git-status-after.txt` must list only the tracked outputs in `RENDER_HANDOFF.md` section 4. If an HTML file appears
    in `git diff`, stop: discard it with `git checkout -- <file>` and report the difference instead of sending it.
 2. Make one patch of the tracked outputs: `git diff --binary > C:\up-render.patch`.
-3. Send back to Production: `C:\up-render.patch`, the whole `run-<time>` folder, and both ten-page proof PDFs
-   (`candidate-2026-12-14\proof\_generated\issue_001_ten_page_proof_candidate_2026_12_14.pdf`, the current candidate,
-   and `sprint-2026-12-13\proof\_generated\issue_001_ten_page_proof_sprint_2026_12_13.pdf`), plus the two playtest v2
+3. Send back to Production: `C:\up-render.patch`, the whole `run-<time>` folder, and the three ten-page proof PDFs
+   (`candidate-2026-12-14\proof-art20261214\_generated\issue_001_ten_page_proof_candidate_art_2026_12_14.pdf`, the
+   current candidate; `candidate-2026-12-14\proof\_generated\issue_001_ten_page_proof_candidate_2026_12_14.pdf`; and
+   `sprint-2026-12-13\proof\_generated\issue_001_ten_page_proof_sprint_2026_12_13.pdf`), plus the two playtest v2
    PDFs in `puzzle-dojo\playtest-v2-2026-12-14\`.
-4. Production checks the patch and logs, commits the outputs to draft PR #43 with the recorded versions and drift
-   count, and updates the closure register (items 1, 2, 3, 11). Do not push, merge or publish from the workstation.
+4. Production checks the patch and logs, commits the outputs to the draft art-integration PR with the recorded
+   versions and drift count, and updates the closure register (items 1, 2, 3, 11). Do not push, merge or publish from the workstation.
 
 ## 7. Stop and report (do not work around)
 
