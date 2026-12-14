@@ -10,6 +10,9 @@ git-ignored build inputs and do not change layout code):
                 (outside-slot markup byte-identical once the one-level-deeper relative path is normalised)
   v004_html     Front Page v004 differs from a fresh v003 build ONLY in the <title> and the banner text, and the
                 fresh v003 build is byte-identical to the committed v003 HTML
+  candidate_art20261214  Pages 9 and 10 art-integration candidate (Acceptances 005 and 004, Collector's File r4): bindings
+                and approvals hold, HTML rebuilds identically, Page 9 differs from the styled master only in the
+                Seagullotine panel, Page 10 from candidate 2026-12-14 only in the frame mat and the r2 -> r4 copy
   protected     Golden Image checksum unchanged; committed Front Page v001-v003 files unchanged against the
                 sprint base commit; ad library, puzzle data and the source classified unchanged against the base
 
@@ -19,6 +22,8 @@ Pixel checks (run only when the rendered PNGs exist; they need Playwright + Chro
                 variation and is not counted against v004
   art_pixels    candidate vs authoritative page render: every changed pixel inside the art slot plus its frame and
                 shadow margin
+  art20261214_pixels  Pages 9 and 10 art candidates vs their same-environment baselines: changes only inside the
+                panel (Page 9) or the frame, Collector's File and feature box (Page 10), plus a 6 pt margin
 
     python tools/sprint_2026_12_13_checks.py [--json OUT]
 Exit status 0 only if every check that could run passed. Nothing here approves art, visuals, press treatment or print.
@@ -33,6 +38,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TPL = ROOT / "templates/newspaper-pages"
 sys.path.insert(0, str(TPL))
+sys.path.insert(0, str(ROOT / "templates/puzzle-dojo/golden-skin"))
+sys.path.insert(0, str(ROOT / "templates/puzzle-dojo/styled-v1"))
 PROD = ROOT / "issues/issue_001/production"
 SPRINT = PROD / "sprint-2026-12-13"
 BASE = "091bbcb"            # PR #41 head the sprint branch starts from
@@ -54,7 +61,9 @@ PROTECTED_PATHS = ["issues/issue_001/production/page-1-portland/v001", "issues/i
 HQ_AUTHORIZED = ["issues/issue_001/assets/puzzle-dojo/original-v1/data/crossword.json",
                  "issues/issue_001/production/puzzle-dojo/original-v1/CROSSWORD_PROVENANCE.md",
                  "issues/issue_001/production/puzzle-dojo/styled-v1/issue_001_page_8_puzzle_dojo_styled.html",
-                 "templates/puzzle-dojo/original-v1/build_pack.py"]
+                 "templates/puzzle-dojo/original-v1/build_pack.py",
+                 # HQ 2026-12-14 continuation: "Prepare the corrected Puzzle Dojo playtest pack" (versioned beside original-v1)
+                 "issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14"]
 CAND = PROD / "candidate-2026-12-14/pages"
 
 _FONT = re.compile(r"@font-face\{[^}]*\}")
@@ -187,6 +196,68 @@ def check_candidate_hq20261214():
     return ok, rows
 
 
+def check_candidate_art20261214():
+    """Pages 9 and 10 art-integration candidate (HQ Art Acceptances 005 and 004, Collector's File r4): bindings hold, the
+    HTML rebuilds identically, Page 9 differs from the styled master only in the Seagullotine panel, and Page 10 differs
+    from candidate 2026-12-14 only in the collector-frame mat and the r2 -> r4 copy."""
+    import build_candidate_art20261214 as A
+    import build_html as H
+    import press_pages_5_10 as Q
+    import up018 as U
+    e = Q.e
+    rows, ok = {}, True
+    for x in A.BIND["bindings"]:
+        f = ROOT / x["file"]
+        ap = f.parent / "approval.json"
+        a = json.loads(ap.read_text()) if ap.exists() else {}
+        good = sha(f) == x["sha256"] and a.get("sha256") == x["sha256"] and a.get("art_approved") is True \
+            and a.get("scope") == "art-only" and x["acceptance"]["status"] == "ACCEPTED_ON_FILE"
+        rows[f"{x['commission']}_binding_and_approval"] = good
+        ok &= good
+    for k in ("9", "10"):
+        f = CAND / f"{A.NAMES[k]}{A.SUFFIX}.html"
+        same = f.exists() and _FONT.sub("", A.build(k)) == _FONT.sub("", f.read_text(encoding="utf-8"))
+        rows[f"page_{k}_rebuilds_identically"] = same
+        ok &= same
+    b9 = next(x for x in A.BIND["bindings"] if x["page"] == 9)
+    panel = A.COMPS / A.PANEL
+    same_panel = panel.exists() and panel.read_text() == A.panel_svg("../../" + b9["file"], b9["sha256"]) \
+        and f"data-sha256=\"{b9['sha256']}\"" in panel.read_text()
+    orig = "issues/issue_001/assets/puzzle-dojo/art/seagullotine-issue-001.png"
+    seam_ok = A.panel_svg("../../" + orig, sha(ROOT / orig)) == (ROOT / "templates/puzzle-dojo/golden-skin/components/seagullotine-panel.svg").read_text()
+    master = (PROD / "puzzle-dojo/styled-v1/issue_001_page_9_puzzle_dojo_styled.html").read_text(encoding="utf-8")
+    cand9 = (CAND / f"{A.NAMES['9']}{A.SUFFIX}.html").read_text(encoding="utf-8")
+    old = H.comp("seagullotine-panel.svg", 22, 676, 476, 248)   # styled-v1 and candidate pages sit at the same depth
+    rel = Path(__import__("os").path.relpath(A.COMPS / A.PANEL, CAND)).as_posix()
+    new = (f"<img class='abs' src='{rel}' data-art='AD-P09-01/v001' data-sha256='{b9['sha256']}' "
+           "style='left:22pt;top:676pt;width:476pt;height:248pt'>")
+    only9 = master.count(old) == 1 and _FONT.sub("", master.replace(old, new)) == _FONT.sub("", cand9)
+    rows.update({"page_9_panel_component_bound": same_panel, "page_9_panel_generator_reproduces_styled_component": seam_ok,
+                 "page_9_only_the_panel_changed": only9})
+    ok &= same_panel and seam_ok and only9
+    r2, r4 = U.P10, A.r4()
+    hq10 = (CAND / "issue_001_page_10_back_page_candidate_hq20261214.html").read_text(encoding="utf-8")
+    cand10 = (CAND / f"{A.NAMES['10']}{A.SUFFIX}.html").read_text(encoding="utf-8")
+    fil = lambda p: (f"<p class='it'><b>{e(p['file_head'])}</b></p>" + "".join(f"<p class='it'>{e(t)}</p>" for t in p["file_text"])
+                     + f"<p class='it'><i>{e(p['distinction'])}</i></p>")
+    feat = lambda p: "".join(f"<div class='fcol'><p class='it'><b>{e(h)}.</b> {e(t)}</p></div>" for h, t in p["feature"])
+    b10 = next(x for x in A.BIND["bindings"] if x["page"] == 10)
+    mat = (f"<div class='mat' data-art='AD-P10-01/v001' data-sha256='{b10['sha256']}'>"
+           f"<img src='{A.REL}{b10['file']}' alt='{e(b10['alt'])}'></div>")
+    counts = [hq10.count(s) for s in (A.placeholder_mat(r2), fil(r2), feat(r2), r2["feature_title"])]
+    exp = hq10.replace(A.placeholder_mat(r2), mat).replace(fil(r2), fil(r4)).replace(feat(r2), feat(r4)) \
+        .replace(r2["feature_title"], r4["feature_title"])
+    only10 = counts[:3] == [1, 1, 1] and counts[3] >= 1 and _FONT.sub("", exp) == _FONT.sub("", cand10)
+    import html as _h
+    t10 = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", cand10.split("</style>")[-1])))
+    blocks = json.loads((A.R4.parent / "page10.r4-hq-final.DRAFT.json").read_text())["blocks"]
+    printed_missing = [b["text"] for b in blocks if b["text"] not in t10]   # every r4 block, verbatim, on the page
+    rows.update({"page_10_only_frame_mat_and_r4_copy_changed": only10, "page_10_r4_text_not_printed": printed_missing,
+                 "page_10_placeholder_gone": "ARTWORK PENDING" not in cand10, "r4_source_sha256": sha(A.R4.parent / r4["verbatim_source"])})
+    ok &= only10 and not printed_missing and "ARTWORK PENDING" not in cand10
+    return ok, rows
+
+
 def _changed_bbox(a_png, b_png, tol=0):
     import numpy as np
     from PIL import Image
@@ -241,10 +312,43 @@ def check_art_pixels():
     return (ok if ran else None), rows or "not rendered"
 
 
+def check_art20261214_pixels():
+    """Rendered Page 9 / Page 10 art candidates against their same-environment baselines (styled-v1 Page 9; candidate
+    2026-12-14 Page 10): every changed pixel must lie inside the regions this change touches, plus a 6 pt margin."""
+    import numpy as np
+    from PIL import Image
+    g = CAND / "_generated"
+    pairs = {"9": (PROD / "puzzle-dojo/styled-v1/_generated/issue_001_page_9_puzzle_dojo_styled.png",
+                   g / "issue_001_page_9_puzzle_dojo_styled_candidate_art20261214.png", [(22, 676, 476, 248)]),
+             "10": (g / "issue_001_page_10_back_page_candidate_hq20261214.png",
+                    g / "issue_001_page_10_back_page_candidate_art20261214.png",
+                    [(14, 262, 300, 330), (322, 262, 200, 330), (14, 724, 764, 178)])}
+    rows, ok, ran = [], True, False
+    for k, (base, cand, regions) in pairs.items():
+        if not (base.exists() and cand.exists()):
+            continue
+        ran = True
+        a = np.asarray(Image.open(base).convert("RGB")).astype(int)
+        b = np.asarray(Image.open(cand).convert("RGB")).astype(int)
+        if a.shape != b.shape:
+            ok = False
+            rows.append({"page": k, "shape_mismatch": [a.shape, b.shape]})
+            continue
+        m = abs(a - b).max(axis=2) > 0
+        allow = np.zeros_like(m)
+        for x, y, w, h in regions:
+            x0, y0 = max(int((x - 6) * PT2PX), 0), max(int((y - 6) * PT2PX), 0)
+            allow[y0:int((y + h + 6) * PT2PX), x0:int((x + w + 6) * PT2PX)] = True
+        outside = int((m & ~allow).sum())
+        ok &= outside == 0
+        rows.append({"page": k, "changed_px": int(m.sum()), "changed_outside_allowed_px": outside, "pass": outside == 0})
+    return (ok if ran else None), rows or "not rendered"
+
+
 def main(argv):
     res, ok = {}, True
     for name, fn in [("bindings", check_bindings), ("art_html", check_art_html), ("v004_html", check_v004_html),
-                     ("protected", check_protected), ("candidate_hq20261214", check_candidate_hq20261214), ("v004_pixels", check_v004_pixels), ("art_pixels", check_art_pixels)]:
+                     ("protected", check_protected), ("candidate_hq20261214", check_candidate_hq20261214), ("candidate_art20261214", check_candidate_art20261214), ("v004_pixels", check_v004_pixels), ("art_pixels", check_art_pixels), ("art20261214_pixels", check_art20261214_pixels)]:
         r, detail = fn()
         res[name] = {"pass": r, "detail": detail}
         print(f"{name:12s} {'SKIPPED (not rendered)' if r is None else ('PASS' if r else 'FAIL')}")

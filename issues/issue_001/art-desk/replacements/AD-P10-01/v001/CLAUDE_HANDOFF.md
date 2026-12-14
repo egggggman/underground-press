@@ -1,0 +1,1 @@
+AD-P10-01 v001 intake only. Verify SHA256SUMS.txt, alpha, dimensions, resolution, source retention and brief deviations in note.md. Destination issues/issue_001/art-desk/replacements/AD-P10-01/v001/cap-002.png. Run repository intake validator. Preserve No. 001 and collector frame. Return report to HQ; no approval, integration, merge or publication.

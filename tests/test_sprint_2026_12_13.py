@@ -3,6 +3,8 @@ v004 changes only the banner text, bindings hold their intake checksums, no appr
 assets are untouched. Source level only (fonts left out of the comparison); pixel checks run in the sprint tool once
 pages are rendered."""
 import json
+
+import pytest
 import sys
 from pathlib import Path
 
@@ -106,3 +108,29 @@ def test_decision_23_keeps_answer_and_geometry():
     vocab = (ROOT / "tools/data/crossword_vocab.psv").read_text(encoding="utf-8")
     assert "LAMP|Green ___ community room, listed in the City Beat calendar|lore" in vocab
     assert "Green one marks" not in vocab
+
+
+def test_art_candidate_2026_12_14_pages_9_and_10():
+    S.check_art_html()   # same module state as the sprint tool (fonts left out)
+    ok, rows = S.check_candidate_art20261214()
+    assert ok, rows
+
+
+def test_art_candidate_refuses_unbound_art(tmp_path, monkeypatch):
+    import build_candidate_art20261214 as A
+    b = json.loads(json.dumps(A.BIND))
+    b["bindings"][0]["sha256"] = "0" * 64
+    monkeypatch.setattr(A, "BIND", b)
+    with pytest.raises(SystemExit):
+        A.build("9")
+
+
+def test_acceptance_004_005_records_are_single_and_undated():
+    for c, h in (("AD-P09-01", "dfc9ad16972dd09e1b6addbcc526e5838985463e705ffffec4d72985e1c78e71"),
+                 ("AD-P10-01", "07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244")):
+        d = ROOT / "issues/issue_001/art-desk/replacements" / c
+        recs = list(d.rglob("approval.json"))
+        assert len(recs) == 1, recs
+        a = json.loads(recs[0].read_text())
+        assert a["sha256"] == h and a["approved_on"] == "UNVERIFIED" and a["scope"] == "art-only"
+        assert not any(a.get(k) for k in ("print_approved", "publication_approved", "press_treatment_approved"))

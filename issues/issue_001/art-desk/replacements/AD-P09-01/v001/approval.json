@@ -1,0 +1,47 @@
+{
+ "commission": "AD-P09-01",
+ "version": "v001",
+ "file": "source_raster.png",
+ "sha256": "dfc9ad16972dd09e1b6addbcc526e5838985463e705ffffec4d72985e1c78e71",
+ "approved_by": "HQ (relayed by the user; HQ Art Acceptance 005)",
+ "art_approved": true,
+ "scope": "art-only",
+ "approved_on": "UNVERIFIED",
+ "relayed_on": "2026-12-14",
+ "recorded_on": "2026-12-14",
+ "recorded_on_note": "2026-12-14 is the date HQ's recovery relay reached Production and was recorded in the repository, not the approval date.",
+ "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md",
+ "directive_record_sha256": "8d27f208eff6cd89893353e5ad4598e61f307314f93acf0be422a61d68e0c389",
+ "directive_checksum_matches": true,
+ "not_approved": "press treatment, final page placement, physical print and publication are NOT approved by this record",
+ "approval_date_status": "Original HQ approval date unverified. HQ's recovery relay (2026-12-14) says not to infer dates from it and gives none; HQ's 2026-12-14T03:04Z continuation states 'Authorization originally issued December 13, 2026', but the original Acceptance 005 record has not been seen, so that date is not recorded as the approval date.",
+ "directive": "HQ Art Acceptance 005 (recovery relay 2026-12-14; full text also in the 2026-12-14T03:04Z continuation)",
+ "directive_record_also": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ISSUE_001_PRODUCTION_CONTINUATION_2026-12-14.md",
+ "directive_record_also_sha256": "72f35de01f0709a7d826fab9bf616981cc0787e8a9a3442863b97f39ac70a070",
+ "version_note": "v001: completed R1 to R4 correction set, assembled by the official patch kit",
+ "accepted_deviations": [
+  "R1 PORTLAND BELOW",
+  "R2 fictional CLIP & SAVE coupon",
+  "R3 stylized UP turtle-shell emblem",
+  "R4 fictional Portland utility-tunnel map",
+  "existing distressed appearance, stylized emblem and minor patch-boundary differences, subject to actual-size production proofing"
+ ],
+ "review_conditions": [
+  "Inspect R1 lettering contrast, cumulative texture and correction boundaries (patch boundaries) at actual size during the final press proof.",
+  "The utility map is fictional and does not represent verified municipal infrastructure.",
+  "No regeneration."
+ ],
+ "production_verification": {
+  "original_sha256": "ffedc48bf4eae625daf1df85edefd2fc87a31b9129750f2c72c9772e98773759",
+  "reassembled_by": "tools/ad_p09_01_patch_kit.py assemble (PR #42 official kit) from v001/patches/",
+  "reassembled_sha256": "dfc9ad16972dd09e1b6addbcc526e5838985463e705ffffec4d72985e1c78e71",
+  "reassembly_byte_identical": true,
+  "validator_verdict": "PASS",
+  "authorized_pixels": 98372,
+  "protected_pixels": 1474492,
+  "changed_protected_pixels": 0,
+  "all_four_regions_changed": true,
+  "regression_tests": "tests/test_ad_p09_01_correction.py and test_ad_p09_01_patch_kit.py: 13 passed",
+  "earlier_r1": "v001/history/R1_canal_street_sign.png (a8c4c7f9...) kept; it differs from the final R1 patch"
+ }
+}

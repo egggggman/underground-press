@@ -9,6 +9,7 @@ The pages must also never leak a raw {{placeholder}} or [[FIELD]].
 
     python tools/validate_pages_5_10_content.py              # authoritative masters (pages-5-10/), UP-019 state
     python tools/validate_pages_5_10_content.py --candidate  # candidate-2026-12-14/pages/, with the HQ 2026-12-14 layer
+    python tools/validate_pages_5_10_content.py --candidate-art  # same, Page 10 from the art-integration candidate
 """
 from __future__ import annotations
 
@@ -28,7 +29,8 @@ UP18_POLL = [_P["instruction"], _P["drop_box"], _P["disclaimer"]]
 
 sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
 import up018 as _U   # merged UP-018 + UP-019 calendar/poll revisions (single source of truth)
-CANDIDATE = "--candidate" in sys.argv
+CANDIDATE_ART = "--candidate-art" in sys.argv   # Page 10 from the art-integration candidate (Acceptance 004, r4)
+CANDIDATE = "--candidate" in sys.argv or CANDIDATE_ART
 CAND = ROOT / "issues/issue_001/production/candidate-2026-12-14/pages"
 # masters were built before the HQ 2026-12-14 layer; the candidate is built with it (Decisions 19, 20, 21)
 _CAL = _U.CAL if CANDIDATE else _U.CAL_UP019
@@ -86,6 +88,8 @@ def main() -> int:
     for fit in sorted(PAGES.glob("*.fit.json")):
         meta = json.loads(fit.read_text(encoding="utf-8"))
         src = (CAND / fit.name.replace(".fit.json", "_candidate_hq20261214.html")) if CANDIDATE else (PAGES / fit.name.replace(".fit.json", ".html"))
+        if CANDIDATE_ART and (CAND / fit.name.replace(".fit.json", "_candidate_art20261214.html")).exists():
+            src = CAND / fit.name.replace(".fit.json", "_candidate_art20261214.html")
         if CANDIDATE and not src.exists():
             continue   # Page 4 ALT is not part of the candidate
         page_html = norm(src.read_text(encoding="utf-8").split("<script>")[0].split("</style>")[-1])
@@ -105,7 +109,7 @@ def main() -> int:
     if errors:
         print("\n".join(f"- {e}" for e in errors))
         return 1
-    print(f"verbatim check passed{' (candidate 2026-12-14)' if CANDIDATE else ''}: {count} inventory item uses across {len(list(PAGES.glob('*.fit.json')))} page records; no raw placeholders printed")
+    print(f"verbatim check passed{' (candidate 2026-12-14' + (', art integration' if CANDIDATE_ART else '') + ')' if CANDIDATE else ''}: {count} inventory item uses across {len(list(PAGES.glob('*.fit.json')))} page records; no raw placeholders printed")
     return 0
 
 

@@ -71,6 +71,8 @@ Invoke-Step "05_art_pages"       @("tools\lf_run.py", "templates\newspaper-pages
 # 3.3a Candidate 2026-12-14 (HQ Decisions 13-23): Front Page v005 and Pages 2, 3, 5, 6, 7, 10
 Invoke-Step "05a_page1_v005"     @("tools\lf_run.py", "templates\newspaper-pages\press_page1_v005.py")
 Invoke-Step "05b_candidate_pages" @("tools\lf_run.py", "templates\newspaper-pages\build_candidate_hq20261214.py")
+# 3.3b Art integration 2026-12-14 (Acceptances 005 and 004, Collector's File r4): Pages 9 and 10
+Invoke-Step "05c_art_pages_9_10" @("tools\lf_run.py", "templates\newspaper-pages\build_candidate_art20261214.py")
 
 # 3.4 Pages 10, 8 and 9 for the ten-page proof (2 and 4 are committed PNGs)
 Invoke-Step "06_page10"          @("tools\lf_run.py", "templates\newspaper-pages\build_pages_5_10.py", "10")
@@ -83,6 +85,7 @@ Invoke-Step "08_sprint_checks"   @("tools\lf_run.py", "tools\sprint_2026_12_13_c
 Invoke-Step "09_page1_guard"     @("tools\validate_page1_candidate.py", "--v003")
 Invoke-Step "09a_page1_v005"     @("tools\validate_page1_candidate.py", "--v005")
 Invoke-Step "09b_candidate_copy" @("tools\validate_pages_5_10_content.py", "--candidate")
+Invoke-Step "09c_candidate_art_copy" @("tools\validate_pages_5_10_content.py", "--candidate-art")
 Invoke-Step "10_validate_repo"   @("tools\validate_repo.py")
 Invoke-Step "11_puzzle_styled"   @("tools\lf_run.py", "tools\validate_puzzle_styled.py")   # never --rebuild
 Invoke-Step "12_pytest"          @("-m", "pytest", "-q", "-p", "no:cacheprovider")
@@ -90,6 +93,7 @@ Invoke-Step "12_pytest"          @("-m", "pytest", "-q", "-p", "no:cacheprovider
 # 3.6 Ten-page proof
 Invoke-Step "13_ten_page_proof"  @("tools\lf_run.py", "tools\build_sprint_proof.py", "proof")
 Invoke-Step "13a_proof_2026_12_14" @("tools\lf_run.py", "tools\build_sprint_proof.py", "proof-hq20261214")
+Invoke-Step "13b_proof_art_2026_12_14" @("tools\lf_run.py", "tools\build_sprint_proof.py", "proof-art20261214")
 
 # Checksums of every output, and what changed in git
 $Outputs = @(

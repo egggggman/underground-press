@@ -1,0 +1,40 @@
+{
+ "commission": "AD-P10-01",
+ "version": "v001",
+ "file": "cap-002.png",
+ "sha256": "07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244",
+ "approved_by": "HQ (relayed by the user; HQ Art Acceptance 004)",
+ "art_approved": true,
+ "scope": "art-only",
+ "approved_on": "UNVERIFIED",
+ "relayed_on": "2026-12-14",
+ "recorded_on": "2026-12-14",
+ "recorded_on_note": "2026-12-14 is the date HQ's recovery relay reached Production and was recorded in the repository, not the approval date.",
+ "directive_record": "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md",
+ "directive_record_sha256": "8d27f208eff6cd89893353e5ad4598e61f307314f93acf0be422a61d68e0c389",
+ "directive_checksum_matches": true,
+ "not_approved": "press treatment, final page placement, physical print and publication are NOT approved by this record",
+ "approval_date_status": "Original HQ approval date unverified: HQ's recovery relay (2026-12-14) gives no date and says not to infer one from it.",
+ "directive": "HQ Art Acceptance 004 (recovery relay 2026-12-14)",
+ "accepted_deviations": [
+  "painted appearance",
+  "additional texture",
+  "slight oval shape",
+  "fictional Portland-inspired lighthouse",
+  "missing printed version identifier (retain metadata)",
+  "slight interior transparency",
+  "outer-edge specks"
+ ],
+ "review_conditions": [
+  "Retain artwork and alpha channel unchanged.",
+  "Verify PDF transparency, text fit and actual-size appearance during proofing."
+ ],
+ "collectors_file": {
+  "revision": "r4",
+  "source": "issues/issue_001/production/up-019/revisions/page10.r4-hq-final.DRAFT.source.md",
+  "source_sha256": "bad98c5926ff1f956c3b553c55c210be17a32a73cfab09edacefe355d4de4050",
+  "recovered_from": "PR #45 at 203cf70, byte-identical",
+  "note": "Authorized by the same relay; integrated through a separate versioned production change."
+ },
+ "intake_commit": "203cf70"
+}

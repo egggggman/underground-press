@@ -11,7 +11,35 @@ they run these same steps with the line-ending and console fixes Windows needs.
 Why it stopped here: this cloud computer refuses Playwright's browser download (`render_environment.json`,
 `RENDER_ENVIRONMENT.md`); HQ accepted that as an environmental blocker. Do not work around it here.
 
-## 0. Current target: production candidate 2026-12-14
+## 0. Current target: production candidate 2026-12-14 with the art integration
+
+HQ's Artwork Handoff Recovered relay (2026-12-14T23:08Z) supplied the Page 9 and Page 10 art and Acceptances 004
+and 005. They are integrated as a separate versioned change on branch `issue-001/art-integration-2026-12-14`
+(stacked on PR #43): `../candidate-2026-12-14/README.md` section "Art integration". Check out the commit that adds
+`ART_INTEGRATION_REPORT_2026-12-14.md` or later:
+`git log -1 --format=%H -- issues/issue_001/production/sprint-2026-12-13/ART_INTEGRATION_REPORT_2026-12-14.md`.
+
+```
+# 3.3b (after 3.3a)
+python3 templates/newspaper-pages/build_candidate_art20261214.py         # Pages 9 and 10: accepted art + Collector's File r4
+# 3.5b (after 3.5a)
+python3 tools/validate_pages_5_10_content.py --candidate-art
+# 3.6b (after 3.6a)
+python3 tools/build_sprint_proof.py proof-art20261214
+```
+
+Expected: `candidate-2026-12-14/pages/_generated/*_candidate_art20261214.{png,pdf}` plus the Page 9 press layers (not
+tracked); `candidate-2026-12-14/pages/*_candidate_art20261214.{fit.json,preview.jpg}` (tracked);
+`candidate-2026-12-14/proof-art20261214/_generated/issue_001_ten_page_proof_candidate_art_2026_12_14.pdf` (not tracked)
+with its contact sheet and `PROOF_MANIFEST.json` (tracked). The HTML must not change (SHA-256 in
+`render_environment.json`; the sprint check `candidate_art20261214` rebuilds it). Pass: Page 10 has zero overflowing
+zones (watch the Collector's File, now four paragraphs, and the Collector's Desk feature); the sprint check
+`art20261214_pixels` passes (Page 9 changes only inside the Seagullotine panel against the styled Page 9 rendered in step
+07; Page 10 only inside the frame, Collector's File and feature box against the step 05b render); `--candidate-art`
+passes. Look at actual size: Page 9 R1 lettering contrast, cumulative texture and patch boundaries; Page 10 cap
+transparency in the PDF, text fit and the cap's appearance at actual size (HQ's review conditions).
+
+## 0a. Previous target: production candidate 2026-12-14 (before the art integration)
 
 HQ's Production Continuation (2026-12-14) applied Decisions 13–23 in the sources. The candidate is described in
 `../candidate-2026-12-14/README.md` (pages, sources, HTML SHA-256, checks). Check out the PR #43 commit that adds that

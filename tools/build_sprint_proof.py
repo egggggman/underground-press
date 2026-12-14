@@ -6,6 +6,7 @@ integration proof.
     python tools/build_sprint_proof.py evidence        # banner crops: committed v003 | fresh v003 | v004 | changed pixels
     python tools/build_sprint_proof.py proof           # ten-page proof PDF + contact sheet + manifest
     python tools/build_sprint_proof.py proof-hq20261214  # same, for the 2026-12-14 candidate (HQ Decisions 13-23)
+    python tools/build_sprint_proof.py proof-art20261214 # same, with Pages 9 and 10 art integrated (Acceptances 005, 004)
 
 The proof shows every page exactly as rendered, on a taller sheet with a status label ABOVE the page, so a candidate,
 a pending-acceptance integration or a placeholder can never be mistaken for an accepted page. Page pixels are not
@@ -145,6 +146,17 @@ def pages_hq20261214():
     ]
 
 
+def pages_art20261214():
+    """Candidate 2026-12-14 with the art-integration change: Pages 9 and 10 carry Acceptances 005 and 004 and r4."""
+    g = CAND / "pages/_generated"
+    rows = [r for r in pages_hq20261214() if r[0] not in (9, 10)]
+    rows.insert(8, (9, "Puzzle Dojo", g / "issue_001_page_9_puzzle_dojo_styled_candidate_art20261214.png",
+                    "CANDIDATE 2026-12-14: AD-P09-01 v001 art accepted (Acceptance 005); page not visually accepted", "amber"))
+    rows.append((10, "Back Page", g / "issue_001_page_10_back_page_candidate_art20261214.png",
+                 "CANDIDATE 2026-12-14: AD-P10-01 v001 art accepted (Acceptance 004); Collector's File r4; page not visually accepted", "amber"))
+    return rows
+
+
 def proof(rows=None, out=None, stem="issue_001_ten_page_proof_sprint_2026_12_13"):
     rows = rows or pages()
     global PROOF, GEN
@@ -184,4 +196,6 @@ def proof(rows=None, out=None, stem="issue_001_ten_page_proof_sprint_2026_12_13"
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "proof"
     sys.exit({"v003-baseline": v003_baseline, "evidence": evidence, "proof": proof,
-              "proof-hq20261214": lambda: proof(pages_hq20261214(), CAND / "proof", "issue_001_ten_page_proof_candidate_2026_12_14")}[cmd]() or 0)
+              "proof-hq20261214": lambda: proof(pages_hq20261214(), CAND / "proof", "issue_001_ten_page_proof_candidate_2026_12_14"),
+              "proof-art20261214": lambda: proof(pages_art20261214(), CAND / "proof-art20261214",
+                                                 "issue_001_ten_page_proof_candidate_art_2026_12_14")}[cmd]() or 0)
