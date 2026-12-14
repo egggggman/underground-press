@@ -1,0 +1,64 @@
+{
+ "revision": "UP-019-p10-r3-DRAFT",
+ "status": "DRAFT copy revision supplied by Nick on 2026-12-14 for the Page 10 Collector's File (No. 002), staged for HQ review. NOT live: page10.up019.json (r2) remains the copy the page builds from. Not wired; art AD-P10-01 v001 not approved.",
+ "would_supersede": "page10.up019.json (UP-019-p10-r2), only if HQ accepts it",
+ "verbatim_source": "page10.r3-cap002.DRAFT.source.md (exact text as supplied; ** marks bold headings)",
+ "source_sha256": "3fe01a9092efd85421d331ad1c61e3132c13f653756b2552a909ffad54292cc7",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "#002 — PORTLAND HARBOR"
+  },
+  {
+   "type": "paragraph",
+   "text": "Where No. 001 kept to the neighborhood and its green lamp, No. 002 turns toward the water."
+  },
+  {
+   "type": "paragraph",
+   "text": "A familiar-looking harbor, an unfamiliar foundry. Nobody below seems to know where the original casting came from."
+  },
+  {
+   "type": "paragraph",
+   "text": "Cut it out, collect it, trade it. Numbers keep counting from issue to issue."
+  },
+  {
+   "type": "heading",
+   "text": "FIELD NOTES — WHAT TO LOOK FOR"
+  },
+  {
+   "type": "paragraph",
+   "text": "Look for the knotted rope border, the harbor buoy riding the swell, the gull that has claimed the best seat in the harbor, and the numbered plate at the bottom."
+  },
+  {
+   "type": "heading",
+   "text": "DESIGN HISTORY"
+  },
+  {
+   "type": "paragraph",
+   "text": "The Portland Harbor design is told as a bit of waterfront lore: a cap cast for an imagined waterline, with a green lamp that nods to where No. 001 began."
+  },
+  {
+   "type": "paragraph",
+   "text": "Nobody has found the foundry. Nobody is looking very hard."
+  },
+  {
+   "type": "heading",
+   "text": "TRADING TIP"
+  },
+  {
+   "type": "paragraph",
+   "text": "Cut along the rim, keep your corners square, and trade face up. A clean No. 001 for a clean No. 002 is considered a fair swap, and a gull is never a fair swap for anything."
+  },
+  {
+   "type": "paragraph",
+   "text": "Collect • clip • trade • do not feed to alligators."
+  },
+  {
+   "type": "paragraph",
+   "text": "These caps are fictional collectibles, not copies of actual municipal hardware."
+  }
+ ],
+ "field_mapping": "not decided: how these blocks map onto r2's file_head, file_text, distinction, feature_title and feature fields is a layout decision for whoever wires it",
+ "art_reference": "issues/issue_001/art-desk/replacements/AD-P10-01/v001/cap-002.png (sha256 07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244)",
+ "check_against_art": "issues/issue_001/art-desk/replacements/AD-P10-01/v001/copy_check_r3.md"
+}
