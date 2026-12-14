@@ -2,7 +2,7 @@
  "register": "Issue 001 closure register",
  "schema_version": 1,
  "directive": "HQ Issue 001 Completion Sprint (2026-12-13); revision 1: HQ Issue 001 Closure Directive (2026-12-12)",
- "foundation": "issue-001/closure-register bdb11b0; sprint work PR #43 issue-001/completion-sprint-2026-12-13 f4cb173 (stacked on #41 091bbcb); P10 intake PR #45 203cf70 (another session)",
+ "foundation": "issue-001/closure-register bdb11b0; sprint work PR #43 issue-001/completion-sprint-2026-12-13 f4cb173 (stacked on #41 091bbcb); art integration PR #46 issue-001/art-integration-2026-12-14 0f12444 (stacked on #43; carries #39, #42, #45 files byte-identical)",
  "verified_on": "2026-12-13",
  "note": "Gates are separate: intake, art acceptance, integration, visual acceptance, print acceptance, publication authorization. Nothing here is print approval or publication authorization. Human-readable: CLOSURE_REGISTER.md.",
  "status_words": {
@@ -16,7 +16,7 @@
   {
    "id": 1,
    "title": "Remaining Art Desk commissions",
-   "status": "OPEN",
+   "status": "PREPARED",
    "owner": "Art Desk (HQ); intake: production",
    "depends_on": [],
    "evidence": [
@@ -24,9 +24,10 @@
     "issues/issue_001/art-desk/ART_DESK_REGISTER.md",
     "issues/issue_001/production/sprint-2026-12-13/ART_INTEGRATION_REGISTER.md",
     "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
-    "rev 8: Acceptance 005 raster dfc9ad16 not received; no record; Page 9 unchanged. Acceptance 004 text not recovered."
+    "rev 8: Acceptance 005 raster dfc9ad16 not received; no record; Page 9 unchanged. Acceptance 004 text not recovered.",
+    "rev 9: Acceptances 005 and 004 recorded (approval.json, approved_on UNVERIFIED); integrations in PR #46 0f12444; directives/HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md"
    ],
-   "next": "Page renders (Windows workstation); P09 R2-R4 patches and R1 decision; P10 v001 checksum-bound acceptance",
+   "next": "Page renders (Windows workstation); HQ actual-size review conditions for P09 and P10",
    "commissions": [
     {
      "commission": "AD-P01-01",
@@ -89,20 +90,22 @@
     {
      "commission": "AD-P09-01",
      "page": 9,
-     "hq_state": "four-region patch correction in progress",
-     "intake": "package v2 43dbf10 (PR #39); patch kit d4ccc89 (PR #42); R1 patch passed assembly (3,581 px inside R1, 0 protected), not committed",
-     "art_acceptance": "not accepted; R1 lettering awaits HQ",
-     "integration": "not started",
-     "next": "Art Desk R2-R4 patches; HQ R1 lettering decision"
+     "hq_state": "art accepted",
+     "intake": "v001 package 2026-12-14; source_raster.png dfc9ad16 reassembled here byte-identical from the original and four patches (PR #42 kit), 0 protected px changed",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 005 (original date UNVERIFIED; relayed and recorded 2026-12-14), sha256 dfc9ad16972dd09e1b6addbcc526e5838985463e705ffffec4d72985e1c78e71; approval.json written",
+     "integration": "PREPARED: Page 9 candidate in PR #46 (Seagullotine panel only)",
+     "next": "Render proof; actual size: R1 lettering contrast, cumulative texture, patch boundaries",
+     "sha256": "dfc9ad16972dd09e1b6addbcc526e5838985463e705ffffec4d72985e1c78e71"
     },
     {
      "commission": "AD-P10-01",
      "page": 10,
-     "hq_state": "v001 delivered",
-     "intake": "PASSED, draft PR #45 203cf70 (another session), art 07321b51...b244; HQ Collector's File wording staged as draft; live copy unchanged",
-     "art_acceptance": "not accepted; checksum-bound acceptance pending",
-     "integration": "not started",
-     "next": "HQ checksum-bound acceptance and authorization of the staged wording"
+     "hq_state": "art accepted",
+     "intake": "PASSED v001 (PR #45 203cf70), byte-identical to the 2026-12-14 package",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 004 (original date UNVERIFIED; relayed and recorded 2026-12-14), sha256 07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244; approval.json written",
+     "integration": "PREPARED: Page 10 candidate in PR #46 (cap in collector frame, alpha kept; Collector's File r4 page10.r4.json, source bad98c59; r2 kept)",
+     "next": "Render proof; PDF transparency, text fit, actual-size appearance; HQ to confirm feature box title",
+     "sha256": "07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244"
     }
    ],
    "no_commission_pages": [
@@ -266,7 +269,8 @@
     "issues/issue_001/production/sprint-2026-12-13/RENDER_HANDOFF.md",
     "issues/issue_001/production/sprint-2026-12-13/audit/BRANCH_RECONCILIATION_PLAN.md (local trial merge of #42-#45: no conflicts)",
     "issues/issue_001/production/sprint-2026-12-13/windows-render/RENDER_WINDOWS.md (PR #43 dd9f9f3)",
-    "issues/issue_001/production/sprint-2026-12-13/IMPLEMENTATION_REPORT_2026-12-14.md"
+    "issues/issue_001/production/sprint-2026-12-13/IMPLEMENTATION_REPORT_2026-12-14.md",
+    "rev 9: tools/build_sprint_proof.py proof-art20261214 (all ten pages with accepted art), Windows steps 05c, 09c, 13b (PR #46 0f12444)"
    ],
    "next": "Render on the isolated Windows workstation per windows-render/RENDER_WINDOWS.md; HQ review of the ten-page proof"
   },
@@ -309,27 +313,9 @@
    "next": "After items 1-12"
   }
  ],
- "revision": 8,
- "revised_on": "2026-12-14T04:45Z",
- "history": [
-  "history/2026-12-12/closure_register.json",
-  "history/2026-12-13-rev2/closure_register.json",
-  "history/2026-12-13-rev3/closure_register.json",
-  "history/2026-12-13-rev4/closure_register.json",
-  "history/2026-12-13-rev5/closure_register.json",
-  {
-   "revision": 7,
-   "on": "2026-12-14T03:40Z",
-   "directive": "HQ Production Checkpoint Reconciliation (2026-12-14T02:55Z)",
-   "kept_at": "history/2026-12-14-rev6/"
-  },
-  {
-   "revision": 8,
-   "on": "2026-12-14T04:45Z",
-   "directive": "HQ Issue 001 Production Continuation (2026-12-14T03:04Z)",
-   "kept_at": "history/2026-12-14-rev7/"
-  }
- ],
+ "revision": 9,
+ "revised_on": "2026-12-14T23:40Z",
+ "history": 8,
  "hq_decisions": [
   "CLOSED 2026-12-13: Acceptance 002/003 recorded and verified; open only: Acceptance 002 original approval date (UNVERIFIED; 2026-12-13 is the relay and recording date)",
   "Front Page v004 visual acceptance; candidate vs Golden Image (ER-01, ER-02)",
@@ -357,5 +343,6 @@
  ],
  "note_rev6": "No HQ ruling on record for decisions 2-4 and 7-23 as of 2026-12-14; copy unchanged.",
  "note_rev7": "Acceptances 004/005 and rulings on decisions 13-23 not found anywhere on record; nothing implemented for them. Collector's File r4 staged on PR #45 only. Accepted art checksums verified in candidate HTML (PR #43 e51571e). scipy 1.18.1 installed; press-treatment tests 8/8.",
- "note_rev8": "Decisions 13-23 implemented in sources as candidate 2026-12-14 (PR #43 f4cb173). Acceptance 005 BLOCKED: raster dfc9ad16 not received, no record, Page 9 unchanged. Acceptance 004 text not recovered, no record. pytest 72 pass / 1 Chromium; press tests 8/8."
+ "note_rev8": "Decisions 13-23 implemented in sources as candidate 2026-12-14 (PR #43 f4cb173). Acceptance 005 BLOCKED: raster dfc9ad16 not received, no record, Page 9 unchanged. Acceptance 004 text not recovered, no record. pytest 72 pass / 1 Chromium; press tests 8/8.",
+ "note_rev9": "HQ Artwork Handoff Recovered: Acceptances 005 (P09 dfc9ad16) and 004 (P10 07321b51) verified and recorded once each, original dates UNVERIFIED; integrated with Collector's File r4 (bad98c59) as candidate art 2026-12-14 (PR #46 0f12444). 8/8 art accepted. pytest 88 pass / 1 Chromium; sprint checks PASS. READY for Windows render, then physical proofing."
 }

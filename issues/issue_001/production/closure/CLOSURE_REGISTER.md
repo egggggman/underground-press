@@ -12,15 +12,19 @@ accepted art checksums are verified in the candidate HTML, and scipy 1.18.1 is i
 **Revision 8, 2026-12-14T04:45Z**, records HQ's "Issue 001 Production Continuation": Decisions 13 to 23 implemented in
 the production sources as candidate 2026-12-14 (PR #43 `f4cb173`); Acceptance 005 blocked (assembled raster not received);
 Acceptance 004 text still not recovered.
+**Revision 9, 2026-12-14T23:40Z**, records HQ's "Artwork Handoff Recovered": the Page 9 and Page 10 art packages and
+HQ's relay of Acceptances 004 and 005 arrived, passed checksum and reassembly checks, were recorded once each (original
+dates UNVERIFIED) and integrated with Collector's File r4 as a separate versioned change (draft PR #46 `0f12444`).
 Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
 - Foundation: PR #40 branch `issue-001/closure-register` at `bdb11b0`. Sprint work: PR #43, branch
-  `issue-001/completion-sprint-2026-12-13` at `f4cb173` (stacked on PR #41 `091bbcb`). Page 10 art intake: PR #45 (another session, `203cf70`). All of
-  PRs #38 to #45 are drafts and not for merge.
+  `issue-001/completion-sprint-2026-12-13` at `f4cb173` (stacked on PR #41 `091bbcb`). Art integration (Pages 9, 10): PR #46, branch `issue-001/art-integration-2026-12-14` at
+  `0f12444` (stacked on PR #43); it carries the files of PRs #39, #42 and #45 byte-identical. All of PRs #38 to #46 are
+  drafts and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
 - Status words: **CLOSED** (verified by evidence), **READY FOR HQ** (work done, HQ acceptance outstanding), **PREPARED**
@@ -33,7 +37,7 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
 
 | # | Item | Status | Change since revision 1 | Owner | Blocked by |
 |---|---|---|---|---|---|
-| 1 | Art Desk commissions | OPEN | P03 v003, P05, P06, P07 art accepted (HQ Acceptance 002, 003), checksums verified, approval records written; integrations prepared as versioned candidates | Art Desk (HQ); Production | Page renders (Chromium blocked here; HQ accepted the block); P09 Acceptance 005 raster (dfc9ad16) not received, not integrated; P10 v001 checksum-bound acceptance (PR #45; HQ wording staged as draft) |
+| 1 | Art Desk commissions | PREPARED (was OPEN) | All 8 commissions art-accepted: P03 v003, P05, P06, P07 (Acceptance 002, 003); P09 (Acceptance 005) and P10 (Acceptance 004) recorded in rev 9, original dates UNVERIFIED; every integration prepared as a versioned, checksum-bound candidate (PR #43; P09, P10 in PR #46) | Production; HQ (visual) | Page renders (Windows workstation; Chromium blocked here, HQ accepted the block); HQ actual-size review conditions |
 | 2 | UP-020A editorial closure | PREPARED | Sprint directive defines UP-020A as the Front Page banner correction; v004 built | Production; HQ (acceptance) | v004 render; HQ visual acceptance |
 | 3 | Front Page puzzle-answer disclosure | PREPARED (was DEFECT) | Fixed in candidate v004 (banner-only change, source-verified) | Production; HQ | Same as item 2 |
 | 4 | Golden Image vs execution benchmark labels | CLOSED | Decision 13 applied (rev 8): `page_one_execution_benchmark_sha256` and `golden_image_sha256` in page_contract.json, consumers and test updated, PR #43 `f4cb173` | Production | none |
@@ -43,7 +47,7 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
 | 8 | RPR-001 font reproducibility | CLOSED | none | Production | none |
 | 9 | RPR-002 press-render determinism | OPEN | Press-treatment tests pass here (8/8, scipy 1.18.1, 2026-12-14) | HQ | Disposition decision, tied to item 12 |
 | 10 | RPR-003 remains closed | CLOSED | none | Production | none |
-| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6) | HQ; Production | Renders; items 1, 3, 5, 6 |
+| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6); rev 9: ten-page proof of all pages with accepted art (`proof-art20261214`, Windows steps 05c, 09c, 13b) | HQ; Production | Renders; items 1, 3, 5, 6 |
 | 12 | Actual-size print proof and press treatment | OPEN | none | Nick (print); HQ | Item 11; B2 provisional |
 | 13 | Production master, archival manifest, publication authorization | OPEN | none | Production; HQ (authorization) | Items 1 to 12 |
 
@@ -60,12 +64,12 @@ Checksums recomputed 2026-12-13 (`sha256sum -c` of every Art Desk `SHA256SUMS.tx
 | AD-P05-01 Closing Time, Together | 5 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002 (original approval date UNVERIFIED; relayed and recorded 2026-12-13); checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; cumulative texture at physical proof |
 | AD-P06-01 Wrapped for the Walk Home | 6 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002; checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; deli scale recognizable at printed size |
 | AD-P07-01 In Defense of the Bulletin Board | 7 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002; checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; protect ink #171812; readability and cork texture at actual size |
-| AD-P09-01 The Seagullotine (canon correction) | 9 | Correction package v2 (PR #39, `43dbf10`); patch kit (PR #42, `d4ccc89`). R1 sign patch (PORTLAND BELOW) passed assembly: 3,581 px inside R1, 0 protected px; not committed | Not accepted; R1 lettering awaits HQ | Not started; page keeps the current raster | Art Desk: R2 (coupon), R3 (turtle-shell mark), R4 (utility-tunnel map); HQ: R1 lettering. Page 09 thread owns PRs #39, #42 |
-| AD-P10-01 Portland Harbor No. 002 | 10 | v001 PASSED intake, draft PR #45 (`203cf70`, another session), art `07321b51…b244`; HQ's revised Collector's File wording staged as a draft beside the unchanged live copy; HQ dispositions on five deviations recorded there, subject to proofing | Not accepted (checksum-bound acceptance pending) | Labelled placeholder ("ARTWORK PENDING") stays | HQ review of v001 (decision 8) |
+| AD-P09-01 The Seagullotine (canon correction) | 9 | v001 package (2026-12-14): assembled `source_raster.png` `dfc9ad16…8e71` + four final patches; reassembled here with the PR #42 patch kit from the unchanged original: byte-identical, 98,372 authorized px, 0 of 1,474,492 protected px changed | ACCEPTED art-only, HQ Acceptance 005 (original date UNVERIFIED; relayed and recorded 2026-12-14); `approval.json` written | PREPARED: Page 9 candidate (PR #46), Seagullotine panel only | Render proof; at actual size: R1 lettering contrast, cumulative texture, patch boundaries |
+| AD-P10-01 Portland Harbor No. 002 | 10 | v001 PASSED intake (PR #45 `203cf70`), art `07321b51…b244`, byte-identical to the 2026-12-14 package | ACCEPTED art-only, HQ Acceptance 004 (original date UNVERIFIED; relayed and recorded 2026-12-14); `approval.json` written; seven deviations accepted | PREPARED: Page 10 candidate (PR #46): cap in the collector frame, alpha kept, tab unchanged; Collector's File r4 (`bad98c59…`, from PR #45, byte-identical) as `page10.r4.json`, r2 kept | Render proof; PDF transparency, text fit, actual-size appearance; HQ to confirm the feature box title "COLLECTOR'S DESK" |
 | Pages 4, 8 | 4, 8 | no commissions | | | none |
 
-Art count with Acceptance 002 and 003 on file: 6 of 8 commissions art-approved (P01, P02, P03, P05, P06, P07); P09
-(correction) and P10 (art) outstanding. Directive text: `sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md`.
+Art count (rev 9): 8 of 8 commissions art-approved (P01, P02, P03, P05, P06, P07, P09, P10). Revision 8 count was 6 of
+8. Directive text for 004 and 005: `sprint-2026-12-13/directives/HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md` (PR #46). Directive text: `sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md`.
 
 ## 2. UP-020A editorial closure
 
@@ -225,7 +229,28 @@ Report: `sprint-2026-12-13/CONTINUATION_REPORT_2026-12-14.md`; candidate: `candi
   (pixel checks need renders); content and Page 1 validators pass, including `--candidate` and `--v005`.
 - Windows package updated for the candidate (steps 05a, 05b, 07a, 09a, 09b, 13a).
 
+## Revision 9: HQ Artwork Handoff Recovered (2026-12-14)
+
+Directive and relay kept verbatim on PR #46 (`sprint-2026-12-13/directives/HQ_ARTWORK_HANDOFF_RECOVERED_2026-12-14.md`,
+`HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md`). Report: `sprint-2026-12-13/ART_INTEGRATION_REPORT_2026-12-14.md`;
+candidate: `candidate-2026-12-14/README.md` section "Art integration", both on PR #46 `0f12444`.
+
+- Integrity: both packages pass the zip test and their own checksum lists; Page 9 raster `dfc9ad16…` and Page 10 cap
+  `07321b51…` match HQ; the Page 9 raster was rebuilt here from the original and the four patches, byte-identical.
+- Records: one approval each for Acceptances 005 and 004, art only, `approved_on: UNVERIFIED` (the relay gives no
+  original date and says not to infer one). The rev 7 and rev 8 entries saying 004 and 005 were not found stay as the
+  record of that time.
+- Integration: Page 9 panel and Page 10 frame plus Collector's File r4, as a separate versioned change; source-level
+  check `candidate_art20261214` PASS. Decisions 13 to 23 unchanged.
+- Validation: validate_repo passed; pytest 88 passed, 1 failed (Chromium); press tests 8/8; sprint checks PASS
+  (`protected` now lists the HQ-authorized playtest pack v2, which it had flagged at `f4cb173`); content validators pass
+  for masters, `--candidate` and `--candidate-art`.
+- Windows package: steps 05c, 09c, 13b; zip `Issue001_windows_render_package_0f12444.zip` (sha256 `d6bbff45…dd29`) in the
+  project's shared production folder.
+- Physical proofing: READY once the Windows render passes; nothing is missing in the sources. Physical Prototype 001 not
+  started (not yet asked for).
+
 ## Preserved
 
-Revisions 1 to 6 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
+Revisions 1 to 8 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
 Front Page v001-v003 and puzzle geometry are untouched. No Figma work.
