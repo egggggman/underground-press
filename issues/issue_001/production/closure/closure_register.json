@@ -2,7 +2,7 @@
  "register": "Issue 001 closure register",
  "schema_version": 1,
  "directive": "HQ Issue 001 Completion Sprint (2026-12-13); revision 1: HQ Issue 001 Closure Directive (2026-12-12)",
- "foundation": "issue-001/closure-register bdb11b0; sprint work PR #43 issue-001/completion-sprint-2026-12-13 f4cb173 (stacked on #41 091bbcb); art integration PR #46 issue-001/art-integration-2026-12-14 0f12444 (stacked on #43; carries #39, #42, #45 files byte-identical); Front Page v006 correction PR #47 issue-001/front-page-v006-2026-12-15 348763b (stacked on #46, which stays at 0f12444)",
+ "foundation": "issue-001/closure-register bdb11b0; sprint work PR #43 issue-001/completion-sprint-2026-12-13 f4cb173 (stacked on #41 091bbcb); art integration PR #46 issue-001/art-integration-2026-12-14 0f12444 (stacked on #43; carries #39, #42, #45 files byte-identical); Front Page v006 correction PR #47 issue-001/front-page-v006-2026-12-15 348763b (stacked on #46, which stays at 0f12444); Defect 002 correction PR #48 issue-001/up020-historical-pin-2026-12-15 ec904bc (stacked on #47, which stays at 348763b)",
  "verified_on": "2026-12-13",
  "note": "Gates are separate: intake, art acceptance, integration, visual acceptance, print acceptance, publication authorization. Nothing here is print approval or publication authorization. Human-readable: CLOSURE_REGISTER.md.",
  "status_words": {
@@ -271,9 +271,10 @@
     "issues/issue_001/production/sprint-2026-12-13/windows-render/RENDER_WINDOWS.md (PR #43 dd9f9f3)",
     "issues/issue_001/production/sprint-2026-12-13/IMPLEMENTATION_REPORT_2026-12-14.md",
     "rev 9: tools/build_sprint_proof.py proof-art20261214 (all ten pages with accepted art), Windows steps 05c, 09c, 13b (PR #46 0f12444)",
-    "rev 10: first Windows run (0f12444) passed steps 00-05, stopped at 05a Front Page v005 (AROUND THE BLOCK 8pt fill 1.02); Front Page v006 correction on PR #47 348763b, focused step 05a1; both proofs place v006"
+    "rev 10: first Windows run (0f12444) passed steps 00-05, stopped at 05a Front Page v005 (AROUND THE BLOCK 8pt fill 1.02); Front Page v006 correction on PR #47 348763b, focused step 05a1; both proofs place v006",
+    "rev 11: Front Page v006 passed HQ's focused Windows check at 348763b (8.28pt, 0 over; HQ's figures); Defect 002 (2026-12-13 UP-020 pages 03/06/07 rebuilt with 2026-12-14 wording) corrected on PR #48 ec904bc: historical copy pinned, checksum guard before write"
    ],
-   "next": "Render PR #47 on the isolated Windows workstation (fresh clone) per windows-render/RENDER_WINDOWS.md; HQ review of the ten-page proof"
+   "next": "HQ verification of PR #48 ec904bc, then the complete Windows render in a fresh clone of PR #48 per windows-render/RENDER_WINDOWS.md; HQ review of the ten-page proof"
   },
   {
    "id": 12,
@@ -314,9 +315,9 @@
    "next": "After items 1-12"
   }
  ],
- "revision": 10,
- "revised_on": "2026-12-15T02:55Z",
- "history": 9,
+ "revision": 11,
+ "revised_on": "2026-12-15T23:05Z",
+ "history": 10,
  "hq_decisions": [
   "CLOSED 2026-12-13: Acceptance 002/003 recorded and verified; open only: Acceptance 002 original approval date (UNVERIFIED; 2026-12-13 is the relay and recording date)",
   "Front Page v004 visual acceptance; candidate vs Golden Image (ER-01, ER-02)",
@@ -346,5 +347,6 @@
  "note_rev7": "Acceptances 004/005 and rulings on decisions 13-23 not found anywhere on record; nothing implemented for them. Collector's File r4 staged on PR #45 only. Accepted art checksums verified in candidate HTML (PR #43 e51571e). scipy 1.18.1 installed; press-treatment tests 8/8.",
  "note_rev8": "Decisions 13-23 implemented in sources as candidate 2026-12-14 (PR #43 f4cb173). Acceptance 005 BLOCKED: raster dfc9ad16 not received, no record, Page 9 unchanged. Acceptance 004 text not recovered, no record. pytest 72 pass / 1 Chromium; press tests 8/8.",
  "note_rev9": "HQ Artwork Handoff Recovered: Acceptances 005 (P09 dfc9ad16) and 004 (P10 07321b51) verified and recorded once each, original dates UNVERIFIED; integrated with Collector's File r4 (bad98c59) as candidate art 2026-12-14 (PR #46 0f12444). 8/8 art accepted. pytest 88 pass / 1 Chromium; sprint checks PASS. READY for Windows render, then physical proofing.",
- "note_rev10": "HQ Windows Proof Defect 001 and Front Page v006 Correction Authorization (2026-12-15): Windows run at 0f12444 stopped at Front Page v005 (AROUND THE BLOCK overflow, cause Decision 21 'staffed' at the 8pt floor); v006 = v005 + one scoped CSS rule, draft PR #47 348763b stacked on PR #46 (unchanged at 0f12444). Report sprint-2026-12-13/FRONT_PAGE_V006_CORRECTION_2026-12-15.md. Physical proofing READY once the Windows render passes."
+ "note_rev10": "HQ Windows Proof Defect 001 and Front Page v006 Correction Authorization (2026-12-15): Windows run at 0f12444 stopped at Front Page v005 (AROUND THE BLOCK overflow, cause Decision 21 'staffed' at the 8pt floor); v006 = v005 + one scoped CSS rule, draft PR #47 348763b stacked on PR #46 (unchanged at 0f12444). Report sprint-2026-12-13/FRONT_PAGE_V006_CORRECTION_2026-12-15.md. Physical proofing READY once the Windows render passes.",
+ "note_rev11": "HQ Windows Proof Defect 001 Resolution (v006 focused Windows check PASSED at 348763b), Windows Proof Defect 002 (historical UP-020 rebuild drift on pages 03, 06, 07) and its Correction Authorization (2026-12-15): draft PR #48 ec904bc stacked on PR #47; four historical pages byte-identical; checksum guard stops before any write. Report sprint-2026-12-13/WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md. Complete newspaper not accepted."
 }

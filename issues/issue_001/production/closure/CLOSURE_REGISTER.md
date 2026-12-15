@@ -17,9 +17,12 @@ HQ's relay of Acceptances 004 and 005 arrived, passed checksum and reassembly ch
 dates UNVERIFIED) and integrated with Collector's File r4 as a separate versioned change (draft PR #46 `0f12444`).
 **Revision 10, 2026-12-15T02:55Z**, records HQ's "Windows Proof Defect 001" (the first Windows run, at `0f12444`, stopped
 at Front Page v005: AROUND THE BLOCK overflow) and the HQ-authorized Front Page v006 correction (draft PR #47 `348763b`).
+**Revision 11, 2026-12-15T23:05Z**, records HQ's focused Windows pass of Front Page v006 at `348763b` (Defect 001
+resolved), Windows Proof Defect 002 (the first run also rewrote the 2026-12-13 UP-020 candidates for pages 03, 06, 07)
+and its HQ-authorized correction (draft PR #48 `ec904bc`).
 Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
@@ -27,7 +30,9 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
   `issue-001/completion-sprint-2026-12-13` at `f4cb173` (stacked on PR #41 `091bbcb`). Art integration (Pages 9, 10): PR #46, branch `issue-001/art-integration-2026-12-14` at
   `0f12444` (stacked on PR #43); it carries the files of PRs #39, #42 and #45 byte-identical. Front Page v006 correction:
   PR #47, branch `issue-001/front-page-v006-2026-12-15` at `348763b` (stacked on PR #46, which stays at `0f12444` as the
-  failed Windows run's exact source). All of PRs #38 to #47 are drafts and not for merge.
+  failed Windows run's exact source). Defect 002 correction (historical UP-020 isolation): PR #48, branch
+  `issue-001/up020-historical-pin-2026-12-15` at `ec904bc` (stacked on PR #47, which stays at `348763b` as the focused
+  v006 run's source). All of PRs #38 to #48 are drafts and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
 - Status words: **CLOSED** (verified by evidence), **READY FOR HQ** (work done, HQ acceptance outstanding), **PREPARED**
@@ -50,7 +55,7 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
 | 8 | RPR-001 font reproducibility | CLOSED | none | Production | none |
 | 9 | RPR-002 press-render determinism | OPEN | Press-treatment tests pass here (8/8, scipy 1.18.1, 2026-12-14) | HQ | Disposition decision, tied to item 12 |
 | 10 | RPR-003 remains closed | CLOSED | none | Production | none |
-| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6); rev 9: ten-page proof of all pages with accepted art (`proof-art20261214`, Windows steps 05c, 09c, 13b); rev 10: first Windows run passed steps 00-05 and stopped at Front Page v005 (AROUND THE BLOCK overflow); Front Page v006 correction (PR #47) with focused step 05a1; both proofs place v006 | HQ; Production | Windows render of PR #47; items 1, 3, 5, 6 |
+| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6); rev 9: ten-page proof of all pages with accepted art (`proof-art20261214`, Windows steps 05c, 09c, 13b); rev 10: first Windows run passed steps 00-05 and stopped at Front Page v005 (AROUND THE BLOCK overflow); Front Page v006 correction (PR #47) with focused step 05a1; both proofs place v006; rev 11: v006 passed HQ's focused Windows check (8.28pt, 0 over); Defect 002 (historical UP-020 rebuild drift) corrected on PR #48 | HQ; Production | HQ verification of PR #48, then the complete Windows render; items 1, 3, 5, 6 |
 | 12 | Actual-size print proof and press treatment | OPEN | none | Nick (print); HQ | Item 11; B2 provisional |
 | 13 | Production master, archival manifest, publication authorization | OPEN | none | Production; HQ (authorization) | Items 1 to 12 |
 
@@ -174,6 +179,14 @@ CLOSED. The Chromium relocation half still cannot run in this environment (no Pl
   in 05a, checks HQ's criteria in 05a1 (13 zones, 0 overflowing, AROUND THE BLOCK at or above 8pt, neighbouring zones as
   in v005) and validates `--v006` in 09a; both ten-page proofs place v006. Report:
   `sprint-2026-12-13/FRONT_PAGE_V006_CORRECTION_2026-12-15.md` (PR #47).
+- Revision 11: HQ reports Front Page v006 PASSED its focused Windows check at PR #47 `348763b` (13 fitted zones, 0
+  overflowing, AROUND THE BLOCK 8.28pt fill 1.01, other zones identical to v005, `--v006` PASS, preflight PASS with 16
+  HTML checksums; HQ's figures, not re-measured here). HQ also found that the first run rewrote three tracked 2026-12-13
+  UP-020 candidates (pages 03, 06, 07) with approved 2026-12-14 wording (Defect 002): step 05 rebuilt them while the
+  2026-12-14 editorial layer was the shared builders' default. HQ-authorized correction on PR #48 `ec904bc`: the
+  historical candidates are built with the 2026-12-13 copy and checked against their recorded checksums before any
+  write; all four rebuild byte-identical; a mismatch stops step 05 with nothing written. Report:
+  `sprint-2026-12-13/WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md` (PR #48). The complete newspaper is not accepted.
 - Status: OPEN. Owner: HQ. Depends on: items 1, 3, 5, 6.
 
 ## 12. Actual-size print proof and press-treatment acceptance
@@ -280,7 +293,27 @@ Directives kept verbatim on PR #47 (`sprint-2026-12-13/directives/HQ_WINDOWS_PRO
   `Issue001_windows_render_package_348763b.zip` in the project's shared production folder.
 - Physical proofing: READY once the Windows render of PR #47 passes. Physical Prototype 001 not started.
 
+## Revision 11: Defect 001 resolved; Windows Proof Defect 002 and its correction (2026-12-15)
+
+Directives kept verbatim on PR #48 (`sprint-2026-12-13/directives/HQ_WINDOWS_PROOF_DEFECT_001_RESOLUTION_2026-12-15.md`,
+`HQ_WINDOWS_PROOF_DEFECT_002_2026-12-15.md`, `HQ_WINDOWS_PROOF_DEFECT_002_CORRECTION_AUTHORIZATION_2026-12-15.md`).
+Report: `sprint-2026-12-13/WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md`.
+
+- Defect 001 resolved (HQ, 03:06Z): Front Page v006 passed the focused Windows check at `348763b`; evidence on the
+  Windows workstation (`C:\up-v006\...\generated\focused-v006-20261214-220249`). Not reopened.
+- Defect 002 (HQ, 03:08Z): the first run at `0f12444` rewrote the 2026-12-13 UP-020 HTML for pages 03, 06, 07 with
+  approved 2026-12-14 wording. Cause (read-only diagnosis): commit `f4cb173` made the HQ 2026-12-14 layer the default in
+  the shared `up018.py`, and step 05 rebuilt the historical candidates from it. Reproduced on Linux at `348763b`.
+- Correction (HQ, 22:36Z), PR #48 `ec904bc`, one builder file: historical candidates built with the 2026-12-13 copy;
+  every HTML checked against `render_environment.json` before any write; mismatch = stop, nothing written. The
+  2026-12-14 candidates still carry every approved edit. No wording, ads, geometry, typography, art, thresholds or
+  recorded checksums changed; PR #46, PR #47 and both Windows runs' evidence preserved.
+- Validation (no browser): four pages byte-identical and repeatable; deliberate mismatch rejected before any write;
+  sprint source checks PASS; all validators pass; pytest 96 passed, 1 failed (Chromium, environment-dependent).
+- Next: HQ verifies PR #48, then the complete Windows rendering and validation sequence in a fresh clone of PR #48.
+  The complete newspaper is not accepted. Physical Prototype 001 not started.
+
 ## Preserved
 
-Revisions 1 to 9 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
+Revisions 1 to 10 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
 Front Page v001-v003 and puzzle geometry are untouched. No Figma work.
