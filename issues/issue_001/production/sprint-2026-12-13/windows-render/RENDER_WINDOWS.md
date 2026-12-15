@@ -1,10 +1,18 @@
-# Windows rendering package: Issue 001 sprint proofs (2026-12-14)
+# Windows rendering package: Issue 001 sprint proofs (2026-12-15, Front Page v006 correction)
 
-**Current target: production candidate 2026-12-14 with the art integration** (HQ Decisions 13–23, Art Acceptances
-004 and 005, Collector's File r4; `../../candidate-2026-12-14/README.md`). Check out branch
-`issue-001/art-integration-2026-12-14` at the commit given in `../RENDER_HANDOFF.md` section 0. Steps 05a, 05b, 05c,
-07a, 09a, 09b, 09c, 13a and 13b below render and check it; the earlier steps still produce the v004, UP-020 and styled
-Page 9 baselines the sprint checks compare against.
+**Current target: production candidate 2026-12-14 with the art integration and Front Page v006** (HQ Decisions 13–23,
+Art Acceptances 004 and 005, Collector's File r4, HQ Front Page v006 Correction Authorization of 2026-12-15;
+`../../candidate-2026-12-14/README.md`). Check out branch `issue-001/front-page-v006-2026-12-15` at the commit given in
+`../RENDER_HANDOFF.md` section 0, **in a separate, fresh clone** (for example `C:\up-v006`). Keep the clone and the
+`run-<time>` folder of the failed run at `0f12444` (Windows Proof Defect 001) untouched as evidence.
+
+Front Page v006 replaces v005 in step 05a; v005 overflowed AROUND THE BLOCK on that run and is not rendered again.
+Step 05a1 is HQ's focused v006 check (13 fitted zones, 0 overflowing, AROUND THE BLOCK at or above 8pt). Pass the
+failed run's `issue_001_page_1_portland_candidate_v005.fit.json` with `-V005Fit <path>` so 05a1 also confirms that no
+neighbouring zone changed. The runner stops at the first failure, so the full sequence continues only after 05a1 passes.
+Steps 05a to 13b render and check the candidate; the earlier steps still produce the v004, UP-020 and styled Page 9
+baselines the sprint checks compare against. The dependencies installed for the failed run can be reused (copy or keep
+the same `.venv` versions; do not reinstall Chromium or tesseract).
 
 HQ "Production Execution Continuation" (2026-12-14) asks for the exact portable rendering package for an isolated
 Windows workstation. This folder is that package. It runs the same steps as `../RENDER_HANDOFF.md` (which stays the
@@ -67,8 +75,10 @@ to PATH, then open a new PowerShell window. `.venv` is git-ignored.
 ```powershell
 cd C:\up
 .venv\Scripts\python.exe tools\render_preflight.py
-powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -V005Fit C:\up\issues\issue_001\production\page-1-portland\v005\issue_001_page_1_portland_candidate_v005.fit.json
 ```
+
+(`-V005Fit` points at the fit report the failed run wrote in the old clone; leave it out if that file is not available.)
 
 The preflight must end with `preflight PASSED`. The `-ExecutionPolicy Bypass` applies to this one run only; it does not
 change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` section 3):
@@ -81,7 +91,8 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 03 | `tools\build_sprint_proof.py v003-baseline` |
 | 04 | `tools\build_sprint_proof.py evidence` |
 | 05 | `templates\newspaper-pages\press_pages_art_up020.py --with-baseline` |
-| 05a | `templates\newspaper-pages\press_page1_v005.py` (Front Page v005) |
+| 05a | `templates\newspaper-pages\press_page1_v006.py` (Front Page v006 = v005 + the HQ-authorized AROUND THE BLOCK spacing rule) |
+| 05a1 | `tools\check_page1_v006_fit.py [--v005-fit <failed v005 fit.json>]` (focused v006 acceptance; not through `lf_run.py`) |
 | 05b | `templates\newspaper-pages\build_candidate_hq20261214.py` (Pages 2, 3, 5, 6, 7, 10 of the 2026-12-14 candidate) |
 | 05c | `templates\newspaper-pages\build_candidate_art20261214.py` (Pages 9 and 10 with the accepted art and Collector's File r4) |
 | 06 | `templates\newspaper-pages\build_pages_5_10.py 10` (Page 10 only) |
@@ -89,7 +100,7 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 07a | `templates\puzzle-dojo\original-v1\build_pack.py --out issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14` (playtest pack v2 PDFs) |
 | 08 | `tools\sprint_2026_12_13_checks.py --json ...\validation.json` |
 | 09 | `tools\validate_page1_candidate.py --v003` |
-| 09a | `tools\validate_page1_candidate.py --v005` |
+| 09a | `tools\validate_page1_candidate.py --v006` |
 | 09b | `tools\validate_pages_5_10_content.py --candidate` |
 | 09c | `tools\validate_pages_5_10_content.py --candidate-art` |
 | 10 | `tools\validate_repo.py` |
@@ -125,7 +136,7 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
    current candidate; `candidate-2026-12-14\proof\_generated\issue_001_ten_page_proof_candidate_2026_12_14.pdf`; and
    `sprint-2026-12-13\proof\_generated\issue_001_ten_page_proof_sprint_2026_12_13.pdf`), plus the two playtest v2
    PDFs in `puzzle-dojo\playtest-v2-2026-12-14\`.
-4. Production checks the patch and logs, commits the outputs to the draft art-integration PR with the recorded
+4. Production checks the patch and logs, commits the outputs to the draft Front Page v006 PR with the recorded
    versions and drift count, and updates the closure register (items 1, 2, 3, 11). Do not push, merge or publish from the workstation.
 
 ## 7. Stop and report (do not work around)

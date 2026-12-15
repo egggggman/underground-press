@@ -4,7 +4,7 @@
 Same builders as the UP-020 art candidates (press_pages_art_up020.build for Pages 3, 5, 6, 7: accepted Art Desk raster in
 the Art Desk slot, checksum-bound) plus Pages 2 and 10 from their authoritative builders, all reading the current
 editorial layers in up018.py (UP-018, UP-019, then hq-2026-12-14/revisions: Decisions 15-21).
-Page 1 is press_page1_v005.py; Pages 8-9 are templates/puzzle-dojo/styled-v1/build_html.py (Decision 23); Page 4 is
+Page 1 is press_page1_v006.py (v005 + the HQ 2026-12-15 AROUND THE BLOCK rule); Pages 8-9 are templates/puzzle-dojo/styled-v1/build_html.py (Decision 23); Page 4 is
 unchanged. Earlier candidates (sprint-2026-12-13/pages/*_up020*) and the authoritative masters are not rewritten.
 No press treatment, print or publication approval.
 

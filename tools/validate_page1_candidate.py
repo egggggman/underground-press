@@ -5,8 +5,9 @@ Checks: no New York / non-Portland terms; Issue 001 / First Edition / 50¢ and n
 ten-page map; story sentences are verbatim from accepted Page 2 / Page 3 copy; the Page 2 'Page One' reference is supported
 by the candidate; approved ads referenced are untouched approved library files; Golden Image checksum unchanged.
 
-    python tools/validate_page1_candidate.py [--v001 | --v003 | --v005]
+    python tools/validate_page1_candidate.py [--v001 | --v003 | --v005 | --v006]
 --v005 checks the HQ 2026-12-14 candidate against copy with the HQ layer; earlier versions against the UP-019 copy they were built from.
+--v006 checks v005's wording plus HQ's v006 correction (2026-12-15): v006 is exactly v005 plus one scoped CSS rule.
 """
 from __future__ import annotations
 
@@ -23,6 +24,8 @@ H1 = PROD / "page-1-portland/v001/issue_001_page_1_portland_candidate.html"
 H3 = PROD / "page-1-portland/v003/issue_001_page_1_portland_candidate_v003.html"
 H2 = PROD / "page-1-portland/v002/issue_001_page_1_portland_candidate_v002.html"
 H5 = PROD / "page-1-portland/v005/issue_001_page_1_portland_candidate_v005.html"
+H6 = PROD / "page-1-portland/v006/issue_001_page_1_portland_candidate_v006.html"
+V006_RULE = ".box[data-name='AROUND THE BLOCK'] .bd .it:last-child{margin-bottom:0}"   # HQ Front Page v006 Correction Authorization
 GOLD = ROOT / "design-system/references/the-underground-press-golden-image.png"
 GOLD_SHA = "d424a2885e763f6bd42e84603004b039931b9576df667eeb720bd996b95f39d9"   # blob committed in 85c3246 "Establish visual Golden Image" (never modified since). page_contract.json golden_image_sha256 holds the same value; page_one_execution_benchmark_sha256 (07d4e833...) is the separate execution benchmark (HQ Decision 13).
 BAD = ["new york", "manhattan", "brooklyn", "canal street", "franklin street", "con edison", "east river", "riverside park", "columbus park",
@@ -50,12 +53,19 @@ def edited(name: str, hq: bool = False) -> str:
 
 
 def main() -> int:
-    v5 = "--v005" in sys.argv
+    v6 = "--v006" in sys.argv
+    v5 = "--v005" in sys.argv or v6
     v3 = "--v003" in sys.argv or v5
     v2 = "--v001" not in sys.argv
-    H = H5 if v5 else H3 if v3 else (H2 if v2 else H1)
+    H = H6 if v6 else H5 if v5 else H3 if v3 else (H2 if v2 else H1)
     err = []
     raw = H.read_text(encoding="utf-8")
+    if v6:
+        v5raw = H5.read_text(encoding="utf-8")
+        if raw.count(V006_RULE) != 1:
+            err.append("v006 does not carry the HQ-authorized AROUND THE BLOCK rule exactly once")
+        if v5raw.replace("</style>", V006_RULE + "</style>", 1).replace("candidate v005</title>", "candidate v006</title>", 1) != raw:
+            err.append("v006 differs from v005 by more than the authorized rule (and its version title)")
     page = norm(raw.split("</style>")[-1].split("<script>")[0])
     for b in BAD:
         if b in page:
@@ -118,7 +128,7 @@ def main() -> int:
         err.append("GOLDEN IMAGE CHECKSUM CHANGED")
     if err:
         print("\n".join("- " + x for x in err)); return 1
-    print(f"Portland Front Page candidate {'v005' if v5 else 'v003' if v3 else 'v002' if v2 else 'v001'} valid; Golden Image checksum unchanged; index matches the ten-page map; no date; no GAP tags")
+    print(f"Portland Front Page candidate {'v006' if v6 else 'v005' if v5 else 'v003' if v3 else 'v002' if v2 else 'v001'} valid; Golden Image checksum unchanged; index matches the ten-page map; no date; no GAP tags")
     return 0
 
 

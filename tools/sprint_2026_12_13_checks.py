@@ -163,6 +163,7 @@ def check_candidate_hq20261214():
     """The 2026-12-14 candidate HTML rebuilds byte-identically and carries the HQ 2026-12-14 wording (Decisions 14-23)."""
     import build_candidate_hq20261214 as C
     import press_page1_v005 as P5
+    import press_page1_v006 as P6
     rows, ok = {}, True
     for k in ("2", "3", "5", "6", "7", "10"):
         f = CAND / f"{C.NAMES[k]}{C.SUFFIX}.html"
@@ -173,11 +174,19 @@ def check_candidate_hq20261214():
     same = p1.exists() and _FONT.sub("", P5.build()) == _FONT.sub("", p1.read_text(encoding="utf-8"))
     rows["page_1_v005_rebuilds_identically"] = same
     ok &= same
+    p6 = PROD / "page-1-portland/v006/issue_001_page_1_portland_candidate_v006.html"   # HQ Front Page v006 correction (2026-12-15)
+    same = p6.exists() and _FONT.sub("", P6.build()) == _FONT.sub("", p6.read_text(encoding="utf-8"))
+    rows["page_1_v006_rebuilds_identically"] = same
+    ok &= same
+    only_rule = p6.exists() and p1.exists() and p1.read_text(encoding="utf-8").replace("</style>", P6.RULE + "</style>", 1).replace(
+        "candidate v005</title>", "candidate v006</title>", 1) == p6.read_text(encoding="utf-8")
+    rows["page_1_v006_is_v005_plus_scoped_rule_only"] = only_rule
+    ok &= only_rule
     def text(f):
         t = re.sub(r"<[^>]+>", " ", f.read_text(encoding="utf-8").split("</style>")[-1].split("<script>")[0])
         return re.sub(r"\s+", " ", __import__("html").unescape(t))
     T = {k: text(CAND / f"{C.NAMES[k]}{C.SUFFIX}.html") for k in ("2", "3", "6", "7")}
-    T["1"] = text(p1)
+    T["1"] = text(p6)   # the final candidate prints v006 (same words as v005)
     T["8"] = text(PROD / "puzzle-dojo/styled-v1/issue_001_page_8_puzzle_dojo_styled.html")
     want = [("1", "The newsroom has not confirmed that an organized group caused these incidents.", "14"),
             ("3", "Separate witness accounts give conflicting counts. No faces or loss confirmed. Source withheld.", "15"),

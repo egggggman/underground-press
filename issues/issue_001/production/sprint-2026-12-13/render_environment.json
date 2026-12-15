@@ -43,7 +43,8 @@
   "candidate-2026-12-14/pages/issue_001_page_7_community_classifieds_candidate_hq20261214.html": "a739f6fb072d1cdf2d027052dcb880e594dc5dc163dcb05ce6890392bb17365b",
   "puzzle-dojo/styled-v1/issue_001_page_8_puzzle_dojo_styled.html": "6f7f6031049a61017a962b4f0055790740ef25c5e4affb493d23367871b2d65a",
   "candidate-2026-12-14/pages/issue_001_page_9_puzzle_dojo_styled_candidate_art20261214.html": "79df178e395fb7880043ff70b4596bad890969e3b448fff009de69862bb335c8",
-  "candidate-2026-12-14/pages/issue_001_page_10_back_page_candidate_art20261214.html": "7619865aee08d8798d9d8ddab847b608320c2fb1737405d7e99818c583a44a0b"
+  "candidate-2026-12-14/pages/issue_001_page_10_back_page_candidate_art20261214.html": "7619865aee08d8798d9d8ddab847b608320c2fb1737405d7e99818c583a44a0b",
+  "page-1-portland/v006/issue_001_page_1_portland_candidate_v006.html": "66d3d7fe9bf20cf915a82e2dc80ed2048c6b9a8b673901aa2aa3eb5ced796d3f"
  },
  "suites": {
   "pytest": "52 passed, 1 failed (tests/test_rpr003_portability.py: no Chromium executable), tests/test_press_treatment.py not collected (scipy missing)",
@@ -162,5 +163,12 @@
   "collectors_file_r4": "PR #45 source byte-identical, sha bad98c59...",
   "results": "filled in by ART_INTEGRATION_REPORT_2026-12-14.md section D",
   "not_run_here": "renders, art20261214_pixels, validate_puzzle_styled, ten-page proofs (Chromium blocked by the environment, accepted by HQ 2026-12-13)"
+ },
+ "run_2026-12-15T02:40Z_front_page_v006": {
+  "directive": "sprint-2026-12-13/directives/HQ_FRONT_PAGE_V006_CORRECTION_AUTHORIZATION_2026-12-15.md (Nick 2026-12-15T02:23Z), after HQ_WINDOWS_PROOF_DEFECT_001_2026-12-15.md",
+  "starting_checkpoint": "PR #46 at 0f12444c9de11d8e2bb78c91928f15192e61df25 (unchanged; failed Windows run evidence kept by HQ)",
+  "change": "Front Page v006 = v005 + .box[data-name='AROUND THE BLOCK'] .bd .it:last-child{margin-bottom:0}; runner steps 05a and 09a use v006, new focused step 05a1",
+  "results": "filled in by FRONT_PAGE_V006_CORRECTION_2026-12-15.md section C",
+  "not_run_here": "renders, check_page1_v006_fit.py, pixel checks, validate_puzzle_styled, ten-page proofs (Chromium blocked by the environment, accepted by HQ 2026-12-13)"
  }
 }
