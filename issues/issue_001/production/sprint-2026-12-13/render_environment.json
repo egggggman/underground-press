@@ -185,5 +185,15 @@
   "outputs_sha256_changed": false,
   "results": "filled in by WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md section C",
   "not_run_here": "renders, pixel checks, validate_puzzle_styled, ten-page proofs (Chromium blocked by the environment, accepted by HQ 2026-12-13)"
+ },
+ "hq_windows_proof_continuation_2026-12-15": {
+  "directives": [
+   "directives/HQ_ISSUE_001_WINDOWS_PROOF_AUTHORIZATION_2026-12-15.md",
+   "directives/HQ_WINDOWS_PROOF_CONTINUATION_2026-12-15.md"
+  ],
+  "render_target": "draft PR #48, branch issue-001/up020-historical-pin-2026-12-15, at the controlling checkpoint commit HQ names (supersedes PR #46 at 0f12444)",
+  "page10_feature_title": "COLLECTOR'S DESK confirmed by HQ; already printed by the candidate, no change",
+  "package_changes": "render_issue001.ps1 -ExpectCommit, checkout.txt and step 14 (tools/check_windows_run_integrity.py, reads only); RENDER_WINDOWS.md checkout by exact commit in a new clone C:\\up-pr48",
+  "outputs_sha256": "unchanged"
  }
 }

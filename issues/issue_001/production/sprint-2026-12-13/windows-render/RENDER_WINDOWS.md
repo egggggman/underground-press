@@ -1,13 +1,17 @@
-# Windows rendering package: Issue 001 sprint proofs (2026-12-15, Defect 002 historical UP-020 correction)
+# Windows rendering package: Issue 001 production candidate (2026-12-15, PR #48)
 
-**Current target: production candidate 2026-12-14 with the art integration, Front Page v006 and the historical UP-020
-correction** (HQ Decisions 13–23, Art Acceptances 004 and 005, Collector's File r4, HQ Front Page v006 Correction
-Authorization and HQ Windows Proof Defect 002 Correction Authorization of 2026-12-15;
-`../../candidate-2026-12-14/README.md`, `../WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md`). Check out branch
-`issue-001/up020-historical-pin-2026-12-15` at the commit given in `../RENDER_HANDOFF.md` section 0, **in a separate,
-fresh clone** (for example `C:\up-d002`). Keep both earlier Windows runs untouched as evidence: the clone and
-`run-<time>` folder of the failed run at `0f12444` (Defects 001 and 002), and the focused v006 run at `348763b`
-(`C:\up-v006`, which passed).
+**Render target: draft PR #48, branch `issue-001/up020-historical-pin-2026-12-15`, at the controlling checkpoint commit
+HQ names** (HQ Windows Proof Continuation, 2026-12-15, `../directives/HQ_WINDOWS_PROOF_CONTINUATION_2026-12-15.md`).
+It supersedes the earlier instruction to render PR #46 at `0f12444`, and every older checkout instruction in this
+folder and in `../RENDER_HANDOFF.md` (branch `issue-001/completion-sprint-2026-12-13`, folder `C:\up`). PR #48
+carries the production candidate 2026-12-14 with the art integration (HQ Decisions 13–23, Art Acceptances 004 and 005,
+Collector's File r4 with the HQ-confirmed feature-box title "COLLECTOR'S DESK"), Front Page v006 and the historical
+UP-020 correction (`../../candidate-2026-12-14/README.md`, `../WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md`).
+A file cannot name the commit that adds it, so the exact 40-character commit comes from HQ's message or the closure
+register; section 3 checks it out by that commit, in a **new, separate clone** (`C:\up-pr48`), and the runner stops if
+`HEAD` is any other commit. Keep both earlier Windows runs untouched as evidence: the clone and `run-<time>` folder of
+the failed run at `0f12444` (Defects 001 and 002), and the focused v006 run at `348763b` (`C:\up-v006`, which passed).
+Do not render in either of those folders.
 
 Defect 002: step 05 rebuilds the four 2026-12-13 UP-020 art candidates (pages 03, 05, 06, 07). It now builds them with
 the editorial copy of 2026-12-13 and checks each HTML against the SHA-256 recorded in `render_environment.json` before
@@ -62,11 +66,17 @@ The script records what was actually used (`pip-freeze.txt`, `python-version.txt
 
 Use a short folder without spaces. The checkout **must** keep LF line endings (section 5).
 
+Replace `<COMMIT>` with the controlling checkpoint commit, all 40 characters. `C:\up-pr48` must not exist yet.
+
 ```powershell
-git clone --config core.autocrlf=false https://github.com/egggggman/underground-press.git C:\up
-cd C:\up
-git checkout issue-001/completion-sprint-2026-12-13
-git log -1 --format=%H -- issues/issue_001/production/sprint-2026-12-13/windows-render/RENDER_WINDOWS.md   # must print the checkpoint commit (or the branch is newer)
+$Commit = "<COMMIT>"
+git clone --config core.autocrlf=false https://github.com/egggggman/underground-press.git C:\up-pr48
+cd C:\up-pr48
+git fetch origin issue-001/up020-historical-pin-2026-12-15
+git checkout --detach $Commit
+git rev-parse HEAD                                   # must print $Commit exactly
+git merge-base --is-ancestor $Commit origin/issue-001/up020-historical-pin-2026-12-15; $LASTEXITCODE   # must print 0 (the commit is on PR #48's branch)
+git status --porcelain                               # must print nothing
 
 py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install --upgrade pip
@@ -80,12 +90,14 @@ to PATH, then open a new PowerShell window. `.venv` is git-ignored.
 ## 4. Run
 
 ```powershell
-cd C:\up
+cd C:\up-pr48
 .venv\Scripts\python.exe tools\render_preflight.py
-powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -V005Fit C:\up\issues\issue_001\production\page-1-portland\v005\issue_001_page_1_portland_candidate_v005.fit.json
+powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -ExpectCommit $Commit -V005Fit C:\up\issues\issue_001\production\page-1-portland\v005\issue_001_page_1_portland_candidate_v005.fit.json
 ```
 
-(`-V005Fit` points at the fit report the failed run wrote in the old clone; leave it out if that file is not available.)
+`-ExpectCommit` stops the run before any step if `HEAD` is not the controlling checkpoint, and step 14 checks it again.
+`-V005Fit` reads, never writes, the fit report the failed v005 run wrote in its own clone (shown here as `C:\up`; use
+the folder that run actually used, and leave the option out if the file is not there).
 
 The preflight must end with `preflight PASSED`. The `-ExecutionPolicy Bypass` applies to this one run only; it does not
 change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` section 3):
@@ -116,8 +128,9 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 13 | `tools\build_sprint_proof.py proof` |
 | 13a | `tools\build_sprint_proof.py proof-hq20261214` (ten-page proof of the 2026-12-14 candidate before the art integration) |
 | 13b | `tools\build_sprint_proof.py proof-art20261214` (ten-page proof of the current candidate: all ten pages with accepted art) |
+| 14 | `tools\check_windows_run_integrity.py --expect-commit <COMMIT> --json ...\integrity.json` (reads only; after the checksums are written): the final proof's Page 1 is Front Page v006 (its `PROOF_MANIFEST.json` names the v006 PNG with that PNG's SHA-256, and the v006 HTML matches its recorded SHA-256); `git diff` lists no tracked HTML; the four 2026-12-13 UP-020 HTML files match `render_environment.json`; `HEAD` is the expected commit |
 
-Logs, versions and `OUTPUT_SHA256.txt` go to `windows-render\generated\run-<time>\` (git-ignored). To repeat a run after
+Logs, versions, `checkout.txt` (the commit and branch rendered), `integrity.json` and `OUTPUT_SHA256.txt` go to `windows-render\generated\run-<time>\` (git-ignored). To repeat a run after
 fixing a failure, run the script again; add `-SkipPreflight` only if the preflight already passed on this machine.
 
 ## 5. What Windows changes, and how the package handles it
@@ -135,15 +148,16 @@ fixing a failure, run the script again; add `-SkipPreflight` only if the preflig
 
 Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 
+0. Step 14 must end with `integrity PASSED`.
 1. `git-status-after.txt` must list only the tracked outputs in `RENDER_HANDOFF.md` section 4. If an HTML file appears
    in `git diff`, stop: discard it with `git checkout -- <file>` and report the difference instead of sending it.
-2. Make one patch of the tracked outputs: `git diff --binary > C:\up-render.patch`.
-3. Send back to Production: `C:\up-render.patch`, the whole `run-<time>` folder, and the three ten-page proof PDFs
+2. Make one patch of the tracked outputs: `git diff --binary > C:\up-pr48-render.patch`.
+3. Send back to Production: `C:\up-pr48-render.patch`, the whole `run-<time>` folder, and the three ten-page proof PDFs
    (`candidate-2026-12-14\proof-art20261214\_generated\issue_001_ten_page_proof_candidate_art_2026_12_14.pdf`, the
    current candidate; `candidate-2026-12-14\proof\_generated\issue_001_ten_page_proof_candidate_2026_12_14.pdf`; and
    `sprint-2026-12-13\proof\_generated\issue_001_ten_page_proof_sprint_2026_12_13.pdf`), plus the two playtest v2
    PDFs in `puzzle-dojo\playtest-v2-2026-12-14\`.
-4. Production checks the patch and logs, commits the outputs to the draft Defect 002 correction PR with the recorded
+4. Production checks the patch and logs, commits the outputs to draft PR #48 with the recorded
    versions and drift count, and updates the closure register (items 1, 2, 3, 11). Do not push, merge or publish from the workstation.
 
 ## 7. Stop and report (do not work around)
@@ -151,6 +165,9 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 - `playwright install chromium` fails: report the exact message. Do not download a browser from anywhere else.
 - Preflight FAIL on line endings or HTML checksums: re-clone with `core.autocrlf=false`; do not edit files to match.
 - Any step fails: send its `.out.log` and `.err.log`.
+- The runner says `HEAD is ..., not the controlling checkpoint`: nothing ran. Check out the exact commit (section 3);
+  do not pass a different `-ExpectCommit` to make it go.
+- Step 14 `integrity FAILED`: send `integrity.json` and `14_integrity.out.log`; do not edit files to make it pass.
 - Step 05 `UP-020 HISTORICAL CHECKSUM MISMATCH`: nothing was written. Do not edit the HTML or `render_environment.json`
   to match; send `05_art_pages.err.log`.
 

@@ -11,7 +11,18 @@ they run these same steps with the line-ending and console fixes Windows needs.
 Why it stopped here: this cloud computer refuses Playwright's browser download (`render_environment.json`,
 `RENDER_ENVIRONMENT.md`); HQ accepted that as an environmental blocker. Do not work around it here.
 
-## 0. Current target: Defect 002 historical UP-020 correction (2026-12-15)
+## 0. Render target: draft PR #48 (HQ Windows Proof Continuation, 2026-12-15)
+
+HQ made draft PR #48 (branch `issue-001/up020-historical-pin-2026-12-15`) the controlling production checkpoint and
+superseded the instruction to render PR #46 at `0f12444` (`directives/HQ_WINDOWS_PROOF_CONTINUATION_2026-12-15.md`).
+Render the exact checkpoint commit HQ names, in a new, separate clone, as `windows-render/RENDER_WINDOWS.md` sections 3
+and 4 say; the runner's `-ExpectCommit` stops at any other commit. Every older "branch to check out" in this file
+(sections 0a, 0b, 0c and 1) is history and is not to be rendered. HQ confirmed "COLLECTOR'S DESK" as the Page 10
+feature-box title (`directives/HQ_ISSUE_001_WINDOWS_PROOF_AUTHORIZATION_2026-12-15.md`); the candidate already prints
+it. A new step 14 (`tools/check_windows_run_integrity.py`, reads only) shows that the final ten-page proof's Page 1 is
+Front Page v006 and that no committed HTML changed, including the four 2026-12-13 UP-020 candidates.
+
+## 0d. Defect 002 historical UP-020 correction (2026-12-15)
 
 The Windows run at `0f12444` also rewrote three tracked 2026-12-13 UP-020 candidates (pages 03, 06, 07) in step 05:
 the shared builders now apply the HQ 2026-12-14 editorial layer by default, so rebuilding the historical candidates
@@ -117,7 +128,7 @@ watch), and both validators pass. The proof labels Page 9 (Acceptance 005 raster
 | What | Value |
 |---|---|
 | Repository | `egggggman/underground-press` (five g's) |
-| Branch to check out | `issue-001/completion-sprint-2026-12-13` (draft PR #43), at the commit that adds this file or later: `git log -1 --format=%H -- issues/issue_001/production/sprint-2026-12-13/RENDER_HANDOFF.md` |
+| Branch to check out | **Superseded (section 0):** render draft PR #48 at the controlling checkpoint commit. History: this row first named `issue-001/completion-sprint-2026-12-13` (draft PR #43) |
 | It contains | #41 `091bbcb` (Page 03 v003 R1), #38 `38df529` (Pages 05, 06, 07, 03 intakes) and everything below them |
 | Not on this branch (render separately if wanted) | #42 Page 09 patch kit (no corrected art yet), #45 Page 10 No. 002 intake (not approved, not wired) |
 | Clean tree | `git status --porcelain` must print nothing before you start, and must still print nothing for tracked files after the build except the outputs listed in section 4 |

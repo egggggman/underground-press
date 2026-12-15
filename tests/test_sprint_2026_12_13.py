@@ -292,3 +292,39 @@ def test_dec14_candidates_keep_the_approved_wording(monkeypatch):
         committed = f.read_text(encoding="utf-8")
         assert all(w in committed for w in words), k
         assert C.build(k).encode() == f.read_bytes(), f"page {k}: 2026-12-14 candidate no longer rebuilds identically"
+
+
+# HQ Windows Proof Continuation (2026-12-15): PR #48 is the controlling checkpoint. The Windows run must show that the
+# final ten-page proof uses Front Page v006 and that no committed HTML was overwritten.
+
+def test_final_ten_page_proof_uses_front_page_v006():
+    import build_sprint_proof as B
+    rows = B.pages_art20261214()
+    assert [r[0] for r in rows] == list(range(1, 11))
+    assert rows[0][2].relative_to(ROOT).as_posix() == "issues/issue_001/production/page-1-portland/v006/issue_001_page_1_portland_candidate_v006.png"
+    assert "v006" in rows[0][3]
+
+
+def _manifest(tmp_path, source, digest):
+    m = tmp_path / "PROOF_MANIFEST.json"
+    m.write_text(json.dumps({"pages": [{"page": 1, "source": source, "sha256": digest}]}))
+    return m
+
+
+def test_windows_run_integrity_check(tmp_path, monkeypatch):
+    import check_windows_run_integrity as I
+    stand_in = "issues/issue_001/production/page-1-portland/v006/issue_001_page_1_portland_candidate_v006.html"
+    monkeypatch.setattr(I, "V006_PNG", stand_in)     # the v006 PNG is rendered on Windows; any committed file stands in
+    good = _manifest(tmp_path, stand_in, I.sha(ROOT / stand_in))
+    rows = I.checks(manifest=good, changed_html=[])
+    assert all(r["ok"] for k, r in rows.items() if k != "checked_out_commit"), rows
+    assert len([k for k in rows if k.startswith("up020_unchanged:")]) == 4
+    # a final proof whose Page 1 is not v006, or a stale v006 sha, fails
+    v005 = "issues/issue_001/production/page-1-portland/v005/issue_001_page_1_portland_candidate_v005.png"
+    assert not I.checks(manifest=_manifest(tmp_path, v005, "0" * 64), changed_html=[])["final_proof_page_1_is_v006"]["ok"]
+    assert not I.checks(manifest=_manifest(tmp_path, stand_in, "0" * 64), changed_html=[])["final_proof_page_1_is_v006"]["ok"]
+    # any tracked HTML changed by the run fails
+    bad = I.checks(manifest=good, changed_html=["issues/issue_001/production/sprint-2026-12-13/pages/x.html"])
+    assert not bad["no_tracked_html_changed"]["ok"]
+    # a different checked-out commit fails
+    assert not I.checks(expect_commit="0" * 40, manifest=good, changed_html=[])["checked_out_commit"]["ok"]

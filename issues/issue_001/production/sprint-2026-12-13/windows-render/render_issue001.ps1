@@ -2,7 +2,7 @@
 Issue 001 sprint proofs: render on an isolated Windows workstation.
 Read RENDER_WINDOWS.md first. Run from the repository root, after setup (section 3 of that file):
 
-    powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1
+    powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -ExpectCommit <controlling commit>
 
 It runs the steps of RENDER_HANDOFF.md section 3 in order, stops at the first failure, keeps a log per step and
 writes checksums of every output. It never installs, downloads, commits, pushes or merges anything.
@@ -12,7 +12,8 @@ Review proofs only: not visual, print or publication approval.
 param(
     [string]$Python = ".venv\Scripts\python.exe",   # the project venv made in setup
     [switch]$SkipPreflight,                         # only to re-run after a fixed failure; the preflight must pass once
-    [string]$V005Fit = ""                           # optional: fit.json of the failed Windows v005 run, to check v006 changed no neighbouring zone
+    [string]$V005Fit = "",                          # optional: fit.json of the failed Windows v005 run, to check v006 changed no neighbouring zone
+    [string]$ExpectCommit = ""                      # the controlling checkpoint commit (40 hex); the run stops if HEAD is another commit
 )
 
 Set-StrictMode -Version Latest
@@ -23,15 +24,21 @@ $env:PYTHONDONTWRITEBYTECODE = "1"
 
 $Root = (& git rev-parse --show-toplevel).Trim()
 Set-Location $Root
-if ($Root -match "\s") { throw "The repository path contains a space ($Root). Clone it to a short path such as C:\up." }
+if ($Root -match "\s") { throw "The repository path contains a space ($Root). Clone it to a short path such as C:\up-pr48." }
 if (-not (Test-Path $Python)) { throw "Python not found at $Python. Run the setup in RENDER_WINDOWS.md section 3." }
 $Py = (Resolve-Path $Python).Path
+$Head = (& git rev-parse HEAD).Trim()
+if ($ExpectCommit -and $Head -ne $ExpectCommit.Trim().ToLower()) {
+    throw "HEAD is $Head, not the controlling checkpoint $ExpectCommit. Check out that exact commit (RENDER_WINDOWS.md section 3)."
+}
 
 $Sprint = "issues\issue_001\production\sprint-2026-12-13"
 $Out = Join-Path $Sprint "windows-render\generated"           # git-ignored (issues/**/generated/)
 $Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $Log = Join-Path $Out "run-$Stamp"
 New-Item -ItemType Directory -Force -Path $Log | Out-Null
+"commit $Head`nbranch $((& git rev-parse --abbrev-ref HEAD).Trim())`nexpected $(if ($ExpectCommit) { $ExpectCommit } else { 'not given' })" |
+    Set-Content -Encoding utf8 (Join-Path $Log "checkout.txt")
 
 function Invoke-Step {
     param([string]$Name, [string[]]$Arguments)
@@ -122,6 +129,13 @@ Get-ChildItem -Path $Outputs -Recurse -File -ErrorAction SilentlyContinue |
     Set-Content -Encoding utf8 (Join-Path $Log "OUTPUT_SHA256.txt")
 & git status --porcelain | Set-Content -Encoding utf8 (Join-Path $Log "git-status-after.txt")
 & git diff --stat | Set-Content -Encoding utf8 (Join-Path $Log "git-diff-stat-after.txt")
+
+# 14. Integrity (HQ Windows Proof Continuation, 2026-12-15; reads only): the final ten-page proof's Page 1 is Front
+# Page v006, no tracked HTML changed, the four 2026-12-13 UP-020 candidates match their recorded SHA-256, and HEAD is
+# the controlling checkpoint when -ExpectCommit is given. Runs last so the checksums above exist even if it fails.
+$IntegrityArgs = @("tools\check_windows_run_integrity.py", "--json", (Join-Path $Log "integrity.json"))
+if ($ExpectCommit) { $IntegrityArgs += @("--expect-commit", $ExpectCommit.Trim().ToLower()) }
+Invoke-Step "14_integrity" $IntegrityArgs
 
 Write-Host ""
 Write-Host "Done. Logs, versions and checksums: $Log"
