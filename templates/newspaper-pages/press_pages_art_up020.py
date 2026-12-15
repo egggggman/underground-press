@@ -15,8 +15,17 @@ Binding rules (enforced at build time, refuses to build otherwise):
 Authoritative page masters (pages-2-3/, pages-5-10/) are NOT rewritten; candidates go to
 issues/issue_001/production/sprint-2026-12-13/pages/. No press treatment, print or publication approval.
 
+Historical isolation (HQ Windows Proof Defect 002 correction, 2026-12-15): these are the 2026-12-13 candidates, so they
+are always built with the editorial copy of 2026-12-13 (build_historical()). The HQ 2026-12-14 layer that up018.py now
+applies by default (calendar, copy edits, caption credits, classified overrides) is set aside for the duration of each
+build and restored afterwards (historical_copy()). build() keeps reading the current layer: the 2026-12-14 production
+candidates (build_candidate_hq20261214.py) are made from it. Before anything is written, every generated HTML is
+checked against the SHA-256 recorded for it in render_environment.json; on any mismatch the build stops, reports it and
+overwrites nothing. A file whose bytes already match is left untouched.
+
     python press_pages_art_up020.py [--html-only] [--pending-acceptance] [--with-baseline] [3 5 6 7]
 """
+import contextlib
 import hashlib
 import json
 import sys
@@ -27,6 +36,7 @@ import press_pages as P
 import press_pages_5_10 as Q
 import press_props as pp
 import press_props2 as p2
+import up018 as U
 
 ROOT = Path(__file__).resolve().parents[2]
 SPRINT = P.PROD / "sprint-2026-12-13"
@@ -41,6 +51,34 @@ AUTH = {"3": P.PROD / "pages-2-3/issue_001_page_3_neighborhood_watch.html",
 NAMES = {"3": "issue_001_page_3_neighborhood_watch", "5": "issue_001_page_5_arts_music_entertainment",
          "6": "issue_001_page_6_business_neighborhood_life", "7": "issue_001_page_7_community_classifieds"}
 SEAMS = {"3": (pp, "evidence_board"), "5": (p2, "music_scene"), "6": (p2, "shop_scene"), "7": (p2, "classifieds_board")}
+RECORD = SPRINT / "render_environment.json"   # outputs_sha256: the authoritative checksums of the committed candidates
+
+
+@contextlib.contextmanager
+def historical_copy():
+    """Build with the editorial copy of 2026-12-13, the pre-HQ-2026-12-14 state that up018.py keeps beside the new
+    layer. Restores the current layer afterwards, even on error, so later builds in the same process are unaffected."""
+    saved = (U.CAL, U.COPY_EDITS, U.CAPTION_CREDITS)
+    base_cls = Q.inv("classifieds")
+    saved_cls = {cid: Q.CLS[cid] for cid in U.CLS_OVERRIDES}
+    U.CAL, U.COPY_EDITS, U.CAPTION_CREDITS = U.CAL_UP019, U.COPY_EDITS_UP019, {}
+    for cid in saved_cls:
+        Q.CLS[cid] = base_cls[cid]
+    try:
+        yield
+    finally:
+        U.CAL, U.COPY_EDITS, U.CAPTION_CREDITS = saved
+        Q.CLS.update(saved_cls)
+
+
+def recorded_sha256(path):
+    """The SHA-256 recorded in render_environment.json for this candidate HTML, or None if none is recorded."""
+    rec = json.loads(RECORD.read_text(encoding="utf-8")).get("outputs_sha256", {})
+    try:
+        key = path.resolve().relative_to(P.PROD.resolve()).as_posix()
+    except ValueError:
+        return None
+    return rec.get(key)
 
 
 def binding(page):
@@ -86,20 +124,46 @@ def build(page):
     return html.replace(wrapper, img(b)), b, approved
 
 
+def build_historical(page):
+    """The 2026-12-13 UP-020 candidate: build() with the editorial copy of 2026-12-13. build() itself reads the current
+    layer, because the 2026-12-14 production candidates (build_candidate_hq20261214.py) are made from it."""
+    with historical_copy():
+        return build(page)
+
+
 def main(argv):
     html_only = "--html-only" in argv
     pending_ok = "--pending-acceptance" in argv
     pages = [a for a in argv if not a.startswith("--")] or list(NAMES)
     OUT.mkdir(parents=True, exist_ok=True)
     bad = 0
+    built = []
     for k in pages:
-        html, b, approved = build(k)
+        html, b, approved = build_historical(k)
         if b["acceptance"]["status"] != "ACCEPTED_ON_FILE" and not pending_ok:
             raise SystemExit(f"{b['commission']}: HQ acceptance directive text not on file; rerun with --pending-acceptance for a labelled candidate")
         name = NAMES[k] + "_art_candidate_up020" + ("" if b["acceptance"]["status"] == "ACCEPTED_ON_FILE" and approved else "_PENDING_ACCEPTANCE")
-        h = OUT / f"{name}.html"
-        h.write_text(html, encoding="utf-8")
-        print(k, b["commission"], b["version"], "->", h.relative_to(ROOT) if h.is_relative_to(ROOT) else h)
+        built.append((k, html, b, name, OUT / f"{name}.html"))
+    # Checksum guard: verify every page against its recorded checksum BEFORE writing any of them.
+    mismatch = []
+    for k, html, b, name, h in built:
+        want, got = recorded_sha256(h), hashlib.sha256(html.encode("utf-8")).hexdigest()
+        if want is None:
+            if h.exists():
+                mismatch.append(f"page {k} {h.name}: no checksum recorded for an existing file; refusing to overwrite")
+        elif got != want:
+            mismatch.append(f"page {k} {h.name}: generated {got} != recorded {want}")
+    if mismatch:
+        print("UP-020 HISTORICAL CHECKSUM MISMATCH - nothing was written:", file=sys.stderr)
+        for m in mismatch:
+            print("   " + m, file=sys.stderr)
+        raise SystemExit(2)
+    for k, html, b, name, h in built:
+        data = html.encode("utf-8")
+        if not (h.exists() and h.read_bytes() == data):   # identical files are left untouched
+            h.write_bytes(data)
+        print(k, b["commission"], b["version"], "->", h.relative_to(ROOT) if h.is_relative_to(ROOT) else h,
+              "(checksum verified)")
         if html_only:
             continue
         import build_pages_5_10 as B

@@ -67,6 +67,8 @@ Invoke-Step "03_v003_baseline"   @("tools\lf_run.py", "tools\build_sprint_proof.
 Invoke-Step "04_v004_evidence"   @("tools\lf_run.py", "tools\build_sprint_proof.py", "evidence")
 
 # 3.3 Pages 03, 05, 06, 07 art-integration candidates plus fresh authoritative baselines
+# Historical 2026-12-13 candidates: built with the 2026-12-13 copy and checked against render_environment.json before any
+# write; a checksum mismatch stops here with nothing written (HQ Windows Proof Defect 002 correction, 2026-12-15).
 Invoke-Step "05_art_pages"       @("tools\lf_run.py", "templates\newspaper-pages\press_pages_art_up020.py", "--with-baseline")
 
 # 3.3a Candidate 2026-12-14 (HQ Decisions 13-23): Front Page and Pages 2, 3, 5, 6, 7, 10

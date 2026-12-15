@@ -176,3 +176,119 @@ def test_v006_fit_check_applies_the_windows_acceptance_criteria(tmp_path, monkey
     if not V6_FIT.exists():
         monkeypatch.setattr(F, "FIT", V6_FIT)
         assert F.main([]) == 1   # not rendered yet: the focused check refuses to pass
+
+
+# ---- HQ Windows Proof Defect 002 correction (2026-12-15): historical UP-020 isolation and checksum guard -------------
+UP020 = ["3", "5", "6", "7"]
+DEC14_WORDING = {   # approved HQ 2026-12-14 wording (Decisions 17, 20, 21) that the 2026-12-13 candidates must NOT carry
+    "3": ["Separate witness accounts give conflicting counts.", "Witnesses described similar dark clothing."],
+    "6": ["&mdash; A reader</i>"],
+    "7": ["staffed press drop", " Wednesday, after the evening bell.", " Sunday, two bells after noon.",
+          " Monday, morning bell."],
+}
+
+
+def _real_fonts(monkeypatch):
+    """Other tests blank press_pages.font_css (sprint tool convention); the checksum guard needs the real page bytes."""
+    import importlib.util
+    sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
+    import press_pages as P
+    spec = importlib.util.spec_from_file_location("_press_pages_fonts", ROOT / "templates/newspaper-pages/press_pages.py")
+    fresh = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fresh)
+    monkeypatch.setattr(P, "font_css", fresh.font_css)
+    import press_pages_art_up020 as A
+    return A
+
+
+def _sha(b):
+    import hashlib
+    return hashlib.sha256(b).hexdigest()
+
+
+def test_up020_historical_pages_reproduce_committed_bytes_and_recorded_checksums(monkeypatch):
+    A = _real_fonts(monkeypatch)
+    for k in UP020:
+        h = A.OUT / f"{A.NAMES[k]}_art_candidate_up020.html"
+        first, second = A.build_historical(k)[0].encode(), A.build_historical(k)[0].encode()
+        assert first == second, f"page {k}: repeated historical builds differ"
+        assert first == h.read_bytes(), f"page {k}: historical build differs from the committed HTML"
+        assert _sha(first) == A.recorded_sha256(h), f"page {k}: historical build differs from the recorded checksum"
+        for w in DEC14_WORDING.get(k, []):
+            assert w not in first.decode(), f"page {k}: 2026-12-14 wording leaked into the 2026-12-13 candidate: {w!r}"
+
+
+def test_up020_historical_build_restores_the_current_layer(monkeypatch):
+    A = _real_fonts(monkeypatch)
+    import up018 as U
+    import press_pages_5_10 as Q
+    cal, edits, credits, cls = U.CAL, U.COPY_EDITS, U.CAPTION_CREDITS, {c: Q.CLS[c] for c in U.CLS_OVERRIDES}
+    A.build_historical("7")
+    assert (U.CAL, U.COPY_EDITS, U.CAPTION_CREDITS) == (cal, edits, credits)
+    assert {c: Q.CLS[c] for c in U.CLS_OVERRIDES} == cls
+    current = A.build("7")[0]   # build() reads the current layer: the 2026-12-14 candidates are made from it
+    assert all(w in current for w in DEC14_WORDING["7"])
+
+
+def test_up020_main_leaves_tracked_html_untouched_and_is_repeatable():
+    import subprocess
+    files = sorted(S.SPRINT.glob("pages/*_art_candidate_up020.html"))
+    assert len(files) == 4
+    before = {f: (f.read_bytes(), f.stat().st_mtime_ns) for f in files}
+    cmd = [sys.executable, str(ROOT / "tools/lf_run.py"), str(ROOT / "templates/newspaper-pages/press_pages_art_up020.py"),
+           "--html-only"]
+    for _ in range(2):
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env={**__import__("os").environ,
+                                                                               "PYTHONDONTWRITEBYTECODE": "1"})
+        assert r.returncode == 0, r.stderr
+        assert r.stdout.count("(checksum verified)") == 4, r.stdout
+        assert {f: (f.read_bytes(), f.stat().st_mtime_ns) for f in files} == before
+
+
+def _guard_setup(tmp_path, monkeypatch):
+    import shutil
+    A = _real_fonts(monkeypatch)
+    real = {f.name: A.recorded_sha256(f) for f in S.SPRINT.glob("pages/*_art_candidate_up020.html")}
+    for f in S.SPRINT.glob("pages/*_art_candidate_up020.html"):
+        shutil.copy2(f, tmp_path / f.name)
+    monkeypatch.setattr(A, "OUT", tmp_path)
+    before = {f.name: f.read_bytes() for f in tmp_path.iterdir()}
+    return A, real, before
+
+
+def test_up020_checksum_mismatch_is_rejected_before_any_overwrite(tmp_path, monkeypatch, capsys):
+    A, real, before = _guard_setup(tmp_path, monkeypatch)
+    bad = "0" * 64   # a deliberately wrong recorded checksum for page 6 only
+    monkeypatch.setattr(A, "recorded_sha256", lambda h: bad if "page_6_" in h.name else real[h.name])
+    (tmp_path / f"{A.NAMES['7']}_art_candidate_up020.html").unlink()   # page 7 would be written first if guard were late
+    with pytest.raises(SystemExit) as e:
+        A.main(["--html-only"])
+    assert e.value.code == 2
+    assert "CHECKSUM MISMATCH" in capsys.readouterr().err
+    after = {f.name: f.read_bytes() for f in tmp_path.iterdir()}
+    assert {k: v for k, v in before.items() if "page_7_" not in k} == after   # nothing written, page 7 not recreated
+
+
+def test_up020_guard_catches_the_original_defect(tmp_path, monkeypatch, capsys):
+    """Reintroduce Defect 002 (the 2026-12-14 layer leaking into the historical build): the guard must stop it."""
+    A, real, before = _guard_setup(tmp_path, monkeypatch)
+    import up018 as U
+    monkeypatch.setattr(U, "CAL_UP019", U.CAL)
+    monkeypatch.setattr(U, "COPY_EDITS_UP019", U.COPY_EDITS)
+    monkeypatch.setattr(A, "recorded_sha256", lambda h: real[h.name])
+    with pytest.raises(SystemExit) as e:
+        A.main(["--html-only"])
+    assert e.value.code == 2
+    err = capsys.readouterr().err
+    assert "page 3" in err and "page 7" in err
+    assert {f.name: f.read_bytes() for f in tmp_path.iterdir()} == before
+
+
+def test_dec14_candidates_keep_the_approved_wording(monkeypatch):
+    _real_fonts(monkeypatch)
+    import build_candidate_hq20261214 as C
+    for k, words in DEC14_WORDING.items():
+        f = S.CAND / f"{C.NAMES[k]}{C.SUFFIX}.html"
+        committed = f.read_text(encoding="utf-8")
+        assert all(w in committed for w in words), k
+        assert C.build(k).encode() == f.read_bytes(), f"page {k}: 2026-12-14 candidate no longer rebuilds identically"

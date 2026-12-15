@@ -170,5 +170,20 @@
   "change": "Front Page v006 = v005 + .box[data-name='AROUND THE BLOCK'] .bd .it:last-child{margin-bottom:0}; runner steps 05a and 09a use v006, new focused step 05a1",
   "results": "filled in by FRONT_PAGE_V006_CORRECTION_2026-12-15.md section C",
   "not_run_here": "renders, check_page1_v006_fit.py, pixel checks, validate_puzzle_styled, ten-page proofs (Chromium blocked by the environment, accepted by HQ 2026-12-13)"
+ },
+ "windows_focused_v006_2026-12-15": {
+  "source": "sprint-2026-12-13/directives/HQ_WINDOWS_PROOF_DEFECT_001_RESOLUTION_2026-12-15.md (Nick 2026-12-15T03:06Z); figures as reported by HQ from the Windows workstation, not re-measured here",
+  "checkpoint": "PR #47 at 348763bf74611b8040db2d970152e2448fdab7cb",
+  "evidence_directory": "C:\\up-v006\\issues\\issue_001\\production\\sprint-2026-12-13\\windows-render\\generated\\focused-v006-20261214-220249 (on the Windows workstation)",
+  "results": "13 fitted zones; 0 overflowing; AROUND THE BLOCK 8.28pt fill 1.01; other zones identical to v005; --v006 PASS; Golden Image unchanged; ten-page index verified; 7 font subsets verified; preflight PASS, 16 HTML checksums matched",
+  "disposition": "HQ accepted the focused correction; complete newspaper NOT accepted"
+ },
+ "run_2026-12-15T22:50Z_defect_002_up020_historical": {
+  "directive": "sprint-2026-12-13/directives/HQ_WINDOWS_PROOF_DEFECT_002_CORRECTION_AUTHORIZATION_2026-12-15.md (Nick 2026-12-15T22:36Z), after HQ_WINDOWS_PROOF_DEFECT_002_2026-12-15.md",
+  "starting_checkpoint": "PR #47 at 348763bf74611b8040db2d970152e2448fdab7cb (unchanged)",
+  "change": "press_pages_art_up020.py builds the 2026-12-13 UP-020 candidates with the 2026-12-13 editorial copy (build_historical) and verifies every HTML against outputs_sha256 before writing; a mismatch stops with nothing written",
+  "outputs_sha256_changed": false,
+  "results": "filled in by WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md section C",
+  "not_run_here": "renders, pixel checks, validate_puzzle_styled, ten-page proofs (Chromium blocked by the environment, accepted by HQ 2026-12-13)"
  }
 }

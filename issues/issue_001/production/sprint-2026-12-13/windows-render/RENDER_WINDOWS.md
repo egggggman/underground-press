@@ -1,18 +1,25 @@
-# Windows rendering package: Issue 001 sprint proofs (2026-12-15, Front Page v006 correction)
+# Windows rendering package: Issue 001 sprint proofs (2026-12-15, Defect 002 historical UP-020 correction)
 
-**Current target: production candidate 2026-12-14 with the art integration and Front Page v006** (HQ Decisions 13–23,
-Art Acceptances 004 and 005, Collector's File r4, HQ Front Page v006 Correction Authorization of 2026-12-15;
-`../../candidate-2026-12-14/README.md`). Check out branch `issue-001/front-page-v006-2026-12-15` at the commit given in
-`../RENDER_HANDOFF.md` section 0, **in a separate, fresh clone** (for example `C:\up-v006`). Keep the clone and the
-`run-<time>` folder of the failed run at `0f12444` (Windows Proof Defect 001) untouched as evidence.
+**Current target: production candidate 2026-12-14 with the art integration, Front Page v006 and the historical UP-020
+correction** (HQ Decisions 13–23, Art Acceptances 004 and 005, Collector's File r4, HQ Front Page v006 Correction
+Authorization and HQ Windows Proof Defect 002 Correction Authorization of 2026-12-15;
+`../../candidate-2026-12-14/README.md`, `../WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md`). Check out branch
+`issue-001/up020-historical-pin-2026-12-15` at the commit given in `../RENDER_HANDOFF.md` section 0, **in a separate,
+fresh clone** (for example `C:\up-d002`). Keep both earlier Windows runs untouched as evidence: the clone and
+`run-<time>` folder of the failed run at `0f12444` (Defects 001 and 002), and the focused v006 run at `348763b`
+(`C:\up-v006`, which passed).
 
-Front Page v006 replaces v005 in step 05a; v005 overflowed AROUND THE BLOCK on that run and is not rendered again.
-Step 05a1 is HQ's focused v006 check (13 fitted zones, 0 overflowing, AROUND THE BLOCK at or above 8pt). Pass the
-failed run's `issue_001_page_1_portland_candidate_v005.fit.json` with `-V005Fit <path>` so 05a1 also confirms that no
-neighbouring zone changed. The runner stops at the first failure, so the full sequence continues only after 05a1 passes.
-Steps 05a to 13b render and check the candidate; the earlier steps still produce the v004, UP-020 and styled Page 9
-baselines the sprint checks compare against. The dependencies installed for the failed run can be reused (copy or keep
-the same `.venv` versions; do not reinstall Chromium or tesseract).
+Defect 002: step 05 rebuilds the four 2026-12-13 UP-020 art candidates (pages 03, 05, 06, 07). It now builds them with
+the editorial copy of 2026-12-13 and checks each HTML against the SHA-256 recorded in `render_environment.json` before
+writing anything. A clean run leaves those four files byte-identical (they never appear in `git diff`). If step 05
+reports `UP-020 HISTORICAL CHECKSUM MISMATCH`, it has written nothing: stop and send its logs (section 7).
+
+Front Page v006 replaces v005 in step 05a; it passed HQ's focused Windows check at `348763b` (13 fitted zones, 0
+overflowing, AROUND THE BLOCK 8.28pt). Step 05a1 repeats that check; `-V005Fit <path>` (the failed run's
+`issue_001_page_1_portland_candidate_v005.fit.json`) also confirms that no neighbouring zone changed. The runner stops
+at the first failure. Steps 05a to 13b render and check the candidate; the earlier steps still produce the v004, UP-020
+and styled Page 9 baselines the sprint checks compare against. The dependencies installed for the earlier runs can be
+reused (copy or keep the same `.venv` versions; do not reinstall Chromium or tesseract).
 
 HQ "Production Execution Continuation" (2026-12-14) asks for the exact portable rendering package for an isolated
 Windows workstation. This folder is that package. It runs the same steps as `../RENDER_HANDOFF.md` (which stays the
@@ -90,7 +97,7 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 02 | `templates\newspaper-pages\press_page1_v004.py` |
 | 03 | `tools\build_sprint_proof.py v003-baseline` |
 | 04 | `tools\build_sprint_proof.py evidence` |
-| 05 | `templates\newspaper-pages\press_pages_art_up020.py --with-baseline` |
+| 05 | `templates\newspaper-pages\press_pages_art_up020.py --with-baseline` (2026-12-13 copy; checksum-verified before any write; mismatch = stop, nothing written) |
 | 05a | `templates\newspaper-pages\press_page1_v006.py` (Front Page v006 = v005 + the HQ-authorized AROUND THE BLOCK spacing rule) |
 | 05a1 | `tools\check_page1_v006_fit.py [--v005-fit <failed v005 fit.json>]` (focused v006 acceptance; not through `lf_run.py`) |
 | 05b | `templates\newspaper-pages\build_candidate_hq20261214.py` (Pages 2, 3, 5, 6, 7, 10 of the 2026-12-14 candidate) |
@@ -136,7 +143,7 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
    current candidate; `candidate-2026-12-14\proof\_generated\issue_001_ten_page_proof_candidate_2026_12_14.pdf`; and
    `sprint-2026-12-13\proof\_generated\issue_001_ten_page_proof_sprint_2026_12_13.pdf`), plus the two playtest v2
    PDFs in `puzzle-dojo\playtest-v2-2026-12-14\`.
-4. Production checks the patch and logs, commits the outputs to the draft Front Page v006 PR with the recorded
+4. Production checks the patch and logs, commits the outputs to the draft Defect 002 correction PR with the recorded
    versions and drift count, and updates the closure register (items 1, 2, 3, 11). Do not push, merge or publish from the workstation.
 
 ## 7. Stop and report (do not work around)
@@ -144,6 +151,8 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 - `playwright install chromium` fails: report the exact message. Do not download a browser from anywhere else.
 - Preflight FAIL on line endings or HTML checksums: re-clone with `core.autocrlf=false`; do not edit files to match.
 - Any step fails: send its `.out.log` and `.err.log`.
+- Step 05 `UP-020 HISTORICAL CHECKSUM MISMATCH`: nothing was written. Do not edit the HTML or `render_environment.json`
+  to match; send `05_art_pages.err.log`.
 
 Not redone (already committed and verified): art intake, checksums and approval records for Pages 01, 03, 05, 06, 07;
 Front Page v004 HTML; the five candidate HTML files; ART_BINDINGS; audits; playtest kit; closure register.

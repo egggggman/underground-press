@@ -11,7 +11,28 @@ they run these same steps with the line-ending and console fixes Windows needs.
 Why it stopped here: this cloud computer refuses Playwright's browser download (`render_environment.json`,
 `RENDER_ENVIRONMENT.md`); HQ accepted that as an environmental blocker. Do not work around it here.
 
-## 0. Current target: Front Page v006 correction (2026-12-15)
+## 0. Current target: Defect 002 historical UP-020 correction (2026-12-15)
+
+The Windows run at `0f12444` also rewrote three tracked 2026-12-13 UP-020 candidates (pages 03, 06, 07) in step 05:
+the shared builders now apply the HQ 2026-12-14 editorial layer by default, so rebuilding the historical candidates
+picked up approved Decisions wording (`WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md`). HQ authorized the correction:
+`press_pages_art_up020.py` now builds those candidates with the 2026-12-13 copy and checks each HTML against
+`render_environment.json` before writing; a mismatch stops step 05 with nothing written. It is a separate versioned
+change on branch `issue-001/up020-historical-pin-2026-12-15` (stacked on the Front Page v006 branch). Check out the
+commit that adds `WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md` or later, in a fresh clone; keep both earlier
+Windows runs (the failed run at `0f12444` and the focused v006 pass at `348763b`) untouched.
+
+```
+# 3.3 (unchanged command; now historical and checksum-guarded)
+python3 tools/lf_run.py templates/newspaper-pages/press_pages_art_up020.py --with-baseline
+```
+
+Pass: step 05 prints `(checksum verified)` for pages 3, 5, 6 and 7; the four UP-020 HTML files are absent from
+`git diff` after the run (their fit.json and preview.jpg are new render outputs beside them); `art_html` and
+`art_pixels` pass in step 08; then the full sequence as in sections 0c, 0b and 0a. Front Page v006 (section 0c) is
+unchanged and already passed HQ's focused Windows check at `348763b`.
+
+## 0c. Front Page v006 correction (2026-12-15; focused Windows check passed at `348763b`)
 
 The Windows run at `0f12444c9de11d8e2bb78c91928f15192e61df25` passed steps 00 to 05 and stopped at 05a: Front Page v005
 overflowed AROUND THE BLOCK at the 8pt floor (fill 1.02). Diagnosis: Decision 21's "staffed" adds one line at the
@@ -159,6 +180,7 @@ discard it with `git checkout -- <file>` and report the difference rather than c
 | 3.2 | `sprint-2026-12-13/front-page-v004/banner_evidence_v003_v004.png`, `banner_difference.json` | yes |
 | 3.3 | `sprint-2026-12-13/pages/_generated/<page>_art_candidate_up020.{png,pdf}` and `<page>_fresh_authoritative.{png,pdf}` for Pages 3, 5, 6, 7 | no |
 | 3.3 | `sprint-2026-12-13/pages/<page>_art_candidate_up020.fit.json` | yes |
+| 3.3 | `sprint-2026-12-13/pages/<page>_art_candidate_up020.html`: checked against `render_environment.json` before any write and left byte-identical (Defect 002 correction); a mismatch stops step 05 | yes |
 | 3.4 | `pages-5-10/_generated/issue_001_page_10_back_page.{png,pdf}` | no |
 | 3.4 | `pages-5-10/issue_001_page_10_back_page.{html,preview.jpg,fit.json}` rewritten; the HTML must stay byte-identical | yes |
 | 3.4 | `puzzle-dojo/styled-v1/_generated/issue_001_page_{8,9}_puzzle_dojo_styled.png` | no |
