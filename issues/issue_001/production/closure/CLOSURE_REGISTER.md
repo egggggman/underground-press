@@ -15,16 +15,19 @@ Acceptance 004 text still not recovered.
 **Revision 9, 2026-12-14T23:40Z**, records HQ's "Artwork Handoff Recovered": the Page 9 and Page 10 art packages and
 HQ's relay of Acceptances 004 and 005 arrived, passed checksum and reassembly checks, were recorded once each (original
 dates UNVERIFIED) and integrated with Collector's File r4 as a separate versioned change (draft PR #46 `0f12444`).
+**Revision 10, 2026-12-15T02:55Z**, records HQ's "Windows Proof Defect 001" (the first Windows run, at `0f12444`, stopped
+at Front Page v005: AROUND THE BLOCK overflow) and the HQ-authorized Front Page v006 correction (draft PR #47 `348763b`).
 Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
 - Foundation: PR #40 branch `issue-001/closure-register` at `bdb11b0`. Sprint work: PR #43, branch
   `issue-001/completion-sprint-2026-12-13` at `f4cb173` (stacked on PR #41 `091bbcb`). Art integration (Pages 9, 10): PR #46, branch `issue-001/art-integration-2026-12-14` at
-  `0f12444` (stacked on PR #43); it carries the files of PRs #39, #42 and #45 byte-identical. All of PRs #38 to #46 are
-  drafts and not for merge.
+  `0f12444` (stacked on PR #43); it carries the files of PRs #39, #42 and #45 byte-identical. Front Page v006 correction:
+  PR #47, branch `issue-001/front-page-v006-2026-12-15` at `348763b` (stacked on PR #46, which stays at `0f12444` as the
+  failed Windows run's exact source). All of PRs #38 to #47 are drafts and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
 - Status words: **CLOSED** (verified by evidence), **READY FOR HQ** (work done, HQ acceptance outstanding), **PREPARED**
@@ -47,7 +50,7 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
 | 8 | RPR-001 font reproducibility | CLOSED | none | Production | none |
 | 9 | RPR-002 press-render determinism | OPEN | Press-treatment tests pass here (8/8, scipy 1.18.1, 2026-12-14) | HQ | Disposition decision, tied to item 12 |
 | 10 | RPR-003 remains closed | CLOSED | none | Production | none |
-| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6); rev 9: ten-page proof of all pages with accepted art (`proof-art20261214`, Windows steps 05c, 09c, 13b) | HQ; Production | Renders; items 1, 3, 5, 6 |
+| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6); rev 9: ten-page proof of all pages with accepted art (`proof-art20261214`, Windows steps 05c, 09c, 13b); rev 10: first Windows run passed steps 00-05 and stopped at Front Page v005 (AROUND THE BLOCK overflow); Front Page v006 correction (PR #47) with focused step 05a1; both proofs place v006 | HQ; Production | Windows render of PR #47; items 1, 3, 5, 6 |
 | 12 | Actual-size print proof and press treatment | OPEN | none | Nick (print); HQ | Item 11; B2 provisional |
 | 13 | Production master, archival manifest, publication authorization | OPEN | none | Production; HQ (authorization) | Items 1 to 12 |
 
@@ -162,6 +165,15 @@ CLOSED. The Chromium relocation half still cannot run in this environment (no Pl
   on Windows. Validation run 2026-12-14: every non-browser validator passes; pytest 61 passed, 1 failed (Chromium);
   press-treatment tests and validate_puzzle_styled need scipy. A local trial merge of PRs #43, #42, #44 and #45 (at
   `203cf70`) again had no conflicts (not pushed). Report: `sprint-2026-12-13/IMPLEMENTATION_REPORT_2026-12-14.md`.
+- Revision 10: HQ's first Windows run (PR #46 `0f12444`; Windows 11 Pro, Python 3.13.15, Playwright 1.66.0, Chromium
+  160.0.8195.19, Tesseract 5.5.3, SciPy 1.18.1) passed the preflight and steps 00 to 05 (Front Page v004, Pages 03, 05,
+  06, 07: zero overflowing zones) and stopped at 05a: Front Page v005, AROUND THE BLOCK at the 8pt floor, fill 1.02.
+  Cause: Decision 21's "staffed" adds one line at the floor; not platform font metrics. Fresh Windows v003 vs committed
+  v003 drift: 696,612 px (10.1%), smoothing differences, not layout. HQ authorized Front Page v006 (v005 plus one scoped
+  rule removing the empty gap under the box's last paragraph); built on PR #47 `348763b`. The Windows runner renders v006
+  in 05a, checks HQ's criteria in 05a1 (13 zones, 0 overflowing, AROUND THE BLOCK at or above 8pt, neighbouring zones as
+  in v005) and validates `--v006` in 09a; both ten-page proofs place v006. Report:
+  `sprint-2026-12-13/FRONT_PAGE_V006_CORRECTION_2026-12-15.md` (PR #47).
 - Status: OPEN. Owner: HQ. Depends on: items 1, 3, 5, 6.
 
 ## 12. Actual-size print proof and press-treatment acceptance
@@ -250,7 +262,25 @@ candidate: `candidate-2026-12-14/README.md` section "Art integration", both on P
 - Physical proofing: READY once the Windows render passes; nothing is missing in the sources. Physical Prototype 001 not
   started (not yet asked for).
 
+## Revision 10: Windows Proof Defect 001 and Front Page v006 (2026-12-15)
+
+Directives kept verbatim on PR #47 (`sprint-2026-12-13/directives/HQ_WINDOWS_PROOF_DEFECT_001_2026-12-15.md`,
+`HQ_FRONT_PAGE_V006_CORRECTION_AUTHORIZATION_2026-12-15.md`). Report: `sprint-2026-12-13/FRONT_PAGE_V006_CORRECTION_2026-12-15.md`.
+
+- Defect: the first Windows run at `0f12444` stopped at step 05a (Front Page v005, AROUND THE BLOCK 8pt, fill 1.02).
+  PR #46 stays at `0f12444` as that run's exact source; HQ keeps the failed run's evidence.
+- Diagnosis (read-only): Decision 21's "staffed" is the only change in the box since v004 and adds one line at the 8pt
+  floor (the box sat at 8.09pt before); fonts are embedded, so Windows metrics are not the cause.
+- Correction: Front Page v006 = v005 plus `.box[data-name='AROUND THE BLOCK'] .bd .it:last-child{margin-bottom:0}`;
+  the HTML differs from v005 only by that rule and the version title. Wording, the 8pt minimum, geometry, fitting range,
+  art, ads, banner, v001-v005 and the Golden Image unchanged.
+- Validation (no browser): pytest 90 passed, 1 failed (Chromium); sprint source checks PASS (`candidate_hq20261214` now
+  also proves v006 = v005 + rule); `validate_page1_candidate.py` v001-v006 valid; content and puzzle validators pass.
+- Windows package: steps 05a (v006), 05a1 (focused check), 09a (`--v006`); fresh separate clone; zip
+  `Issue001_windows_render_package_348763b.zip` in the project's shared production folder.
+- Physical proofing: READY once the Windows render of PR #47 passes. Physical Prototype 001 not started.
+
 ## Preserved
 
-Revisions 1 to 8 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
+Revisions 1 to 9 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
 Front Page v001-v003 and puzzle geometry are untouched. No Figma work.
