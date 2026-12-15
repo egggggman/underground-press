@@ -1,0 +1,33 @@
+{
+ "schema_version": 1,
+ "purpose": "Distinguish two historical visual assets by role and checksum. Labels only: neither file, neither checksum, page_contract.json and no tool were changed.",
+ "verified_on": "2026-12-12",
+ "assets": [
+  {
+   "label": "GOLDEN IMAGE",
+   "id": "golden_image",
+   "role": "Publication-wide visual canon; textual content is not story or location canon. Locked; never regenerated or substituted.",
+   "path": "design-system/references/the-underground-press-golden-image.png",
+   "sha256": "d424a2885e763f6bd42e84603004b039931b9576df667eeb720bd996b95f39d9",
+   "pixels": "1024x1536",
+   "commit": "85c3246",
+   "on_pr38_branch": true
+  },
+  {
+   "label": "PAGE ONE EXECUTION BENCHMARK",
+   "id": "issue_001_page_one",
+   "role": "Exact approved execution benchmark for Issue #1 Page One. NOT the Golden Image and never a substitute for it.",
+   "path": "issues/issue_001/production/page-one/issue_001_page_one_polished_press_v3.png",
+   "sha256": "07d4e8332880a23b947d49ea4ea813ae558f4ada220529d63e5d37cd5bc43691",
+   "pixels": "1009x1559",
+   "commit": "3527af7",
+   "on_pr38_branch": false,
+   "found_at": [
+    "agent/repository-cleanup",
+    "feature/repeatable-newspaper-production"
+   ]
+  }
+ ],
+ "role_source": "design-system/references/visual_benchmarks.json at commit 6424114 (branch agent/repository-cleanup)",
+ "known_mislabel": "design-system/issue-production-v1/page_contract.json key benchmark_sha256 holds the PAGE ONE EXECUTION BENCHMARK hash; left unchanged pending HQ (see up-019/GOLDEN_IMAGE_CHECKSUM_INVESTIGATION.md)"
+}

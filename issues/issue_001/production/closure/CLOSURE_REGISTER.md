@@ -20,9 +20,12 @@ at Front Page v005: AROUND THE BLOCK overflow) and the HQ-authorized Front Page 
 **Revision 11, 2026-12-15T23:05Z**, records HQ's focused Windows pass of Front Page v006 at `348763b` (Defect 001
 resolved), Windows Proof Defect 002 (the first run also rewrote the 2026-12-13 UP-020 candidates for pages 03, 06, 07)
 and its HQ-authorized correction (draft PR #48 `ec904bc`).
+**Revision 12, 2026-12-15T23:35Z**, records HQ's "Windows Proof Continuation": PR #48 is the controlling production
+checkpoint, now at `63baf65` (Windows package targets it by exact commit), and HQ's confirmation of the Page 10
+feature-box title "COLLECTOR'S DESK".
 Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`, revision 11 in `history/2026-12-15-rev11/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
@@ -31,7 +34,7 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
   `0f12444` (stacked on PR #43); it carries the files of PRs #39, #42 and #45 byte-identical. Front Page v006 correction:
   PR #47, branch `issue-001/front-page-v006-2026-12-15` at `348763b` (stacked on PR #46, which stays at `0f12444` as the
   failed Windows run's exact source). Defect 002 correction (historical UP-020 isolation): PR #48, branch
-  `issue-001/up020-historical-pin-2026-12-15` at `ec904bc` (stacked on PR #47, which stays at `348763b` as the focused
+  `issue-001/up020-historical-pin-2026-12-15` at `63baf65` (controlling checkpoint `63baf651f65ecd8c398c5b541a6cd07348f5b66e`; the correction itself is `ec904bc`; stacked on PR #47, which stays at `348763b` as the focused
   v006 run's source). All of PRs #38 to #48 are drafts and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
@@ -55,7 +58,7 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
 | 8 | RPR-001 font reproducibility | CLOSED | none | Production | none |
 | 9 | RPR-002 press-render determinism | OPEN | Press-treatment tests pass here (8/8, scipy 1.18.1, 2026-12-14) | HQ | Disposition decision, tied to item 12 |
 | 10 | RPR-003 remains closed | CLOSED | none | Production | none |
-| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6); rev 9: ten-page proof of all pages with accepted art (`proof-art20261214`, Windows steps 05c, 09c, 13b); rev 10: first Windows run passed steps 00-05 and stopped at Front Page v005 (AROUND THE BLOCK overflow); Front Page v006 correction (PR #47) with focused step 05a1; both proofs place v006; rev 11: v006 passed HQ's focused Windows check (8.28pt, 0 over); Defect 002 (historical UP-020 rebuild drift) corrected on PR #48 | HQ; Production | HQ verification of PR #48, then the complete Windows render; items 1, 3, 5, 6 |
+| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6); rev 9: ten-page proof of all pages with accepted art (`proof-art20261214`, Windows steps 05c, 09c, 13b); rev 10: first Windows run passed steps 00-05 and stopped at Front Page v005 (AROUND THE BLOCK overflow); Front Page v006 correction (PR #47) with focused step 05a1; both proofs place v006; rev 11: v006 passed HQ's focused Windows check (8.28pt, 0 over); Defect 002 (historical UP-020 rebuild drift) corrected on PR #48; rev 12: HQ made PR #48 the controlling checkpoint (`63baf65`); runner checks the exact commit and, in step 14, that the final proof's Page 1 is v006 and no committed HTML changed | HQ; Production | Complete Windows render of PR #48 at `63baf65` (Nick's workstation); HQ review of the ten-page proof; items 1, 3, 5, 6 |
 | 12 | Actual-size print proof and press treatment | OPEN | none | Nick (print); HQ | Item 11; B2 provisional |
 | 13 | Production master, archival manifest, publication authorization | OPEN | none | Production; HQ (authorization) | Items 1 to 12 |
 
@@ -73,7 +76,7 @@ Checksums recomputed 2026-12-13 (`sha256sum -c` of every Art Desk `SHA256SUMS.tx
 | AD-P06-01 Wrapped for the Walk Home | 6 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002; checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; deli scale recognizable at printed size |
 | AD-P07-01 In Defense of the Bulletin Board | 7 | PASSED `03ead0d` | ACCEPTED art-only, HQ Acceptance 002; checksum verified; `approval.json` written | PREPARED: versioned candidate | Render proof; protect ink #171812; readability and cork texture at actual size |
 | AD-P09-01 The Seagullotine (canon correction) | 9 | v001 package (2026-12-14): assembled `source_raster.png` `dfc9ad16…8e71` + four final patches; reassembled here with the PR #42 patch kit from the unchanged original: byte-identical, 98,372 authorized px, 0 of 1,474,492 protected px changed | ACCEPTED art-only, HQ Acceptance 005 (original date UNVERIFIED; relayed and recorded 2026-12-14); `approval.json` written | PREPARED: Page 9 candidate (PR #46), Seagullotine panel only | Render proof; at actual size: R1 lettering contrast, cumulative texture, patch boundaries |
-| AD-P10-01 Portland Harbor No. 002 | 10 | v001 PASSED intake (PR #45 `203cf70`), art `07321b51…b244`, byte-identical to the 2026-12-14 package | ACCEPTED art-only, HQ Acceptance 004 (original date UNVERIFIED; relayed and recorded 2026-12-14); `approval.json` written; seven deviations accepted | PREPARED: Page 10 candidate (PR #46): cap in the collector frame, alpha kept, tab unchanged; Collector's File r4 (`bad98c59…`, from PR #45, byte-identical) as `page10.r4.json`, r2 kept | Render proof; PDF transparency, text fit, actual-size appearance; HQ to confirm the feature box title "COLLECTOR'S DESK" |
+| AD-P10-01 Portland Harbor No. 002 | 10 | v001 PASSED intake (PR #45 `203cf70`), art `07321b51…b244`, byte-identical to the 2026-12-14 package | ACCEPTED art-only, HQ Acceptance 004 (original date UNVERIFIED; relayed and recorded 2026-12-14); `approval.json` written; seven deviations accepted | PREPARED: Page 10 candidate (PR #46): cap in the collector frame, alpha kept, tab unchanged; Collector's File r4 (`bad98c59…`, from PR #45, byte-identical) as `page10.r4.json`, r2 kept | Render proof; PDF transparency, text fit, actual-size appearance; feature box title "COLLECTOR'S DESK" confirmed by HQ 2026-12-15 (rev 12) |
 | Pages 4, 8 | 4, 8 | no commissions | | | none |
 
 Art count (rev 9): 8 of 8 commissions art-approved (P01, P02, P03, P05, P06, P07, P09, P10). Revision 8 count was 6 of
@@ -313,7 +316,28 @@ Report: `sprint-2026-12-13/WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md`.
 - Next: HQ verifies PR #48, then the complete Windows rendering and validation sequence in a fresh clone of PR #48.
   The complete newspaper is not accepted. Physical Prototype 001 not started.
 
+## Revision 12: Windows Proof Continuation (2026-12-15)
+
+Directives kept verbatim on PR #48 (`sprint-2026-12-13/directives/HQ_ISSUE_001_WINDOWS_PROOF_AUTHORIZATION_2026-12-15.md`,
+`HQ_WINDOWS_PROOF_CONTINUATION_2026-12-15.md`).
+
+- HQ's earlier note (22:49Z) named PR #46 `0f12444` as the render target; HQ's Windows Proof Continuation (22:59Z)
+  superseded it: draft PR #48 is the controlling production checkpoint.
+- Page 10 feature-box title "COLLECTOR'S DESK" confirmed by HQ. The candidate already prints it; no copy change.
+  Collector's File r4 and its artwork preserved.
+- Windows package updated on PR #48; documentation, runner and a read-only check moved the commit from `ec904bc` to
+  **`63baf651f65ecd8c398c5b541a6cd07348f5b66e`, the controlling checkpoint**. Checkout is by that exact commit in a new clone (`C:\up-pr48`); the runner's
+  `-ExpectCommit` stops at any other commit; new step 14 (`tools/check_windows_run_integrity.py`) confirms that the
+  final ten-page proof's Page 1 is Front Page v006, that no tracked HTML changed and that the four 2026-12-13 UP-020
+  candidates match their recorded SHA-256. Package `Issue001_windows_render_package_63baf65.zip`, SHA-256
+  `1b49ac4f58ff955b273e7702198b885b57d546aed6193495dd7d72aa7eb7412e`.
+- Validation (no browser): sprint source checks PASS; validators pass; pytest 98 passed, 1 failed (Chromium,
+  environment-dependent). No art, copy, thresholds or recorded checksums changed; both earlier Windows runs' evidence
+  preserved.
+- Next: the complete Windows render of PR #48 at `63baf65` on Nick's workstation. The complete newspaper is not accepted.
+  Physical Prototype 001 not started.
+
 ## Preserved
 
-Revisions 1 to 10 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
+Revisions 1 to 11 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
 Front Page v001-v003 and puzzle geometry are untouched. No Figma work.
