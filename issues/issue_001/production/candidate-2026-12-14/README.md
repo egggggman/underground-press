@@ -118,3 +118,21 @@ every r4 block is printed verbatim; "ARTWORK PENDING" is gone.
 
 Renders, `art20261214_pixels` and the ten-page proof `tools/build_sprint_proof.py proof-art20261214` run on the Windows
 workstation (`../sprint-2026-12-13/windows-render/`, steps 05c, 09c, 13b).
+
+## Front Page v006 correction (2026-12-15, HQ Front Page v006 Correction Authorization)
+
+The Windows run at `0f12444` stopped at step 05a: Front Page v005 overflowed AROUND THE BLOCK at the 8pt floor
+(fill 1.02), because Decision 21's "staffed" adds one line (Windows Proof Defect 001;
+`../sprint-2026-12-13/FRONT_PAGE_V006_CORRECTION_2026-12-15.md`). HQ authorized Front Page v006, and it replaces v005 as
+the candidate's Page 1:
+
+| Page | Source of the candidate | HTML sha256 (fonts embedded) |
+|---|---|---|
+| 1 | `page-1-portland/v006/` from `templates/newspaper-pages/press_page1_v006.py` (v005 + one scoped CSS rule) | `66d3d7fe9bf20cf915a82e2dc80ed2048c6b9a8b673901aa2aa3eb5ced796d3f` |
+
+The rule is `.box[data-name='AROUND THE BLOCK'] .bd .it:last-child{margin-bottom:0}`. The v006 HTML is byte-for-byte the
+v005 HTML with that rule added before `</style>` and the version in `<title>`; every word, the 8pt minimum, the box
+geometry, fitting range, art, ads and banner are v005's. v001–v005 and the Golden Image are unchanged. Both ten-page
+proofs (`proof-hq20261214`, `proof-art20261214`) place v006. Checks: `validate_page1_candidate.py --v006`, sprint check
+`candidate_hq20261214` (`page_1_v006_rebuilds_identically`, `page_1_v006_is_v005_plus_scoped_rule_only`), and after the
+render `tools/check_page1_v006_fit.py` (13 zones, 0 overflowing, AROUND THE BLOCK at or above 8pt).

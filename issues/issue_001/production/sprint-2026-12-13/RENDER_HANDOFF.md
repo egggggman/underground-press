@@ -11,7 +11,30 @@ they run these same steps with the line-ending and console fixes Windows needs.
 Why it stopped here: this cloud computer refuses Playwright's browser download (`render_environment.json`,
 `RENDER_ENVIRONMENT.md`); HQ accepted that as an environmental blocker. Do not work around it here.
 
-## 0. Current target: production candidate 2026-12-14 with the art integration
+## 0. Current target: Front Page v006 correction (2026-12-15)
+
+The Windows run at `0f12444c9de11d8e2bb78c91928f15192e61df25` passed steps 00 to 05 and stopped at 05a: Front Page v005
+overflowed AROUND THE BLOCK at the 8pt floor (fill 1.02). Diagnosis: Decision 21's "staffed" adds one line at the
+floor (`FRONT_PAGE_V006_CORRECTION_2026-12-15.md`). HQ authorized Front Page v006: v005 plus one scoped rule,
+`.box[data-name='AROUND THE BLOCK'] .bd .it:last-child{margin-bottom:0}`. It is a separate versioned change on branch
+`issue-001/front-page-v006-2026-12-15` (stacked on the art-integration branch). Check out the commit that adds
+`FRONT_PAGE_V006_CORRECTION_2026-12-15.md` or later, in a fresh clone; keep the failed run's clone and logs.
+
+```
+# 3.3a (replaces press_page1_v005.py)
+python3 templates/newspaper-pages/press_page1_v006.py                    # Front Page v006 HTML/PNG/PDF
+python3 tools/check_page1_v006_fit.py [--v005-fit <failed v005 fit.json>]   # 13 zones, 0 over, AROUND THE BLOCK >= 8pt
+# 3.5a (replaces --v005)
+python3 tools/validate_page1_candidate.py --v006
+```
+
+Expected: `page-1-portland/v006/issue_001_page_1_portland_candidate_v006.{png,pdf,preview.jpg,fit.json}` (tracked).
+Both ten-page proofs (`proof-hq20261214`, `proof-art20261214`) now place Front Page v006. Pass (HQ Windows acceptance
+criteria): 13 fitted zones; zero overflowing zones; AROUND THE BLOCK at or above 8pt; `--v006` passes (approved wording
+unchanged, v006 is v005 plus the rule only); protected art and ads unchanged (`protected`, `bindings` sprint checks);
+with `--v005-fit`, every other zone fitted as in v005; then every later step as in sections 0b and 0a.
+
+## 0b. Art integration (production candidate 2026-12-14; its Front Page is now v006)
 
 HQ's Artwork Handoff Recovered relay (2026-12-14T23:08Z) supplied the Page 9 and Page 10 art and Acceptances 004
 and 005. They are integrated as a separate versioned change on branch `issue-001/art-integration-2026-12-14`
@@ -47,18 +70,18 @@ README or later: `git log -1 --format=%H -- issues/issue_001/production/candidat
 
 ```
 # 3.3a Candidate 2026-12-14 (after 3.3)
-python3 templates/newspaper-pages/press_page1_v005.py                    # Front Page v005 HTML/PNG/PDF
+python3 templates/newspaper-pages/press_page1_v006.py                    # Front Page v006 (v005 superseded, see section 0)
 python3 templates/newspaper-pages/build_candidate_hq20261214.py          # Pages 2, 3, 5, 6, 7, 10
 # 3.4a (after 3.4; 3.4 re-renders Page 8 from its Decision 23 HTML)
 python3 templates/puzzle-dojo/original-v1/build_pack.py --out issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14
 # 3.5a (after 3.5)
-python3 tools/validate_page1_candidate.py --v005
+python3 tools/validate_page1_candidate.py --v006
 python3 tools/validate_pages_5_10_content.py --candidate
 # 3.6a (after 3.6)
 python3 tools/build_sprint_proof.py proof-hq20261214
 ```
 
-Expected: `page-1-portland/v005/issue_001_page_1_portland_candidate_v005.{png,pdf,preview.jpg,fit.json}` (tracked);
+Expected: `page-1-portland/v006/issue_001_page_1_portland_candidate_v006.{png,pdf,preview.jpg,fit.json}` (tracked);
 `candidate-2026-12-14/pages/_generated/*.{png,pdf}` (not tracked) and `candidate-2026-12-14/pages/*.{fit.json,preview.jpg}`
 (tracked); `puzzle-dojo/playtest-v2-2026-12-14/{PLAYTEST_PACK,ANSWER_KEYS}.pdf` (tracked);
 `candidate-2026-12-14/proof/_generated/issue_001_ten_page_proof_candidate_2026_12_14.pdf` (not tracked) with its contact

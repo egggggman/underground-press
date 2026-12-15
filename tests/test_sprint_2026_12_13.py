@@ -134,3 +134,45 @@ def test_acceptance_004_005_records_are_single_and_undated():
         a = json.loads(recs[0].read_text())
         assert a["sha256"] == h and a["approved_on"] == "UNVERIFIED" and a["scope"] == "art-only"
         assert not any(a.get(k) for k in ("print_approved", "publication_approved", "press_treatment_approved"))
+
+
+# Front Page v006 correction (HQ Front Page v006 Correction Authorization, 2026-12-15)
+import subprocess
+
+V6_FIT = ROOT / "issues/issue_001/production/page-1-portland/v006/issue_001_page_1_portland_candidate_v006.fit.json"
+
+
+def test_front_page_v006_is_v005_plus_the_scoped_rule_only():
+    ok, rows = S.check_candidate_hq20261214()
+    assert ok, rows
+    assert rows["page_1_v005_rebuilds_identically"] and rows["page_1_v006_rebuilds_identically"]
+    assert rows["page_1_v006_is_v005_plus_scoped_rule_only"]
+    r = subprocess.run([sys.executable, str(ROOT / "tools/validate_page1_candidate.py"), "--v006"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    sys.path.insert(0, str(ROOT / "templates/newspaper-pages"))
+    import press_page1_v006 as P6
+    assert P6.RULE == ".box[data-name='AROUND THE BLOCK'] .bd .it:last-child{margin-bottom:0}"
+
+
+def _fit(path, atb_size=8.2, atb_over=False, extra=None):
+    zones = [{"t": f"Z{i}", "size": 11, "fill": 1, "over": False} for i in range(12)]
+    zones.insert(9, {"t": "AROUND THE BLOCK", "size": atb_size, "fill": 1.02 if atb_over else 1, "over": atb_over})
+    if extra:
+        zones[0] = extra
+    path.write_text(json.dumps({"fit": zones}))
+    return path
+
+
+def test_v006_fit_check_applies_the_windows_acceptance_criteria(tmp_path, monkeypatch):
+    import check_page1_v006_fit as F
+    monkeypatch.setattr(F, "FIT", _fit(tmp_path / "v006.json"))
+    old = _fit(tmp_path / "v005.json", atb_size=8, atb_over=True)
+    assert F.main([]) == 0
+    assert F.main(["--v005-fit", str(old)]) == 0
+    monkeypatch.setattr(F, "FIT", _fit(tmp_path / "over.json", atb_size=8, atb_over=True))
+    assert F.main([]) == 1
+    monkeypatch.setattr(F, "FIT", _fit(tmp_path / "moved.json", extra={"t": "Z0", "size": 10.5, "fill": 1, "over": False}))
+    assert F.main(["--v005-fit", str(old)]) == 1
+    if not V6_FIT.exists():
+        monkeypatch.setattr(F, "FIT", V6_FIT)
+        assert F.main([]) == 1   # not rendered yet: the focused check refuses to pass

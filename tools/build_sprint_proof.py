@@ -129,8 +129,10 @@ def pages_hq20261214():
     c = lambda stem: g / f"{stem}_candidate_hq20261214.png"
     acc = lambda a: f"CANDIDATE 2026-12-14: {a} art accepted; HQ copy decisions applied; page not visually accepted"
     return [
-        (1, "Front Page", PROD / "page-1-portland/v005/issue_001_page_1_portland_candidate_v005.png",
-         "CANDIDATE v005 (HQ Decisions 14, 16, 21) - REVIEW ONLY; Golden Image remains the locked Page One", "amber"),
+        # Front Page v006 = v005 (HQ Decisions 14, 16, 21) + the HQ-authorized AROUND THE BLOCK spacing rule (2026-12-15);
+        # v005 overflowed on the Windows run at 0f12444 and is kept, unrendered here, as the superseded candidate.
+        (1, "Front Page", PROD / "page-1-portland/v006/issue_001_page_1_portland_candidate_v006.png",
+         "CANDIDATE v006 (HQ Decisions 14, 16, 21; AROUND THE BLOCK spacing fix) - REVIEW ONLY; Golden Image remains the locked Page One", "amber"),
         (2, "City Beat", c("issue_001_page_2_city_beat"), "CANDIDATE 2026-12-14: HQ Decisions 17, 18, 20, 21 applied", "amber"),
         (3, "Crime & Neighborhood Watch", c("issue_001_page_3_neighborhood_watch"), acc("AD-P03-01 v003"), "amber"),
         (4, "Editorial & Opinion", PROD / "page-4/issue_001_page_4_editorial_opinion.png", "CURRENT PRODUCTION PAGE", "plain"),

@@ -11,7 +11,8 @@ Review proofs only: not visual, print or publication approval.
 [CmdletBinding()]
 param(
     [string]$Python = ".venv\Scripts\python.exe",   # the project venv made in setup
-    [switch]$SkipPreflight                          # only to re-run after a fixed failure; the preflight must pass once
+    [switch]$SkipPreflight,                         # only to re-run after a fixed failure; the preflight must pass once
+    [string]$V005Fit = ""                           # optional: fit.json of the failed Windows v005 run, to check v006 changed no neighbouring zone
 )
 
 Set-StrictMode -Version Latest
@@ -68,8 +69,12 @@ Invoke-Step "04_v004_evidence"   @("tools\lf_run.py", "tools\build_sprint_proof.
 # 3.3 Pages 03, 05, 06, 07 art-integration candidates plus fresh authoritative baselines
 Invoke-Step "05_art_pages"       @("tools\lf_run.py", "templates\newspaper-pages\press_pages_art_up020.py", "--with-baseline")
 
-# 3.3a Candidate 2026-12-14 (HQ Decisions 13-23): Front Page v005 and Pages 2, 3, 5, 6, 7, 10
-Invoke-Step "05a_page1_v005"     @("tools\lf_run.py", "templates\newspaper-pages\press_page1_v005.py")
+# 3.3a Candidate 2026-12-14 (HQ Decisions 13-23): Front Page and Pages 2, 3, 5, 6, 7, 10
+# Front Page v006 (HQ Front Page v006 Correction Authorization, 2026-12-15) replaces v005, which overflowed AROUND THE
+# BLOCK on the Windows run at 0f12444 (Windows Proof Defect 001). v005 stays in the repository and is not rendered.
+Invoke-Step "05a_page1_v006"     @("tools\lf_run.py", "templates\newspaper-pages\press_page1_v006.py")
+$FitArgs = @("tools\check_page1_v006_fit.py"); if ($V005Fit) { $FitArgs += @("--v005-fit", (Resolve-Path $V005Fit).Path) }
+Invoke-Step "05a1_page1_v006_fit" $FitArgs   # focused v006 acceptance: 13 zones, 0 over, AROUND THE BLOCK >= 8pt
 Invoke-Step "05b_candidate_pages" @("tools\lf_run.py", "templates\newspaper-pages\build_candidate_hq20261214.py")
 # 3.3b Art integration 2026-12-14 (Acceptances 005 and 004, Collector's File r4): Pages 9 and 10
 Invoke-Step "05c_art_pages_9_10" @("tools\lf_run.py", "templates\newspaper-pages\build_candidate_art20261214.py")
@@ -83,7 +88,7 @@ Invoke-Step "07a_playtest_v2"    @("tools\lf_run.py", "templates\puzzle-dojo\ori
 # 3.5 Checks
 Invoke-Step "08_sprint_checks"   @("tools\lf_run.py", "tools\sprint_2026_12_13_checks.py", "--json", "$Sprint\validation.json")
 Invoke-Step "09_page1_guard"     @("tools\validate_page1_candidate.py", "--v003")
-Invoke-Step "09a_page1_v005"     @("tools\validate_page1_candidate.py", "--v005")
+Invoke-Step "09a_page1_v006"     @("tools\validate_page1_candidate.py", "--v006")
 Invoke-Step "09b_candidate_copy" @("tools\validate_pages_5_10_content.py", "--candidate")
 Invoke-Step "09c_candidate_art_copy" @("tools\validate_pages_5_10_content.py", "--candidate-art")
 Invoke-Step "10_validate_repo"   @("tools\validate_repo.py")
@@ -98,7 +103,7 @@ Invoke-Step "13b_proof_art_2026_12_14" @("tools\lf_run.py", "tools\build_sprint_
 # Checksums of every output, and what changed in git
 $Outputs = @(
   "issues\issue_001\production\page-1-portland\v004",
-  "issues\issue_001\production\page-1-portland\v005",
+  "issues\issue_001\production\page-1-portland\v006",
   "issues\issue_001\production\candidate-2026-12-14",
   "issues\issue_001\production\puzzle-dojo\playtest-v2-2026-12-14",
   "$Sprint\front-page-v004",
