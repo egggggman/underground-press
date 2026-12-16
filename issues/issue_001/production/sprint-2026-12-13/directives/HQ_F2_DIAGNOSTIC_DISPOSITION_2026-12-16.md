@@ -1,5 +1,5 @@
 <!-- Verbatim HQ directive as pasted by Nick in the project chat, 2026-12-16 23:18Z, with Issue001_F2_diagnostic_evidence.zip
-     (sha256 a328b2e6a83f48146814e2062cbe46eace944c3f1c275aba65ec9c3e339f5f80, unzipped unchanged in evidence/f2_dedfb71_windows/). -->
+     (sha256 a328b2e6a83f48146814e2062cbe46eace944c3f1c275aba65ec9c3e339f5f80, unzipped unchanged; now at issues/issue_001/windows-evidence/f2_dedfb71_red/). -->
 # HQ — Issue 001: F2 Diagnostic Disposition
 
 **Controlling checkpoint:** `dedfb71e6954be06c86d35e74d0c954078761c52`

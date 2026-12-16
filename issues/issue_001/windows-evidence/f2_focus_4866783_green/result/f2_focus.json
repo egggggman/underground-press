@@ -1,0 +1,522 @@
+{
+ "environment": {
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "utf8_mode": 1,
+  "head": "dedfb71e6954be06c86d35e74d0c954078761c52",
+  "tesseract": "tesseract v5.5.3.20260724",
+  "final_png_sha256": "cf7a942f7d9859a555fa252d13f1522c77089ee3c0db962811a503cf517b79bf",
+  "facts_sha256": "3f1e71f1b86a992a7f3817c97ba294fb9d49d4e6f7119a7f6756105c047b6c70",
+  "proposed_validator_sha256": "8a9c1d5edfae73bbcd07e1771bb02040fb074bc57626c47afcf9141cf77066f1",
+  "same_raster_as_diagnostic_evidence": true
+ },
+ "tags": [
+  {
+   "text": "THE UNDERGROUND CROSSWORD",
+   "box_pt": [
+    282.01,
+    92.5,
+    130.73,
+    13.5
+   ],
+   "current": [
+    {
+     "crop": 0,
+     "read": "HE UNDERGROUND CROSSWORD",
+     "read_normalised": "HEUNDER6R0UNDCR055W0RD",
+     "ratio": 0.9778,
+     "passes_0_9": true
+    },
+    {
+     "crop": 1,
+     "read": "HE UNDERGROUND CROSSWORD",
+     "read_normalised": "HEUNDER6R0UNDCR055W0RD",
+     "ratio": 0.9778,
+     "passes_0_9": true
+    },
+    {
+     "crop": 2,
+     "read": "HE UNDERGROUND CROSSWORD",
+     "read_normalised": "HEUNDER6R0UNDCR055W0RD",
+     "ratio": 0.9778,
+     "passes_0_9": true
+    },
+    {
+     "crop": 3,
+     "read": "HE UNDERGROUND CROSSWORD",
+     "read_normalised": "HEUNDER6R0UNDCR055W0RD",
+     "ratio": 0.9778,
+     "passes_0_9": true
+    },
+    {
+     "crop": 4,
+     "read": "HE UNDERGROUND CROSSWORD",
+     "read_normalised": "HEUNDER6R0UNDCR055W0RD",
+     "ratio": 0.9778,
+     "passes_0_9": true
+    },
+    {
+     "crop": 5,
+     "read": "HE UNDERGROUND CROSSWORD",
+     "read_normalised": "HEUNDER6R0UNDCR055W0RD",
+     "ratio": 0.9778,
+     "passes_0_9": true
+    }
+   ],
+   "proposed": [
+    {
+     "crop": 0,
+     "read": "THE UNDERGROUND CROSSWORD",
+     "read_normalised": "THEUNDER6R0UNDCR055W0RD",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 1,
+     "read": "THE UNDERGROUND CROSSWORD",
+     "read_normalised": "THEUNDER6R0UNDCR055W0RD",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 2,
+     "read": "THE UNDERGROUND CROSSWORD",
+     "read_normalised": "THEUNDER6R0UNDCR055W0RD",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 3,
+     "read": "THE UNDERGROUND CROSSWORD.",
+     "read_normalised": "THEUNDER6R0UNDCR055W0RD",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 4,
+     "read": "THE UNDERGROUND CROSSWORD",
+     "read_normalised": "THEUNDER6R0UNDCR055W0RD",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 5,
+     "read": "THE UNDERGROUND CROSSWORD",
+     "read_normalised": "THEUNDER6R0UNDCR055W0RD",
+     "ratio": 1.0,
+     "passes_0_9": true
+    }
+   ],
+   "current_best": 0.9778,
+   "current_f2_passes": true,
+   "proposed_best": 1.0,
+   "proposed_f2_passes": true
+  },
+  {
+   "text": "ACROSS \u00b7 DOWN",
+   "box_pt": [
+    688.56,
+    92.5,
+    64.18,
+    13.5
+   ],
+   "current": [
+    {
+     "crop": 0,
+     "read": "ACROSS - DOWN,",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 1,
+     "read": "ACROSS - DOWN",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 2,
+     "read": "ACROSS DOWN,",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 3,
+     "read": "ACROSS DOWN",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 4,
+     "read": "ACROSS oa OWN",
+     "read_normalised": "ACR0550A0WN",
+     "ratio": 0.8571,
+     "passes_0_9": false
+    },
+    {
+     "crop": 5,
+     "read": "ACROSS - DOWN",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    }
+   ],
+   "proposed": [
+    {
+     "crop": 0,
+     "read": "ACROSS - DOWN.",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 1,
+     "read": "ACROSS - DOWN",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 2,
+     "read": "ACROSS - DOWN",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 3,
+     "read": "ACROSS - DOWN.",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 4,
+     "read": "ACROSS - DOWN",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 5,
+     "read": "ACROSS - DOWN",
+     "read_normalised": "ACR055D0WN",
+     "ratio": 1.0,
+     "passes_0_9": true
+    }
+   ],
+   "current_best": 1.0,
+   "current_f2_passes": true,
+   "proposed_best": 1.0,
+   "proposed_f2_passes": true
+  },
+  {
+   "text": "ONE SOLUTION \u00b7 NO GUESSING",
+   "box_pt": [
+    630.63,
+    352.49,
+    122.11,
+    13.5
+   ],
+   "current": [
+    {
+     "crop": 0,
+     "read": "ANE SOLUTION NO CUES SING.",
+     "read_normalised": "ANE501UT10NN0CUE551N6",
+     "ratio": 0.9048,
+     "passes_0_9": true
+    },
+    {
+     "crop": 1,
+     "read": "QE SOLUTION NO GUESSING.",
+     "read_normalised": "QE501UT10NN06UE551N6",
+     "ratio": 0.9268,
+     "passes_0_9": true
+    },
+    {
+     "crop": 2,
+     "read": "ONT ON NO GUESSING.",
+     "read_normalised": "0NT0NN06UE551N6",
+     "ratio": 0.8333,
+     "passes_0_9": false
+    },
+    {
+     "crop": 3,
+     "read": "ANE SOLUTION NO GUESSING.",
+     "read_normalised": "ANE501UT10NN06UE551N6",
+     "ratio": 0.9524,
+     "passes_0_9": true
+    },
+    {
+     "crop": 4,
+     "read": "NE SOLUTION A NO GUESSING,",
+     "read_normalised": "NE501UT10NAN06UE551N6",
+     "ratio": 0.9524,
+     "passes_0_9": true
+    },
+    {
+     "crop": 5,
+     "read": "DNS SOLUTION NO GUESSING.",
+     "read_normalised": "DN5501UT10NN06UE551N6",
+     "ratio": 0.9048,
+     "passes_0_9": true
+    }
+   ],
+   "proposed": [
+    {
+     "crop": 0,
+     "read": "ONE SOLUTION - NO GUESSING.",
+     "read_normalised": "0NE501UT10NN06UE551N6",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 1,
+     "read": "ONE SOLUTION - NO GUESSING.",
+     "read_normalised": "0NE501UT10NN06UE551N6",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 2,
+     "read": "ONE SOLUTION - NO GUESSING",
+     "read_normalised": "0NE501UT10NN06UE551N6",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 3,
+     "read": "ONE SOLUTION - NO GUESSING",
+     "read_normalised": "0NE501UT10NN06UE551N6",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 4,
+     "read": "ONE SOLUTION - NO GUESSING.",
+     "read_normalised": "0NE501UT10NN06UE551N6",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 5,
+     "read": "ONE SOLUTION - NO GUESSING.",
+     "read_normalised": "0NE501UT10NN06UE551N6",
+     "ratio": 1.0,
+     "passes_0_9": true
+    }
+   ],
+   "current_best": 0.9524,
+   "current_f2_passes": true,
+   "proposed_best": 1.0,
+   "proposed_f2_passes": true
+  },
+  {
+   "text": "16 WORDS \u00b7 1 SECRET",
+   "box_pt": [
+    322.59,
+    634.49,
+    90.15,
+    13.5
+   ],
+   "current": [
+    {
+     "crop": 0,
+     "read": "SWORDS SECRET",
+     "read_normalised": "5W0RD55ECRET",
+     "ratio": 0.8462,
+     "passes_0_9": false
+    },
+    {
+     "crop": 1,
+     "read": "AS WORDS SECRET",
+     "read_normalised": "A5W0RD55ECRET",
+     "ratio": 0.8148,
+     "passes_0_9": false
+    },
+    {
+     "crop": 2,
+     "read": "bb WORDS SECRET",
+     "read_normalised": "BBW0RD55ECRET",
+     "ratio": 0.8148,
+     "passes_0_9": false
+    },
+    {
+     "crop": 3,
+     "read": "Ab WORDS SECRET",
+     "read_normalised": "ABW0RD55ECRET",
+     "ratio": 0.8148,
+     "passes_0_9": false
+    },
+    {
+     "crop": 4,
+     "read": "oS WORDS SECRET",
+     "read_normalised": "05W0RD55ECRET",
+     "ratio": 0.8148,
+     "passes_0_9": false
+    },
+    {
+     "crop": 5,
+     "read": "SWORDS SECRET",
+     "read_normalised": "5W0RD55ECRET",
+     "ratio": 0.8462,
+     "passes_0_9": false
+    }
+   ],
+   "proposed": [
+    {
+     "crop": 0,
+     "read": "16 WORDS - 1 SECRET",
+     "read_normalised": "16W0RD515ECRET",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 1,
+     "read": "16 WORDS - 1 SECRET",
+     "read_normalised": "16W0RD515ECRET",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 2,
+     "read": "16 WORDS - 1 SECRET",
+     "read_normalised": "16W0RD515ECRET",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 3,
+     "read": "16 WORDS - 1 SEGRET",
+     "read_normalised": "16W0RD515E6RET",
+     "ratio": 0.9286,
+     "passes_0_9": true
+    },
+    {
+     "crop": 4,
+     "read": "16 WORDS - 1 SECRET",
+     "read_normalised": "16W0RD515ECRET",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 5,
+     "read": "16 WORDS - 1 SEGRET",
+     "read_normalised": "16W0RD515E6RET",
+     "ratio": 0.9286,
+     "passes_0_9": true
+    }
+   ],
+   "current_best": 0.8462,
+   "current_f2_passes": false,
+   "proposed_best": 1.0,
+   "proposed_f2_passes": true
+  },
+  {
+   "text": "CAESAR \u00b7 SHIFT 3",
+   "box_pt": [
+    680.07,
+    634.49,
+    72.67,
+    13.5
+   ],
+   "current": [
+    {
+     "crop": 0,
+     "read": "CAESAR SHIFTS",
+     "read_normalised": "CAE5AR5H1FT5",
+     "ratio": 0.9167,
+     "passes_0_9": true
+    },
+    {
+     "crop": 1,
+     "read": "PARSER SHIFTS",
+     "read_normalised": "PAR5ER5H1FT5",
+     "ratio": 0.6667,
+     "passes_0_9": false
+    },
+    {
+     "crop": 2,
+     "read": "CAESAR SLES.",
+     "read_normalised": "CAE5AR51E5",
+     "ratio": 0.7273,
+     "passes_0_9": false
+    },
+    {
+     "crop": 3,
+     "read": "CAESAR SHIFTS.",
+     "read_normalised": "CAE5AR5H1FT5",
+     "ratio": 0.9167,
+     "passes_0_9": true
+    },
+    {
+     "crop": 4,
+     "read": "CAESAR SETS.",
+     "read_normalised": "CAE5AR5ET5",
+     "ratio": 0.7273,
+     "passes_0_9": false
+    },
+    {
+     "crop": 5,
+     "read": "bARS AR SHIT.",
+     "read_normalised": "BAR5AR5H1T",
+     "ratio": 0.7273,
+     "passes_0_9": false
+    }
+   ],
+   "proposed": [
+    {
+     "crop": 0,
+     "read": "CAESAR - SHIFT.3",
+     "read_normalised": "CAE5AR5H1FT3",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 1,
+     "read": "CAESAR - SHIFT.3",
+     "read_normalised": "CAE5AR5H1FT3",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 2,
+     "read": "CAESAR - SHIFT.3",
+     "read_normalised": "CAE5AR5H1FT3",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 3,
+     "read": "CAESAR - SHIFT.3",
+     "read_normalised": "CAE5AR5H1FT3",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 4,
+     "read": "CAESAR - SHIFT 3",
+     "read_normalised": "CAE5AR5H1FT3",
+     "ratio": 1.0,
+     "passes_0_9": true
+    },
+    {
+     "crop": 5,
+     "read": "CAESAR - SHIFT.3",
+     "read_normalised": "CAE5AR5H1FT3",
+     "ratio": 1.0,
+     "passes_0_9": true
+    }
+   ],
+   "current_best": 0.9167,
+   "current_f2_passes": true,
+   "proposed_best": 1.0,
+   "proposed_f2_passes": true
+  }
+ ],
+ "git_status_unchanged": true,
+ "current_pass": 4,
+ "proposed_pass": 5
+}

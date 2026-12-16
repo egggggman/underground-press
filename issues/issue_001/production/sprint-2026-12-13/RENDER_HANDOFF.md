@@ -22,6 +22,16 @@ feature-box title (`directives/HQ_ISSUE_001_WINDOWS_PROOF_AUTHORIZATION_2026-12-
 it. A new step 14 (`tools/check_windows_run_integrity.py`, reads only) shows that the final ten-page proof's Page 1 is
 Front Page v006 and that no committed HTML changed, including the four 2026-12-13 UP-020 candidates.
 
+## 0g. F2 correction accepted; render in `C:\up-pr48c` (HQ, 2026-12-16)
+
+The run at `dedfb71` (`C:\up-pr48b`, kept as evidence with both F2 probes) passed steps 00 to 10 and stopped at step 11
+on the F2 header-tag OCR check (37/38). HQ accepted the label-interior correction after the focused Windows probe went
+5/5 (`directives/HQ_F2_CORRECTION_ACCEPTANCE_2026-12-16.md`). The RED and GREEN Windows evidence is in
+`issues/issue_001/windows-evidence/`, outside the production tree: at `4866783` the RED probe text sat under
+`production/` and its OCR edit lists (nested Python lists, which open with two square brackets) would have failed step 10's placeholder rule. The files
+and `tools/validate_repo.py` are unchanged; only the folder moved (`tests/test_windows_evidence_gate.py`). Render the
+controlling checkpoint HQ names in a new clone, `C:\up-pr48c`, as `windows-render/RENDER_WINDOWS.md` section 3 says.
+
 ## 0f. Fail-closed Windows gate (HQ methodology acceptance, 2026-12-16)
 
 HQ accepted the Defect 003 and 004 approach and asked that a missing comparison input can never give an accepted run

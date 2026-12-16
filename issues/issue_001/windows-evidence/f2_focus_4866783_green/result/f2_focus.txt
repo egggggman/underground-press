@@ -1,0 +1,40 @@
+head dedfb71e6954be06c86d35e74d0c954078761c52 (expected dedfb71e6954be06c86d35e74d0c954078761c52: yes)
+same raster as the diagnostic evidence: yes
+tesseract: tesseract v5.5.3.20260724
+git status unchanged by the probe: yes
+'THE UNDERGROUND CROSSWORD': current PASS 0.978 | proposed PASS 1.000
+   crop0  current 0.978 'HE UNDERGROUND CROSSWORD'  |  proposed 1.000 'THE UNDERGROUND CROSSWORD'
+   crop1  current 0.978 'HE UNDERGROUND CROSSWORD'  |  proposed 1.000 'THE UNDERGROUND CROSSWORD'
+   crop2  current 0.978 'HE UNDERGROUND CROSSWORD'  |  proposed 1.000 'THE UNDERGROUND CROSSWORD'
+   crop3  current 0.978 'HE UNDERGROUND CROSSWORD'  |  proposed 1.000 'THE UNDERGROUND CROSSWORD.'
+   crop4  current 0.978 'HE UNDERGROUND CROSSWORD'  |  proposed 1.000 'THE UNDERGROUND CROSSWORD'
+   crop5  current 0.978 'HE UNDERGROUND CROSSWORD'  |  proposed 1.000 'THE UNDERGROUND CROSSWORD'
+'ACROSS \xb7 DOWN': current PASS 1.000 | proposed PASS 1.000
+   crop0  current 1.000 'ACROSS - DOWN,'  |  proposed 1.000 'ACROSS - DOWN.'
+   crop1  current 1.000 'ACROSS - DOWN'  |  proposed 1.000 'ACROSS - DOWN'
+   crop2  current 1.000 'ACROSS DOWN,'  |  proposed 1.000 'ACROSS - DOWN'
+   crop3  current 1.000 'ACROSS DOWN'  |  proposed 1.000 'ACROSS - DOWN.'
+   crop4  current 0.857 'ACROSS oa OWN'  |  proposed 1.000 'ACROSS - DOWN'
+   crop5  current 1.000 'ACROSS - DOWN'  |  proposed 1.000 'ACROSS - DOWN'
+'ONE SOLUTION \xb7 NO GUESSING': current PASS 0.952 | proposed PASS 1.000
+   crop0  current 0.905 'ANE SOLUTION NO CUES SING.'  |  proposed 1.000 'ONE SOLUTION - NO GUESSING.'
+   crop1  current 0.927 'QE SOLUTION NO GUESSING.'  |  proposed 1.000 'ONE SOLUTION - NO GUESSING.'
+   crop2  current 0.833 'ONT ON NO GUESSING.'  |  proposed 1.000 'ONE SOLUTION - NO GUESSING'
+   crop3  current 0.952 'ANE SOLUTION NO GUESSING.'  |  proposed 1.000 'ONE SOLUTION - NO GUESSING'
+   crop4  current 0.952 'NE SOLUTION A NO GUESSING,'  |  proposed 1.000 'ONE SOLUTION - NO GUESSING.'
+   crop5  current 0.905 'DNS SOLUTION NO GUESSING.'  |  proposed 1.000 'ONE SOLUTION - NO GUESSING.'
+'16 WORDS \xb7 1 SECRET': current FAIL 0.846 | proposed PASS 1.000
+   crop0  current 0.846 'SWORDS SECRET'  |  proposed 1.000 '16 WORDS - 1 SECRET'
+   crop1  current 0.815 'AS WORDS SECRET'  |  proposed 1.000 '16 WORDS - 1 SECRET'
+   crop2  current 0.815 'bb WORDS SECRET'  |  proposed 1.000 '16 WORDS - 1 SECRET'
+   crop3  current 0.815 'Ab WORDS SECRET'  |  proposed 0.929 '16 WORDS - 1 SEGRET'
+   crop4  current 0.815 'oS WORDS SECRET'  |  proposed 1.000 '16 WORDS - 1 SECRET'
+   crop5  current 0.846 'SWORDS SECRET'  |  proposed 0.929 '16 WORDS - 1 SEGRET'
+'CAESAR \xb7 SHIFT 3': current PASS 0.917 | proposed PASS 1.000
+   crop0  current 0.917 'CAESAR SHIFTS'  |  proposed 1.000 'CAESAR - SHIFT.3'
+   crop1  current 0.667 'PARSER SHIFTS'  |  proposed 1.000 'CAESAR - SHIFT.3'
+   crop2  current 0.727 'CAESAR SLES.'  |  proposed 1.000 'CAESAR - SHIFT.3'
+   crop3  current 0.917 'CAESAR SHIFTS.'  |  proposed 1.000 'CAESAR - SHIFT.3'
+   crop4  current 0.727 'CAESAR SETS.'  |  proposed 1.000 'CAESAR - SHIFT 3'
+   crop5  current 0.727 'bARS AR SHIT.'  |  proposed 1.000 'CAESAR - SHIFT.3'
+RESULT: current F2 4/5, proposed F2 5/5 -> GREEN

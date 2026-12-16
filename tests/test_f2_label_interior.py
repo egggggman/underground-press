@@ -1,7 +1,7 @@
 """F2 label-interior OCR preprocessing (HQ Issue 001: F2 Diagnostic Disposition, 2026-12-16).
 
 The Windows run at dedfb71 failed F2 on "16 WORDS · 1 SECRET" (best 0.846 < 0.900).  These tests use the Windows
-evidence committed unchanged under evidence/f2_dedfb71_windows: they rebuild the exact OCR inputs Windows used, check
+evidence committed unchanged under issues/issue_001/windows-evidence/f2_dedfb71_red: they rebuild the exact OCR inputs Windows used, check
 that the new preprocessing paints only border/panel rows white and never touches lettering, and prove that the
 threshold, the confusable folds and the crop set are unchanged (no substitution, no relaxed score).
 """
@@ -13,7 +13,7 @@ import pytest
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-EV = ROOT / "issues/issue_001/production/sprint-2026-12-13/evidence/f2_dedfb71_windows"
+EV = ROOT / "issues/issue_001/windows-evidence/f2_dedfb71_red"
 DIAG = EV / "up-f2-diagnosis"
 SRC = ROOT / "tools/validate_puzzle_styled.py"
 

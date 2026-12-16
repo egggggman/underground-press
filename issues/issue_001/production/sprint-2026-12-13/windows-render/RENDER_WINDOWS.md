@@ -8,12 +8,13 @@ carries the production candidate 2026-12-14 with the art integration (HQ Decisio
 Collector's File r4 with the HQ-confirmed feature-box title "COLLECTOR'S DESK"), Front Page v006 and the historical
 UP-020 correction (`../../candidate-2026-12-14/README.md`, `../WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md`).
 A file cannot name the commit that adds it, so the exact 40-character commit comes from HQ's message or the closure
-register; section 3 checks it out by that commit, in a **new, separate clone** (`C:\up-pr48b`), and the runner stops if
+register; section 3 checks it out by that commit, in a **new, separate clone** (`C:\up-pr48c`), and the runner stops if
 `HEAD` is any other commit. Keep both earlier Windows runs untouched as evidence: the clone and `run-<time>` folder of
 the failed run at `0f12444` (Defects 001 and 002), and the focused v006 run at `348763b` (`C:\up-v006`, which passed).
 Do not render in either of those folders, nor in `C:\up-pr48` (the run at `63baf65` that stopped at step 08 on
-Defects 003 and 004, `run-20261215-203013`): keep it as evidence and render the new checkpoint in a new clone
-(section 3 uses `C:\up-pr48b`).
+Defects 003 and 004, `run-20261215-203013`), nor in `C:\up-pr48b` (the run at `dedfb71` that stopped at step 11 on
+the F2 header-tag OCR check, with the F2 probes run there): keep them as evidence and render the new checkpoint in a new
+clone (section 3 uses `C:\up-pr48c`).
 
 Defect 002: step 05 rebuilds the four 2026-12-13 UP-020 art candidates (pages 03, 05, 06, 07). It now builds them with
 the editorial copy of 2026-12-13 and checks each HTML against the SHA-256 recorded in `render_environment.json` before
@@ -68,12 +69,12 @@ The script records what was actually used (`pip-freeze.txt`, `python-version.txt
 
 Use a short folder without spaces. The checkout **must** keep LF line endings (section 5).
 
-Replace `<COMMIT>` with the controlling checkpoint commit, all 40 characters. `C:\up-pr48b` must not exist yet.
+Replace `<COMMIT>` with the controlling checkpoint commit, all 40 characters. `C:\up-pr48c` must not exist yet.
 
 ```powershell
 $Commit = "<COMMIT>"
-git clone --config core.autocrlf=false https://github.com/egggggman/underground-press.git C:\up-pr48b
-cd C:\up-pr48b
+git clone --config core.autocrlf=false https://github.com/egggggman/underground-press.git C:\up-pr48c
+cd C:\up-pr48c
 git fetch origin issue-001/up020-historical-pin-2026-12-15
 git checkout --detach $Commit
 git rev-parse HEAD                                   # must print $Commit exactly
@@ -92,7 +93,7 @@ to PATH, then open a new PowerShell window. `.venv` is git-ignored.
 ## 4. Run
 
 ```powershell
-cd C:\up-pr48b
+cd C:\up-pr48c
 .venv\Scripts\python.exe tools\render_preflight.py
 powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -ExpectCommit $Commit -V005Fit C:\up\issues\issue_001\production\page-1-portland\v005\issue_001_page_1_portland_candidate_v005.fit.json
 ```
@@ -125,7 +126,7 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 09b | `tools\validate_pages_5_10_content.py --candidate` |
 | 09c | `tools\validate_pages_5_10_content.py --candidate-art` |
 | 10 | `tools\validate_repo.py` |
-| 11 | `tools\validate_puzzle_styled.py` (never `--rebuild`) |
+| 11 | `tools\validate_puzzle_styled.py` (never `--rebuild`; F2 reads each header tag inside its cream label, threshold 0.900 unchanged: HQ F2 Correction Acceptance, 2026-12-16) |
 | 12 | `python -m pytest -q` (includes `test_press_treatment` and `test_rpr003_portability`) |
 | 13 | `tools\build_sprint_proof.py proof` |
 | 13a | `tools\build_sprint_proof.py proof-hq20261214` (ten-page proof of the 2026-12-14 candidate before the art integration) |
@@ -153,8 +154,8 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 0. Step 14 must end with `integrity PASSED`.
 1. `git-status-after.txt` must list only the tracked outputs in `RENDER_HANDOFF.md` section 4. If an HTML file appears
    in `git diff`, stop: discard it with `git checkout -- <file>` and report the difference instead of sending it.
-2. Make one patch of the tracked outputs: `git diff --binary > C:\up-pr48b-render.patch`.
-3. Send back to Production: `C:\up-pr48b-render.patch`, the whole `run-<time>` folder, and the three ten-page proof PDFs
+2. Make one patch of the tracked outputs: `git diff --binary > C:\up-pr48c-render.patch`.
+3. Send back to Production: `C:\up-pr48c-render.patch`, the whole `run-<time>` folder, and the three ten-page proof PDFs
    (`candidate-2026-12-14\proof-art20261214\_generated\issue_001_ten_page_proof_candidate_art_2026_12_14.pdf`, the
    current candidate; `candidate-2026-12-14\proof\_generated\issue_001_ten_page_proof_candidate_2026_12_14.pdf`; and
    `sprint-2026-12-13\proof\_generated\issue_001_ten_page_proof_sprint_2026_12_13.pdf`), plus the two playtest v2

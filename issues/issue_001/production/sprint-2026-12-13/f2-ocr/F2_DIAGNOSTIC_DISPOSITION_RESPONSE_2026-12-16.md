@@ -1,7 +1,7 @@
 # F2 Diagnostic Disposition: response (2026-12-16)
 
 Directive: `directives/HQ_F2_DIAGNOSTIC_DISPOSITION_2026-12-16.md`. Controlling checkpoint of the failed run: `dedfb71`.
-Evidence used: the Windows F2 probe output (`evidence/f2_dedfb71_windows/`, unzipped unchanged, MANIFEST.sha256) and the
+Evidence used: the Windows F2 probe output (`issues/issue_001/windows-evidence/f2_dedfb71_red/` (moved there unchanged on 2026-12-17), unzipped unchanged, MANIFEST.sha256) and the
 committed, approved Linux Page 8 styled preview. No rendering, no OCR and no change to the Windows checkout happened here.
 
 ## 1. Root-cause determination
@@ -109,7 +109,7 @@ Recorded for HQ: the unchanged 0.9 rule tolerates up to two dropped characters i
 - `tests/test_f2_label_interior.py` (new)
 - `issues/issue_001/production/sprint-2026-12-13/directives/HQ_WINDOWS_PROOF_DEFECT_003_F2_2026-12-16.md` (verbatim)
 - `issues/issue_001/production/sprint-2026-12-13/directives/HQ_F2_DIAGNOSTIC_DISPOSITION_2026-12-16.md` (verbatim)
-- `issues/issue_001/production/sprint-2026-12-13/evidence/f2_dedfb71_windows/` (Windows RED evidence, unchanged, with MANIFEST.sha256)
+- `issues/issue_001/windows-evidence/f2_dedfb71_red/` (moved there unchanged on 2026-12-17) (Windows RED evidence, unchanged, with MANIFEST.sha256)
 - `issues/issue_001/production/sprint-2026-12-13/evidence/f2_label_interior/` (comparisons, per-crop measurements, the script that made them)
 - `issues/issue_001/production/sprint-2026-12-13/evidence/F2_LABEL_INTERIOR_MUTATIONS.txt`
 - `issues/issue_001/production/sprint-2026-12-13/f2-ocr/` (this response, the read-only diagnosis and its probe, the focused probe)
