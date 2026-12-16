@@ -27,9 +27,12 @@ feature-box title "COLLECTOR'S DESK".
 stopped at step 08) and their corrections; PR #48's controlling checkpoint is now `7917bde`.
 **Revision 14, 2026-12-16T03:05Z**, records HQ's "Defects 003 & 004 Methodology Acceptance" and the fail-closed Windows
 gate it asked for; PR #48's controlling checkpoint is now `dedfb71`.
+**Revision 15, 2026-12-17T00:30Z**, records the `dedfb71` Windows run's F2 failure at step 11 (HQ's "Windows Proof
+Defect 003" read-only diagnosis, 2026-12-16), HQ's "F2 Diagnostic Disposition" and the proposed F2 correction (draft
+PR #48 `4866783`, not yet the controlling checkpoint).
 Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`, revision 11 in `history/2026-12-15-rev11/`, revision 12 in `history/2026-12-15-rev12/`, revision 13 in `history/2026-12-16-rev13/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`, revision 11 in `history/2026-12-15-rev11/`, revision 12 in `history/2026-12-15-rev12/`, revision 13 in `history/2026-12-16-rev13/`, revision 14 in `history/2026-12-16-rev14/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
@@ -392,7 +395,40 @@ Report: `sprint-2026-12-13/WINDOWS_PROOF_DEFECTS_003_004_2026-12-15.md` section 
 - Disposition: READY for the complete Windows render of `dedfb71`. The complete newspaper is not accepted. Physical
   Prototype 001 not started.
 
+## Revision 15: F2 header-tag OCR failure at step 11 and its proposed correction (2026-12-16)
+
+Directives kept verbatim on PR #48: `sprint-2026-12-13/directives/HQ_WINDOWS_PROOF_DEFECT_003_F2_2026-12-16.md` (HQ
+reused the number 003) and `HQ_F2_DIAGNOSTIC_DISPOSITION_2026-12-16.md`. Report:
+`sprint-2026-12-13/f2-ocr/F2_DIAGNOSTIC_DISPOSITION_RESPONSE_2026-12-16.md`.
+
+- The Windows run of `dedfb71` (`C:\up-pr48b`) passed steps 00 to 10 (HQ's figures: preflight, the four UP-020 HTML
+  checksums, Front Page v006 13 zones / 0 over / 8.28pt, historical puzzle previews unchanged, all sprint and pixel
+  checks). Step 11 `validate_puzzle_styled.py` passed 37 of 38: F2 failed only on "16 WORDS · 1 SECRET", best 0.846
+  against 0.900 (tesseract 5.5.3.20260724). Defect 002's correction is demonstrated on Windows.
+- Read-only diagnosis: the `Â·` was display only (the runner's PowerShell reads the UTF-8 log as ANSI); F2 drops every
+  character outside A-Z and 0-9 before scoring. HQ rejected the W to VV idea; no substitution was added.
+- Root cause (from the Windows evidence, committed unchanged with a manifest in `evidence/f2_dedfb71_windows/`): the
+  lettering is complete and touches the label's bottom border on every label, as in the approved Linux render; no
+  glyph is clipped (round-letter overshoot 0.1 pt). F2 crops the tag's element box, which reaches past the label into
+  the dark panel; autocontrast made that strip a black bar fused to the glyph bottoms. No visual defect is established,
+  so no spacing correction and no change to historical outputs.
+- Proposed correction on PR #48 `486678320d4832edf4e17d83c48a28c099c92e30`: F2 paints border and panel rows touching the
+  crop's top or bottom edge white before the unchanged upscale and autocontrast. Threshold 0.9, folds, six crops and
+  psm 7 unchanged. 17 regression tests on the Windows evidence (the 30 current inputs rebuild byte-identical; lettering
+  rows never touched) plus seven deliberate failures caught; pytest 141 passed, 1 failed (Chromium).
+- Focused F2 results with the correction: pending one read-only run on the Windows workstation against the existing
+  `dedfb71` render, `Issue001_F2_focus_probe_4866783.zip` (SHA-256
+  `ce47be5ca9903e0f5032c1aa79816c0e064bda3b0e0abbffeb061b33b43c5dfb`). No full rerender until HQ reviews.
+- Evidence limitation (HQ): the first probe's before/after `git status` snapshots were to be written to the root of
+  C:\ and those writes failed; only the later current snapshot exists, so the original before/after comparison was not
+  completed. The focused probe writes both snapshots inside its own output folder.
+- Observation for HQ, outside this authorization: that snapshot shows runner step 06 (`build_pages_5_10.py 10`) rewrote
+  the tracked `pages-5-10/issue_001_page_10_back_page.fit.json` and `.preview.jpg`; they are not protected paths.
+  Nothing was changed.
+- Controlling checkpoint stays `dedfb71` until HQ accepts the correction; `4866783` is the proposed checkpoint. The
+  complete newspaper is not accepted. Physical Prototype 001 not started.
+
 ## Preserved
 
-Revisions 1 to 13 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
+Revisions 1 to 14 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
 Front Page v001-v003 and puzzle geometry are untouched. No Figma work.
