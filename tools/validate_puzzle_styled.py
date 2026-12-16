@@ -80,6 +80,50 @@ def prep(final, box_pt, pad=0, scale=4, bin_=True):
     return ImageOps.expand(bw, border=30, fill=255)
 
 
+# F2 label-interior preprocessing (HQ F2 Diagnostic Disposition, 2026-12-16).
+# A header tag's element box is taller than its cream label: on the Windows render it reaches about 3.6 pt below the
+# baseline, through the label's bottom border and into the dark panel.  Autocontrast turned that strip into a solid
+# black bar fused to the glyph bottoms, which is what made tesseract drop or misread thin glyphs (the lone "1", the
+# first letter).  Only rows that are dark across the crop and contiguous with its top or bottom edge are painted
+# paper-white; glyph rows (at most about half dark) are never touched, and nothing is substituted or re-scored.
+F2_DARK_LEVEL = 90         # grey level below which a pixel counts as border or panel ink
+F2_DARK_ROW = 0.6          # a row this dark across the crop is border or panel, not lettering (glyph rows measure <= 0.52)
+F2_EDGE_LIMIT = 0.4        # never paint more than 40% of the crop from one edge; a longer dark run leaves the crop unchanged
+
+
+def f2_label_interior(c):
+    """Return the greyscale crop `c` with border/panel rows touching its top or bottom edge painted white (255)."""
+    from PIL import Image
+    a = np.asarray(c.convert("L")).copy()
+    h = a.shape[0]
+    dark = (a < F2_DARK_LEVEL).mean(axis=1) >= F2_DARK_ROW
+    bot = h
+    while bot > 0 and dark[bot - 1]:
+        bot -= 1
+    top = 0
+    while top < h and dark[top]:
+        top += 1
+    if 0 < h - bot <= F2_EDGE_LIMIT * h and bot >= h / 2:
+        a[bot:] = 255
+    if 0 < top <= F2_EDGE_LIMIT * h and top <= h / 2:
+        a[:top] = 255
+    return Image.fromarray(a)
+
+
+F2_CROPS = ((2, 0, 2), (1, 0, 2), (2, 0, 3), (3, -1, 3), (1.5, 0, 2.5), (2.5, 0, 2))
+
+
+def f2_crop(final, box_pt, ex, ey, sc, interior=True):
+    """The F2 OCR input for one header tag: pt crop, label-interior masking, upscale, autocontrast, white border."""
+    from PIL import Image, ImageOps
+    x, y, w, h = box_pt
+    c = final.crop((int((x - ex) * S), int((y - ey) * S), int((x + w + ex) * S), int((y + h + ey) * S))).convert("L")
+    if interior:
+        c = f2_label_interior(c)
+    c = ImageOps.autocontrast(c.resize((int(c.width * sc), int(c.height * sc)), Image.LANCZOS), cutoff=2)
+    return ImageOps.expand(c, border=25, fill=255)
+
+
 def main():
     verbose = "--verbose" in sys.argv
     import render_layers as RL, compose_press as CP
@@ -263,15 +307,13 @@ def main():
     for e in tags:
         x, y, w, h = e["box"]
         hit = False
-        for ex, ey, sc in ((2, 0, 2), (1, 0, 2), (2, 0, 3), (3, -1, 3), (1.5, 0, 2.5), (2.5, 0, 2)):
-            c = final.crop((int((x - ex) * S), int((y - ey) * S), int((x + w + ex) * S), int((y + h + ey) * S))).convert("L")
-            c = ImageOps.autocontrast(c.resize((int(c.width * sc), int(c.height * sc)), Image.LANCZOS), cutoff=2)
-            if difflib.SequenceMatcher(None, norm_t(ocr(ImageOps.expand(c, border=25, fill=255), None, 7)), norm_t(e["text"])).ratio() >= 0.9:
+        for ex, ey, sc in F2_CROPS:
+            if difflib.SequenceMatcher(None, norm_t(ocr(f2_crop(final, (x, y, w, h), ex, ey, sc), None, 7)), norm_t(e["text"])).ratio() >= 0.9:
                 hit = True
                 break
         if not hit:
             badt.append(e["text"])
-    check("F2 panel-header tags read back by OCR (best of 6 crops, similarity >= 0.9; I/1 L/1 G/6 O/0 S/5 confusables folded)", len(tags) >= 4 and not badt, f"{len(tags)} tags, bad={badt}")
+    check("F2 panel-header tags read back by OCR (best of 6 label-interior crops, similarity >= 0.9; I/1 L/1 G/6 O/0 S/5 confusables folded)", len(tags) >= 4 and not badt, f"{len(tags)} tags, bad={badt}")
     dec = ["".join(chr((ord(ch) - 65 - pc["shift"]) % 26 + 65) if ch.isalpha() else ch for ch in ln) for ln in pc["ciphertext_lines"]]
     check("F3 active Pizza Cipher: the ciphertext printed on the page (D5/D5b) decodes with the wheel's shift to the plaintext", dec == pc["plaintext_lines"] and pc["shift"] == 3 and "3 SLICES" in " ".join(e["text"] for e in by("wheel-hub")), f"{pc['ciphertext_lines']} -> {dec}")
     wl = sorted(by("wheel-letter"), key=lambda e: int(e["i"]))

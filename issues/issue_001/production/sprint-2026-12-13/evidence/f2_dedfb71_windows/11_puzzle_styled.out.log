@@ -1,0 +1,2 @@
+FAIL F2 panel-header tags read back by OCR (best of 6 crops, similarity >= 0.9; I/1 L/1 G/6 O/0 S/5 confusables folded)  [5 tags, bad=['16 WORDS · 1 SECRET']]
+37/38 checks passed

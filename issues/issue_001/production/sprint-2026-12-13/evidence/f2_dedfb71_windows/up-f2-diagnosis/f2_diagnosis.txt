@@ -1,0 +1,37 @@
+tesseract: tesseract v5.5.3.20260724
+python text decoding: utf-8 (UTF-8 mode)
+PASS THE UNDERGROUND CROSSWORD  best 0.978
+   crop0 0.978  read 'HE UNDERGROUND CROSSWORD' -> HEUNDER6R0UNDCR055W0RD  edits [['insert', '', 'T']]
+   crop1 0.978  read 'HE UNDERGROUND CROSSWORD' -> HEUNDER6R0UNDCR055W0RD  edits [['insert', '', 'T']]
+   crop2 0.978  read 'HE UNDERGROUND CROSSWORD' -> HEUNDER6R0UNDCR055W0RD  edits [['insert', '', 'T']]
+   crop3 0.978  read 'HE UNDERGROUND CROSSWORD' -> HEUNDER6R0UNDCR055W0RD  edits [['insert', '', 'T']]
+   crop4 0.978  read 'HE UNDERGROUND CROSSWORD' -> HEUNDER6R0UNDCR055W0RD  edits [['insert', '', 'T']]
+   crop5 0.978  read 'HE UNDERGROUND CROSSWORD' -> HEUNDER6R0UNDCR055W0RD  edits [['insert', '', 'T']]
+PASS ACROSS \xb7 DOWN  best 1.000
+   crop0 1.000  read 'ACROSS - DOWN,' -> ACR055D0WN  edits []
+   crop1 1.000  read 'ACROSS - DOWN' -> ACR055D0WN  edits []
+   crop2 1.000  read 'ACROSS DOWN,' -> ACR055D0WN  edits []
+   crop3 1.000  read 'ACROSS DOWN' -> ACR055D0WN  edits []
+   crop4 0.857  read 'ACROSS oa OWN' -> ACR0550A0WN  edits [['replace', '0A', 'D']]
+   crop5 1.000  read 'ACROSS - DOWN' -> ACR055D0WN  edits []
+PASS ONE SOLUTION \xb7 NO GUESSING  best 0.952
+   crop0 0.905  read 'ANE SOLUTION NO CUES SING.' -> ANE501UT10NN0CUE551N6  edits [['replace', 'A', '0'], ['replace', 'C', '6']]
+   crop1 0.927  read 'QE SOLUTION NO GUESSING.' -> QE501UT10NN06UE551N6  edits [['replace', 'Q', '0N']]
+   crop2 0.833  read 'ONT ON NO GUESSING.' -> 0NT0NN06UE551N6  edits [['insert', '', 'E501U'], ['insert', '', '1']]
+   crop3 0.952  read 'ANE SOLUTION NO GUESSING.' -> ANE501UT10NN06UE551N6  edits [['replace', 'A', '0']]
+   crop4 0.952  read 'NE SOLUTION A NO GUESSING,' -> NE501UT10NAN06UE551N6  edits [['insert', '', '0'], ['delete', 'A', '']]
+   crop5 0.905  read 'DNS SOLUTION NO GUESSING.' -> DN5501UT10NN06UE551N6  edits [['replace', 'D', '0'], ['replace', '5', 'E']]
+FAIL 16 WORDS \xb7 1 SECRET  best 0.846
+   crop0 0.846  read 'SWORDS SECRET' -> 5W0RD55ECRET  edits [['replace', '5', '16'], ['insert', '', '1']]
+   crop1 0.815  read 'AS WORDS SECRET' -> A5W0RD55ECRET  edits [['replace', 'A5', '16'], ['insert', '', '1']]
+   crop2 0.815  read 'bb WORDS SECRET' -> BBW0RD55ECRET  edits [['replace', 'BB', '16'], ['insert', '', '1']]
+   crop3 0.815  read 'Ab WORDS SECRET' -> ABW0RD55ECRET  edits [['replace', 'AB', '16'], ['insert', '', '1']]
+   crop4 0.815  read 'oS WORDS SECRET' -> 05W0RD55ECRET  edits [['replace', '05', '16'], ['insert', '', '1']]
+   crop5 0.846  read 'SWORDS SECRET' -> 5W0RD55ECRET  edits [['replace', '5', '16'], ['insert', '', '1']]
+PASS CAESAR \xb7 SHIFT 3  best 0.917
+   crop0 0.917  read 'CAESAR SHIFTS' -> CAE5AR5H1FT5  edits [['replace', '5', '3']]
+   crop1 0.667  read 'PARSER SHIFTS' -> PAR5ER5H1FT5  edits [['replace', 'P', 'C'], ['replace', 'R', 'E'], ['replace', 'E', 'A'], ['replace', '5', '3']]
+   crop2 0.727  read 'CAESAR SLES.' -> CAE5AR51E5  edits [['insert', '', 'H'], ['replace', 'E5', 'FT3']]
+   crop3 0.917  read 'CAESAR SHIFTS.' -> CAE5AR5H1FT5  edits [['replace', '5', '3']]
+   crop4 0.727  read 'CAESAR SETS.' -> CAE5AR5ET5  edits [['replace', 'E', 'H1F'], ['replace', '5', '3']]
+   crop5 0.727  read 'bARS AR SHIT.' -> BAR5AR5H1T  edits [['replace', 'B', 'C'], ['replace', 'R', 'E'], ['insert', '', 'F'], ['insert', '', '3']]
