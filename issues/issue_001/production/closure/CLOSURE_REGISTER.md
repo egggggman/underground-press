@@ -27,12 +27,15 @@ feature-box title "COLLECTOR'S DESK".
 stopped at step 08) and their corrections; PR #48's controlling checkpoint is now `7917bde`.
 **Revision 14, 2026-12-16T03:05Z**, records HQ's "Defects 003 & 004 Methodology Acceptance" and the fail-closed Windows
 gate it asked for; PR #48's controlling checkpoint is now `dedfb71`.
-**Revision 15, 2026-12-17T00:30Z**, records the `dedfb71` Windows run's F2 failure at step 11 (HQ's "Windows Proof
+**Revision 15, 2026-12-16T23:32Z** (first written as 2026-12-17T00:30Z, ahead of the clock), records the `dedfb71` Windows run's F2 failure at step 11 (HQ's "Windows Proof
 Defect 003" read-only diagnosis, 2026-12-16), HQ's "F2 Diagnostic Disposition" and the proposed F2 correction (draft
 PR #48 `4866783`, not yet the controlling checkpoint).
+**Revision 16, 2026-12-16T23:59Z**, records HQ's "F2 Correction Acceptance and Production Authorization" (focused Windows F2
+probe GREEN, 5/5) and the checkpoint the full Windows render targets: PR #48 `6a8e9fa` (HQ's accepted `4866783` plus
+the Windows evidence moved out of the production tree so that step 10 can pass), in a new clone `C:\up-pr48c`.
 Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`, revision 11 in `history/2026-12-15-rev11/`, revision 12 in `history/2026-12-15-rev12/`, revision 13 in `history/2026-12-16-rev13/`, revision 14 in `history/2026-12-16-rev14/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`, revision 11 in `history/2026-12-15-rev11/`, revision 12 in `history/2026-12-15-rev12/`, revision 13 in `history/2026-12-16-rev13/`, revision 14 in `history/2026-12-16-rev14/`, revision 15 in `history/2026-12-16-rev15/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
@@ -41,7 +44,7 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
   `0f12444` (stacked on PR #43); it carries the files of PRs #39, #42 and #45 byte-identical. Front Page v006 correction:
   PR #47, branch `issue-001/front-page-v006-2026-12-15` at `348763b` (stacked on PR #46, which stays at `0f12444` as the
   failed Windows run's exact source). Defect 002 correction (historical UP-020 isolation): PR #48, branch
-  `issue-001/up020-historical-pin-2026-12-15` at `dedfb71` (controlling checkpoint `dedfb71e6954be06c86d35e74d0c954078761c52`; Defect 002 correction `ec904bc`, Defects 003/004 corrections `7917bde`, fail-closed gate `dedfb71`; stacked on PR #47, which stays at `348763b` as the focused
+  `issue-001/up020-historical-pin-2026-12-15` at `6a8e9fa` (controlling checkpoint `6a8e9fa4e68a83a3ce0aba0a01ee0542969f1794`; Defect 002 correction `ec904bc`, Defects 003/004 corrections `7917bde`, fail-closed gate `dedfb71`, HQ-accepted F2 correction `4866783`, evidence relocation `6a8e9fa`; stacked on PR #47, which stays at `348763b` as the focused
   v006 run's source). All of PRs #38 to #48 are drafts and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
@@ -427,6 +430,35 @@ reused the number 003) and `HQ_F2_DIAGNOSTIC_DISPOSITION_2026-12-16.md`. Report:
   Nothing was changed.
 - Controlling checkpoint stays `dedfb71` until HQ accepts the correction; `4866783` is the proposed checkpoint. The
   complete newspaper is not accepted. Physical Prototype 001 not started.
+
+## Revision 16: F2 correction accepted; controlling checkpoint and Windows package (2026-12-16)
+
+Directive kept verbatim on PR #48: `sprint-2026-12-13/directives/HQ_F2_CORRECTION_ACCEPTANCE_2026-12-16.md`.
+
+- Focused acceptance recorded. The read-only F2 focus probe ran on the Windows workstation against the existing
+  `dedfb71` render (`C:\up-pr48b`, raster SHA-256 `cf7a942f…79bf`, tesseract 5.5.3.20260724). Current F2: 4/5 labels
+  (the original failure reproduced). With the correction: 5/5, all five best scores 1.000, all 30 proposed crops at or
+  above 0.900 (lowest 0.929), threshold 0.900 unchanged, git status identical before and after. The probe ran the
+  committed validator (SHA-256 `8a9c1d5e…66f1`). Its crops match the ones built here pixel for pixel. Evidence:
+  `Issue001_F2_focus_results.zip`, SHA-256 `8abb18d710233ce626a430d0053576f09a8428c5ef3ba5bab1e6c85d85e78b1c` (HQ's figure,
+  verified), unzipped unchanged in `issues/issue_001/windows-evidence/f2_focus_4866783_green/` with a manifest (GREEN).
+  The RED evidence is kept unchanged beside it in `f2_dedfb71_red/`.
+- Found while preparing the package: at `4866783` runner step 10 (`tools/validate_repo.py`) fails. The RED probe text
+  committed in revision 15 sat under `production/`, and its OCR edit lists open with two square brackets, which the
+  repository's unresolved-placeholder rule rejects. Revision 15 said the repository check passed; it was not run on
+  that commit. Correction on PR #48 `6a8e9fa4e68a83a3ce0aba0a01ee0542969f1794`: both evidence sets moved, bytes unchanged,
+  to `issues/issue_001/windows-evidence/`. `tools/validate_repo.py` is unchanged (same SHA-256 as at `dedfb71`), and so
+  are every other gate, the F2 code, puzzles, art and copy. New `tests/test_windows_evidence_gate.py` (8 tests) runs the
+  gate, checks its file, verifies both manifests, and shows that the unchanged gate still fails the same file placed
+  under a production path; all 8 fail against `4866783`. pytest 149 passed, 1 failed (Chromium); repository check,
+  sprint checks and a fresh clone of `6a8e9fa` all pass and stay clean.
+- Controlling checkpoint: PR #48 `6a8e9fa4e68a83a3ce0aba0a01ee0542969f1794` (HQ's accepted `4866783` plus the evidence
+  move). Windows package `Issue001_windows_render_package_6a8e9fa.zip`, SHA-256
+  `c69538fe8a7616d57c7df298414e99595b05edb94ebb509f337c13220586ce51`, with `EXECUTE.txt` for a new clone `C:\up-pr48c`.
+  Every gate through step 14 is kept. `C:\up-pr48`, `C:\up-pr48b` and `C:\up-f2-focus` stay as evidence.
+- Not changed: no creative, typography, puzzle or threshold change and no OCR substitution. Nothing merged or
+  published. The ten-page proof goes to visual acceptance only after a full Windows run passes every step through 14.
+  Physical Prototype 001 not started.
 
 ## Preserved
 
