@@ -2,7 +2,7 @@
  "register": "Issue 001 closure register",
  "schema_version": 1,
  "directive": "HQ Issue 001 Completion Sprint (2026-12-13); revision 1: HQ Issue 001 Closure Directive (2026-12-12)",
- "foundation": "issue-001/closure-register bdb11b0; sprint work PR #43 issue-001/completion-sprint-2026-12-13 f4cb173 (stacked on #41 091bbcb); art integration PR #46 issue-001/art-integration-2026-12-14 0f12444 (stacked on #43; carries #39, #42, #45 files byte-identical); Front Page v006 correction PR #47 issue-001/front-page-v006-2026-12-15 348763b (stacked on #46, which stays at 0f12444); Defect 002 correction PR #48 issue-001/up020-historical-pin-2026-12-15 7917bde (controlling checkpoint 7917bde6b2189333dd52b8e75567f82c613035d5; Defect 002 correction ec904bc, Defects 003/004 corrections 7917bde; stacked on #47, which stays at 348763b)",
+ "foundation": "issue-001/closure-register bdb11b0; sprint work PR #43 issue-001/completion-sprint-2026-12-13 f4cb173 (stacked on #41 091bbcb); art integration PR #46 issue-001/art-integration-2026-12-14 0f12444 (stacked on #43; carries #39, #42, #45 files byte-identical); Front Page v006 correction PR #47 issue-001/front-page-v006-2026-12-15 348763b (stacked on #46, which stays at 0f12444); Defect 002 correction PR #48 issue-001/up020-historical-pin-2026-12-15 dedfb71 (controlling checkpoint dedfb71e6954be06c86d35e74d0c954078761c52; Defect 002 correction ec904bc, Defects 003/004 corrections 7917bde, fail-closed gate dedfb71; stacked on #47, which stays at 348763b)",
  "verified_on": "2026-12-13",
  "note": "Gates are separate: intake, art acceptance, integration, visual acceptance, print acceptance, publication authorization. Nothing here is print approval or publication authorization. Human-readable: CLOSURE_REGISTER.md.",
  "status_words": {
@@ -274,9 +274,10 @@
     "rev 10: first Windows run (0f12444) passed steps 00-05, stopped at 05a Front Page v005 (AROUND THE BLOCK 8pt fill 1.02); Front Page v006 correction on PR #47 348763b, focused step 05a1; both proofs place v006",
     "rev 11: Front Page v006 passed HQ's focused Windows check at 348763b (8.28pt, 0 over; HQ's figures); Defect 002 (2026-12-13 UP-020 pages 03/06/07 rebuilt with 2026-12-14 wording) corrected on PR #48 ec904bc: historical copy pinned, checksum guard before write",
     "rev 12: HQ Windows Proof Continuation made PR #48 the controlling checkpoint, now 63baf651f65ecd8c398c5b541a6cd07348f5b66e; checkout by exact commit (-ExpectCommit); step 14 tools/check_windows_run_integrity.py (final proof Page 1 is v006; no tracked HTML changed; UP-020 HTML match recorded SHA-256); package Issue001_windows_render_package_63baf65.zip sha256 1b49ac4f58ff955b273e7702198b885b57d546aed6193495dd7d72aa7eb7412e",
-    "rev 13: Windows run at 63baf65 (run-20261215-203013) stopped at step 08; Defect 003 (step 07 compose_press preview JPEGs written over the committed Page 8/9 previews) fixed by tools/compose_press_fresh.py; Defect 004 (whole-page press treatment; page 9 compared at the treated stage) fixed by comparing untreated p9.bg.png layers plus exact treated-from-layer reproduction; PR #48 7917bde6b2189333dd52b8e75567f82c613035d5; package 12fdbf4b7e7a19bcc4e6e43ed3040e846fc1b9e6e82a57d6c990593e63a75bdc"
+    "rev 13: Windows run at 63baf65 (run-20261215-203013) stopped at step 08; Defect 003 (step 07 compose_press preview JPEGs written over the committed Page 8/9 previews) fixed by tools/compose_press_fresh.py; Defect 004 (whole-page press treatment; page 9 compared at the treated stage) fixed by comparing untreated p9.bg.png layers plus exact treated-from-layer reproduction; PR #48 7917bde6b2189333dd52b8e75567f82c613035d5; package 12fdbf4b7e7a19bcc4e6e43ed3040e846fc1b9e6e82a57d6c990593e63a75bdc",
+    "rev 14: HQ accepted the Defects 003/004 method; at 7917bde a missing Page 9 or Page 10 comparison input was skipped, not failed; step 08 now runs with --require-art20261214 and step 14 adds art20261214_pixels_complete (validation.json must hold a complete passing result); PR #48 dedfb71e6954be06c86d35e74d0c954078761c52; package e14702a20dbe23e80f294671ec511a326a68162db8a07bf52c1df8591d2d247d"
    ],
-   "next": "Complete Windows render of PR #48 at 7917bde6b2189333dd52b8e75567f82c613035d5 in a new clone C:\\up-pr48b per windows-render/RENDER_WINDOWS.md (Nick's workstation); HQ review of the ten-page proof"
+   "next": "Complete Windows render of PR #48 at dedfb71e6954be06c86d35e74d0c954078761c52 in a new clone C:\\up-pr48b per windows-render/RENDER_WINDOWS.md (Nick's workstation); HQ review of the ten-page proof"
   },
   {
    "id": 12,
@@ -317,9 +318,9 @@
    "next": "After items 1-12"
   }
  ],
- "revision": 13,
- "revised_on": "2026-12-16T02:35Z",
- "history": 12,
+ "revision": 14,
+ "revised_on": "2026-12-16T03:05Z",
+ "history": 13,
  "hq_decisions": [
   "CLOSED 2026-12-13: Acceptance 002/003 recorded and verified; open only: Acceptance 002 original approval date (UNVERIFIED; 2026-12-13 is the relay and recording date)",
   "Front Page v004 visual acceptance; candidate vs Golden Image (ER-01, ER-02)",
@@ -352,5 +353,6 @@
  "note_rev10": "HQ Windows Proof Defect 001 and Front Page v006 Correction Authorization (2026-12-15): Windows run at 0f12444 stopped at Front Page v005 (AROUND THE BLOCK overflow, cause Decision 21 'staffed' at the 8pt floor); v006 = v005 + one scoped CSS rule, draft PR #47 348763b stacked on PR #46 (unchanged at 0f12444). Report sprint-2026-12-13/FRONT_PAGE_V006_CORRECTION_2026-12-15.md. Physical proofing READY once the Windows render passes.",
  "note_rev11": "HQ Windows Proof Defect 001 Resolution (v006 focused Windows check PASSED at 348763b), Windows Proof Defect 002 (historical UP-020 rebuild drift on pages 03, 06, 07) and its Correction Authorization (2026-12-15): draft PR #48 ec904bc stacked on PR #47; four historical pages byte-identical; checksum guard stops before any write. Report sprint-2026-12-13/WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md. Complete newspaper not accepted.",
  "note_rev12": "HQ Windows Proof Continuation (2026-12-15T22:59Z) superseded the PR #46 render target: draft PR #48 is controlling, at 63baf651f65ecd8c398c5b541a6cd07348f5b66e after documentation/runner/read-only-check changes (correction ec904bc). HQ confirmed the Page 10 feature-box title COLLECTOR'S DESK (already printed; no copy change). pytest 98 passed, 1 failed (Chromium). Newspaper not accepted; Physical Prototype 001 not started.",
- "note_rev13": "HQ Windows Proof Defects 003 & 004 (2026-12-15): root causes found and corrected on PR #48, now 7917bde6b2189333dd52b8e75567f82c613035d5. Region, 6 pt margin, zero-outside rule, protected paths and recorded checksums unchanged. pytest 110 passed, 1 failed (Chromium). Disposition READY for the Windows render. Newspaper not accepted; Physical Prototype 001 not started."
+ "note_rev13": "HQ Windows Proof Defects 003 & 004 (2026-12-15): root causes found and corrected on PR #48, now 7917bde6b2189333dd52b8e75567f82c613035d5. Region, 6 pt margin, zero-outside rule, protected paths and recorded checksums unchanged. pytest 110 passed, 1 failed (Chromium). Disposition READY for the Windows render. Newspaper not accepted; Physical Prototype 001 not started.",
+ "note_rev14": "HQ Defects 003 & 004 Methodology Acceptance (2026-12-16): Windows gate made fail-closed on missing comparison inputs (step 08 --require-art20261214, step 14 art20261214_pixels_complete). PR #48 now dedfb71e6954be06c86d35e74d0c954078761c52; package e14702a20dbe23e80f294671ec511a326a68162db8a07bf52c1df8591d2d247d. Regions, 6 pt margin, zero-outside rule, protected paths and recorded checksums unchanged. pytest 124 passed, 1 failed (Chromium). Disposition READY for the Windows render; newspaper not accepted."
 }
