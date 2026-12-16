@@ -195,5 +195,24 @@
   "page10_feature_title": "COLLECTOR'S DESK confirmed by HQ; already printed by the candidate, no change",
   "package_changes": "render_issue001.ps1 -ExpectCommit, checkout.txt and step 14 (tools/check_windows_run_integrity.py, reads only); RENDER_WINDOWS.md checkout by exact commit in a new clone C:\\up-pr48",
   "outputs_sha256": "unchanged"
+ },
+ "windows_run_2026-12-15_63baf65_defects_003_004": {
+  "directive": "directives/HQ_WINDOWS_PROOF_DEFECTS_003_004_2026-12-15.md",
+  "evidence": "Windows C:\\up-pr48, run-20261215-203013 at 63baf651f65ecd8c398c5b541a6cd07348f5b66e (kept on the workstation)",
+  "hq_reported": {
+   "preflight": "PASS",
+   "up020_html_checksums": "4/4 verified",
+   "v006": "13 zones, 0 over, AROUND THE BLOCK 8.28pt",
+   "stopped_at": "08 (protected: page 8 and 9 styled preview JPEGs modified; art20261214_pixels page 9: 5,454,145 changed, 4,554,716 outside; page 10: 0 outside)"
+  },
+  "defect_003": "compose_press.build writes preview.jpg next to the masters; step 07 now runs tools/compose_press_fresh.py (previews to _generated, guard exits 2)",
+  "defect_004": "press treatment is whole-page; page 9 now compared on untreated p9.bg.png layers (same region, 6 pt, zero outside) plus exact treated-from-layer reproduction",
+  "reproduced_on_cloud_computer": {
+   "untreated_outside_px": 0,
+   "treated_changed_px": 5475277,
+   "treated_outside_px": 4571690,
+   "same_input_twice_px": 0
+  },
+  "outputs_sha256": "unchanged"
  }
 }

@@ -24,7 +24,7 @@ $env:PYTHONDONTWRITEBYTECODE = "1"
 
 $Root = (& git rev-parse --show-toplevel).Trim()
 Set-Location $Root
-if ($Root -match "\s") { throw "The repository path contains a space ($Root). Clone it to a short path such as C:\up-pr48." }
+if ($Root -match "\s") { throw "The repository path contains a space ($Root). Clone it to a short path such as C:\up-pr48b." }
 if (-not (Test-Path $Python)) { throw "Python not found at $Python. Run the setup in RENDER_WINDOWS.md section 3." }
 $Py = (Resolve-Path $Python).Path
 $Head = (& git rev-parse HEAD).Trim()
@@ -90,7 +90,9 @@ Invoke-Step "05c_art_pages_9_10" @("tools\lf_run.py", "templates\newspaper-pages
 
 # 3.4 Pages 10, 8 and 9 for the ten-page proof (2 and 4 are committed PNGs)
 Invoke-Step "06_page10"          @("tools\lf_run.py", "templates\newspaper-pages\build_pages_5_10.py", "10")
-Invoke-Step "07_pages8_9_press"  @("tools\lf_run.py", "templates\puzzle-dojo\styled-v1\compose_press.py", "--profile", "stronger", "--pages", "8,9")
+# Defect 003 (HQ, 2026-12-15): compose_press.py alone writes its previews over the committed historical previews next to
+# the masters; the wrapper runs it unchanged with previews sent to _generated, and stops if a committed preview changed.
+Invoke-Step "07_pages8_9_press"  @("tools\lf_run.py", "tools\compose_press_fresh.py", "--profile", "stronger", "--pages", "8,9")
 # Puzzle Dojo playtest pack v2 (Decision 23 LAMP clue); original-v1 PDFs stay as the v1 pack
 Invoke-Step "07a_playtest_v2"    @("tools\lf_run.py", "templates\puzzle-dojo\original-v1\build_pack.py", "--out", "issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14")
 

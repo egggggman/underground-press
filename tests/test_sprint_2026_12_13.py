@@ -328,3 +328,169 @@ def test_windows_run_integrity_check(tmp_path, monkeypatch):
     assert not bad["no_tracked_html_changed"]["ok"]
     # a different checked-out commit fails
     assert not I.checks(expect_commit="0" * 40, manifest=good, changed_html=[])["checked_out_commit"]["ok"]
+
+
+# HQ Windows Proof Defects 003 and 004 (2026-12-15; Windows run-20261215-203013 at 63baf65 stopped at step 08)
+
+STYLED = ROOT / "issues/issue_001/production/puzzle-dojo/styled-v1"
+PREVIEW_SHA = {8: "6696e4fc20829609aa4d0c5e63040d39b31b81543f79f923a3072d39dd184b36",
+               9: "e482830ee2bba0c6d205bbb1fdd91bdcfc861c07cbda34612f4c0df1e2cc0089"}
+PANEL9 = (22, 676, 476, 248)
+
+
+def _px(box):
+    x, y, w, h = box
+    k = S.PT2PX
+    return int(x * k), int(y * k), int((x + w) * k), int((y + h) * k)
+
+
+def _page_layer():
+    """A realistic full-size page layer: the committed Page 4 render (a stand-in; Chromium is not available here)."""
+    from PIL import Image
+    return Image.open(ROOT / "issues/issue_001/production/page-4/issue_001_page_4_editorial_opinion.png").convert("RGB")
+
+
+def _invert_box(img, box):
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(img).copy()
+    x0, y0, x1, y1 = _px(box)
+    a[y0:y1, x0:x1] = 255 - a[y0:y1, x0:x1]
+    return Image.fromarray(a)
+
+
+def test_historical_styled_previews_are_committed_unchanged():
+    for n, want in PREVIEW_SHA.items():
+        assert S.sha(STYLED / f"issue_001_page_{n}_puzzle_dojo_styled.preview.jpg") == want
+
+
+def test_compose_press_fresh_redirects_only_previews(tmp_path):
+    import compose_press_fresh as F
+    out, gen = tmp_path / "styled", tmp_path / "styled" / "_generated"
+    r = F._redirecting(out, gen)
+    assert r / "issue_001_page_9_puzzle_dojo_styled.preview.jpg" == gen / "issue_001_page_9_puzzle_dojo_styled.preview.jpg"
+    assert r / "issue_001_page_9_puzzle_dojo_styled.html" == out / "issue_001_page_9_puzzle_dojo_styled.html"
+    assert type(r / "x.html") is type(out)
+
+
+def _fake_styled(tmp_path, monkeypatch):
+    """compose_press pointed at a copy of the styled folder, with the Chromium render replaced by a fixed page layer."""
+    import shutil
+    import compose_press as C
+    out, gen = tmp_path / "styled-v1", tmp_path / "styled-v1" / "_generated"
+    out.mkdir()
+    shutil.copy2(STYLED / "issue_001_page_9_puzzle_dojo_styled.preview.jpg", out)
+    layer = _page_layer()
+
+    def render(html, pref):
+        layer.save(f"{pref}.bg.png")
+        layer.save(f"{pref}.ink.png")
+        return {"stand_in": str(html)}
+    monkeypatch.setattr(C.RL, "render", render)
+    monkeypatch.setattr(C, "OUT", out)
+    monkeypatch.setattr(C, "GEN", gen)
+    return C, out, gen
+
+
+def test_compose_press_fresh_keeps_historical_preview(tmp_path, monkeypatch):
+    import compose_press_fresh as F
+    C, out, gen = _fake_styled(tmp_path, monkeypatch)
+    hist = out / "issue_001_page_9_puzzle_dojo_styled.preview.jpg"
+    assert F.build_fresh([9], C=C) == []
+    assert S.sha(hist) == PREVIEW_SHA[9]
+    assert (gen / "issue_001_page_9_puzzle_dojo_styled.preview.jpg").exists()
+    assert (gen / "issue_001_page_9_puzzle_dojo_styled.png").exists()
+    assert C.OUT == out                                   # compose_press restored
+    assert S.sha(STYLED / "issue_001_page_9_puzzle_dojo_styled.preview.jpg") == PREVIEW_SHA[9]
+
+
+def test_plain_compose_press_overwrites_the_preview_and_the_guard_catches_it(tmp_path, monkeypatch):
+    """Deliberate failure (the Defect 003 writer): compose_press.build alone rewrites the historical preview."""
+    import compose_press_fresh as F
+    C, out, gen = _fake_styled(tmp_path, monkeypatch)
+    before = F.historical_previews(out)
+    C.build(9, "stronger")
+    assert F.changed(before) == [str(out / "issue_001_page_9_puzzle_dojo_styled.preview.jpg")]
+
+
+def test_press_treatment_is_whole_page_so_treated_pages_cannot_isolate_the_panel():
+    """Defect 004 root cause, reproduced: a change inside the Page 9 panel only moves pixels all over the treated page
+    (whole-page paper grading, vignette fit and seeded noise), while the untreated layers differ inside the panel only."""
+    import numpy as np
+    base = _page_layer()
+    cand = _invert_box(base, PANEL9)
+    allow = np.zeros((base.height, base.width), bool)
+    x, y, w, h = PANEL9
+    x0, y0, x1, y1 = _px((x - 6, y - 6, w + 12, h + 12))
+    allow[max(y0, 0):y1, max(x0, 0):x1] = True
+
+    def outside(p, q):
+        m = (np.asarray(p).astype(int) != np.asarray(q).astype(int)).any(axis=2)
+        return int((m & ~allow).sum())
+    assert outside(base, cand) == 0
+    assert outside(S._treat9(base), S._treat9(cand)) > 1_000_000
+    assert outside(S._treat9(base), S._treat9(base)) == 0     # deterministic for the same input
+
+
+def test_page9_press_parameters_match_compose_press():
+    import inspect
+    import compose_press as C
+    src = inspect.getsource(C.build)
+    assert "seed=1990 + page" in src and S.P9_SEED == 1999
+    assert "zones = [(10, 270, 50, 3000), (2062, 270, 2102, 3000)]" in src and S.P9_ZONES == [(10, 270, 50, 3000), (2062, 270, 2102, 3000)]
+    assert 'PT.treat(bg, profile, seed=1990 + page, rects=rects, paper_zones=zones)' in src
+
+
+def _pixel_case(tmp_path, monkeypatch, cand_layer, tamper=False):
+    from PIL import Image, ImageOps
+    styled, cand = tmp_path / "styled", tmp_path / "cand"
+    (cand / "_generated").mkdir(parents=True)
+    styled.mkdir()
+    monkeypatch.setattr(S, "STYLED_GEN", styled)
+    monkeypatch.setattr(S, "CAND", cand)
+    monkeypatch.setattr(S, "_treat9", lambda im: ImageOps.posterize(im.convert("RGB"), 4))   # cheap deterministic stand-in
+    base = Image.new("RGB", (2112, 3264), (230, 220, 200))
+    base.save(styled / "p9.bg.png")
+    S._treat9(base).save(styled / "issue_001_page_9_puzzle_dojo_styled.png")
+    cand_layer(base).save(cand / "_generated/p9.bg.png")
+    t = S._treat9(Image.open(cand / "_generated/p9.bg.png"))
+    if tamper:
+        t.putpixel((5, 5), (0, 0, 0))
+    t.save(cand / "_generated/issue_001_page_9_puzzle_dojo_styled_candidate_art20261214.png")
+    return S.check_art20261214_pixels()
+
+
+def test_page9_pixel_check_passes_a_panel_only_change(tmp_path, monkeypatch):
+    ok, rows = _pixel_case(tmp_path, monkeypatch, lambda b: _invert_box(b, PANEL9))
+    assert ok is True, rows
+    assert rows[0]["changed_px"] > 0 and rows[0]["changed_outside_allowed_px"] == 0
+
+
+def test_page9_pixel_check_rejects_a_change_outside_the_panel(tmp_path, monkeypatch):
+    ok, rows = _pixel_case(tmp_path, monkeypatch, lambda b: _invert_box(_invert_box(b, PANEL9), (600, 100, 40, 40)))
+    assert ok is False and rows[0]["changed_outside_allowed_px"] > 0
+
+
+def test_page9_pixel_check_rejects_a_change_just_beyond_the_6pt_margin(tmp_path, monkeypatch):
+    x, y, w, h = PANEL9
+    ok, rows = _pixel_case(tmp_path, monkeypatch, lambda b: _invert_box(b, (x + w + 6.5, y, 2, 2)))
+    assert ok is False and rows[0]["changed_outside_allowed_px"] > 0
+
+
+def test_page9_pixel_check_rejects_a_treated_page_not_made_from_its_layer(tmp_path, monkeypatch):
+    ok, rows = _pixel_case(tmp_path, monkeypatch, lambda b: _invert_box(b, PANEL9), tamper=True)
+    assert ok is False
+    assert [r["treated_reproduces_from_layer"] for r in rows if "image" in r] == [True, False]
+
+
+def test_compose_press_fresh_exits_2_when_a_preview_changed(monkeypatch, capsys):
+    import compose_press_fresh as F
+    monkeypatch.setattr(F, "build_fresh", lambda pages, profile="stronger": ["styled-v1/x.preview.jpg"])
+    assert F.main(["--pages", "9"]) == 2
+    assert "HISTORICAL PREVIEW CHANGED" in capsys.readouterr().err
+
+
+def test_windows_runner_step_07_uses_the_preview_safe_wrapper():
+    ps1 = (ROOT / "issues/issue_001/production/sprint-2026-12-13/windows-render/render_issue001.ps1").read_text(encoding="utf-8")
+    line = next(l for l in ps1.splitlines() if l.startswith('Invoke-Step "07_pages8_9_press"'))
+    assert "tools\\compose_press_fresh.py" in line and "styled-v1\\compose_press.py" not in line

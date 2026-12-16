@@ -22,6 +22,18 @@ feature-box title (`directives/HQ_ISSUE_001_WINDOWS_PROOF_AUTHORIZATION_2026-12-
 it. A new step 14 (`tools/check_windows_run_integrity.py`, reads only) shows that the final ten-page proof's Page 1 is
 Front Page v006 and that no committed HTML changed, including the four 2026-12-13 UP-020 candidates.
 
+## 0e. Windows Proof Defects 003 and 004 (2026-12-15)
+
+The PR #48 run at `63baf65` (`run-20261215-203013`, `C:\up-pr48`, kept as evidence) stopped at step 08 on two defects
+(`WINDOWS_PROOF_DEFECTS_003_004_2026-12-15.md`). Defect 003: step 07's `compose_press.py` writes its preview JPEG next
+to the masters, over the two committed historical previews; step 07 now runs `tools/compose_press_fresh.py`, which runs
+it unchanged with previews sent to `_generated/` and stops if a committed preview changed. Defect 004: the press
+treatment is whole-page (paper grading, vignette fit and noise seeded from the whole page), so the treated Page 9
+baseline and candidate differ everywhere although only the panel changed; `art20261214_pixels` now compares the two
+untreated full-page layers (`p9.bg.png`) with the same panel, 6 pt margin and zero-outside rule, and also requires each
+treated Page 9 to be reproduced exactly from its own layer with the master's press parameters. Render the new checkpoint
+in a new clone, `C:\up-pr48b`.
+
 ## 0d. Defect 002 historical UP-020 correction (2026-12-15)
 
 The Windows run at `0f12444` also rewrote three tracked 2026-12-13 UP-020 candidates (pages 03, 06, 07) in step 05:
@@ -165,7 +177,7 @@ python3 templates/newspaper-pages/press_pages_art_up020.py --with-baseline
 
 # 3.4 Pages the ten-page proof also needs (2 and 4 are committed PNGs already)
 python3 templates/newspaper-pages/build_pages_5_10.py 10              # Page 10 only; its HTML rebuilds byte-identical (checked 2026-12-13)
-python3 templates/puzzle-dojo/styled-v1/compose_press.py --profile stronger --pages 8,9   # needs scipy
+python3 tools/compose_press_fresh.py --profile stronger --pages 8,9   # needs scipy; compose_press.py with previews kept out of the committed files (Defect 003)
 
 # 3.5 Checks
 python3 tools/sprint_2026_12_13_checks.py --json issues/issue_001/production/sprint-2026-12-13/validation.json
@@ -194,7 +206,8 @@ discard it with `git checkout -- <file>` and report the difference rather than c
 | 3.3 | `sprint-2026-12-13/pages/<page>_art_candidate_up020.html`: checked against `render_environment.json` before any write and left byte-identical (Defect 002 correction); a mismatch stops step 05 | yes |
 | 3.4 | `pages-5-10/_generated/issue_001_page_10_back_page.{png,pdf}` | no |
 | 3.4 | `pages-5-10/issue_001_page_10_back_page.{html,preview.jpg,fit.json}` rewritten; the HTML must stay byte-identical | yes |
-| 3.4 | `puzzle-dojo/styled-v1/_generated/issue_001_page_{8,9}_puzzle_dojo_styled.png` | no |
+| 3.4 | `puzzle-dojo/styled-v1/_generated/issue_001_page_{8,9}_puzzle_dojo_styled.{png,preview.jpg}` and `p{8,9}.bg.png` | no |
+| 3.4 | `puzzle-dojo/styled-v1/issue_001_page_{8,9}_puzzle_dojo_styled.preview.jpg`: committed historical previews, never written by a fresh render (Defect 003) | yes, unchanged |
 | 3.5 | `sprint-2026-12-13/validation.json` | yes |
 | 3.6 | `sprint-2026-12-13/proof/_generated/issue_001_ten_page_proof_sprint_2026_12_13.pdf` | no |
 | 3.6 | `sprint-2026-12-13/proof/issue_001_ten_page_proof_sprint_2026_12_13_contact_sheet.jpg`, `PROOF_MANIFEST.json` | yes |

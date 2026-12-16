@@ -8,10 +8,12 @@ carries the production candidate 2026-12-14 with the art integration (HQ Decisio
 Collector's File r4 with the HQ-confirmed feature-box title "COLLECTOR'S DESK"), Front Page v006 and the historical
 UP-020 correction (`../../candidate-2026-12-14/README.md`, `../WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md`).
 A file cannot name the commit that adds it, so the exact 40-character commit comes from HQ's message or the closure
-register; section 3 checks it out by that commit, in a **new, separate clone** (`C:\up-pr48`), and the runner stops if
+register; section 3 checks it out by that commit, in a **new, separate clone** (`C:\up-pr48b`), and the runner stops if
 `HEAD` is any other commit. Keep both earlier Windows runs untouched as evidence: the clone and `run-<time>` folder of
 the failed run at `0f12444` (Defects 001 and 002), and the focused v006 run at `348763b` (`C:\up-v006`, which passed).
-Do not render in either of those folders.
+Do not render in either of those folders, nor in `C:\up-pr48` (the run at `63baf65` that stopped at step 08 on
+Defects 003 and 004, `run-20261215-203013`): keep it as evidence and render the new checkpoint in a new clone
+(section 3 uses `C:\up-pr48b`).
 
 Defect 002: step 05 rebuilds the four 2026-12-13 UP-020 art candidates (pages 03, 05, 06, 07). It now builds them with
 the editorial copy of 2026-12-13 and checks each HTML against the SHA-256 recorded in `render_environment.json` before
@@ -66,12 +68,12 @@ The script records what was actually used (`pip-freeze.txt`, `python-version.txt
 
 Use a short folder without spaces. The checkout **must** keep LF line endings (section 5).
 
-Replace `<COMMIT>` with the controlling checkpoint commit, all 40 characters. `C:\up-pr48` must not exist yet.
+Replace `<COMMIT>` with the controlling checkpoint commit, all 40 characters. `C:\up-pr48b` must not exist yet.
 
 ```powershell
 $Commit = "<COMMIT>"
-git clone --config core.autocrlf=false https://github.com/egggggman/underground-press.git C:\up-pr48
-cd C:\up-pr48
+git clone --config core.autocrlf=false https://github.com/egggggman/underground-press.git C:\up-pr48b
+cd C:\up-pr48b
 git fetch origin issue-001/up020-historical-pin-2026-12-15
 git checkout --detach $Commit
 git rev-parse HEAD                                   # must print $Commit exactly
@@ -90,7 +92,7 @@ to PATH, then open a new PowerShell window. `.venv` is git-ignored.
 ## 4. Run
 
 ```powershell
-cd C:\up-pr48
+cd C:\up-pr48b
 .venv\Scripts\python.exe tools\render_preflight.py
 powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -ExpectCommit $Commit -V005Fit C:\up\issues\issue_001\production\page-1-portland\v005\issue_001_page_1_portland_candidate_v005.fit.json
 ```
@@ -115,7 +117,7 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 05b | `templates\newspaper-pages\build_candidate_hq20261214.py` (Pages 2, 3, 5, 6, 7, 10 of the 2026-12-14 candidate) |
 | 05c | `templates\newspaper-pages\build_candidate_art20261214.py` (Pages 9 and 10 with the accepted art and Collector's File r4) |
 | 06 | `templates\newspaper-pages\build_pages_5_10.py 10` (Page 10 only) |
-| 07 | `templates\puzzle-dojo\styled-v1\compose_press.py --profile stronger --pages 8,9` (Page 8 now carries the Decision 23 clue) |
+| 07 | `tools\compose_press_fresh.py --profile stronger --pages 8,9` (runs `styled-v1\compose_press.py` unchanged, with its previews sent to `styled-v1\_generated\`; the committed historical previews are never written, and the step stops if one changed: Defect 003. Page 8 now carries the Decision 23 clue) |
 | 07a | `templates\puzzle-dojo\original-v1\build_pack.py --out issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14` (playtest pack v2 PDFs) |
 | 08 | `tools\sprint_2026_12_13_checks.py --json ...\validation.json` |
 | 09 | `tools\validate_page1_candidate.py --v003` |
@@ -151,8 +153,8 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 0. Step 14 must end with `integrity PASSED`.
 1. `git-status-after.txt` must list only the tracked outputs in `RENDER_HANDOFF.md` section 4. If an HTML file appears
    in `git diff`, stop: discard it with `git checkout -- <file>` and report the difference instead of sending it.
-2. Make one patch of the tracked outputs: `git diff --binary > C:\up-pr48-render.patch`.
-3. Send back to Production: `C:\up-pr48-render.patch`, the whole `run-<time>` folder, and the three ten-page proof PDFs
+2. Make one patch of the tracked outputs: `git diff --binary > C:\up-pr48b-render.patch`.
+3. Send back to Production: `C:\up-pr48b-render.patch`, the whole `run-<time>` folder, and the three ten-page proof PDFs
    (`candidate-2026-12-14\proof-art20261214\_generated\issue_001_ten_page_proof_candidate_art_2026_12_14.pdf`, the
    current candidate; `candidate-2026-12-14\proof\_generated\issue_001_ten_page_proof_candidate_2026_12_14.pdf`; and
    `sprint-2026-12-13\proof\_generated\issue_001_ten_page_proof_sprint_2026_12_13.pdf`), plus the two playtest v2
@@ -167,6 +169,9 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 - Any step fails: send its `.out.log` and `.err.log`.
 - The runner says `HEAD is ..., not the controlling checkpoint`: nothing ran. Check out the exact commit (section 3);
   do not pass a different `-ExpectCommit` to make it go.
+- Step 07 `HISTORICAL PREVIEW CHANGED`: send `07_pages8_9_press.err.log`; do not restore or edit the previews to pass.
+- Step 08 `art20261214_pixels` FAIL: send `validation.json`. Page 9 is compared before press treatment (Defect 004); a
+  `treated_reproduces_from_layer: false` row means a treated Page 9 was not made from its own layer.
 - Step 14 `integrity FAILED`: send `integrity.json` and `14_integrity.out.log`; do not edit files to make it pass.
 - Step 05 `UP-020 HISTORICAL CHECKSUM MISMATCH`: nothing was written. Do not edit the HTML or `render_environment.json`
   to match; send `05_art_pages.err.log`.
