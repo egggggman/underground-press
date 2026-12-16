@@ -316,7 +316,8 @@ def test_windows_run_integrity_check(tmp_path, monkeypatch):
     stand_in = "issues/issue_001/production/page-1-portland/v006/issue_001_page_1_portland_candidate_v006.html"
     monkeypatch.setattr(I, "V006_PNG", stand_in)     # the v006 PNG is rendered on Windows; any committed file stands in
     good = _manifest(tmp_path, stand_in, I.sha(ROOT / stand_in))
-    rows = I.checks(manifest=good, changed_html=[])
+    monkeypatch.setattr(I, "VALIDATION", _validation(tmp_path))   # step 08's report is written on Windows
+    rows = I.checks(manifest=good, changed_html=[], validation=I.VALIDATION)
     assert all(r["ok"] for k, r in rows.items() if k != "checked_out_commit"), rows
     assert len([k for k in rows if k.startswith("up020_unchanged:")]) == 4
     # a final proof whose Page 1 is not v006, or a stale v006 sha, fails
@@ -494,3 +495,105 @@ def test_windows_runner_step_07_uses_the_preview_safe_wrapper():
     ps1 = (ROOT / "issues/issue_001/production/sprint-2026-12-13/windows-render/render_issue001.ps1").read_text(encoding="utf-8")
     line = next(l for l in ps1.splitlines() if l.startswith('Invoke-Step "07_pages8_9_press"'))
     assert "tools\\compose_press_fresh.py" in line and "styled-v1\\compose_press.py" not in line
+
+
+# HQ Defects 003 and 004 methodology acceptance (2026-12-16): the Windows gate must fail closed on missing inputs
+
+GATE_INPUTS = ["p9_base_layer", "p9_base_treated", "p9_cand_layer", "p9_cand_treated", "p10_base", "p10_cand"]
+
+
+def _gate_case(tmp_path, monkeypatch, have, require):
+    from PIL import Image, ImageOps
+    styled, cand = tmp_path / "styled", tmp_path / "cand"
+    g = cand / "_generated"
+    g.mkdir(parents=True)
+    styled.mkdir(parents=True)
+    monkeypatch.setattr(S, "STYLED_GEN", styled)
+    monkeypatch.setattr(S, "CAND", cand)
+    monkeypatch.setattr(S, "_treat9", lambda im: ImageOps.posterize(im.convert("RGB"), 4))
+    b9, b10 = Image.new("RGB", (2112, 3264), (230, 220, 200)), Image.new("RGB", (1584, 2448), (230, 220, 200))
+    files = {"p9_base_layer": (styled / "p9.bg.png", b9),
+             "p9_base_treated": (styled / "issue_001_page_9_puzzle_dojo_styled.png", S._treat9(b9)),
+             "p9_cand_layer": (g / "p9.bg.png", b9),
+             "p9_cand_treated": (g / "issue_001_page_9_puzzle_dojo_styled_candidate_art20261214.png", S._treat9(b9)),
+             "p10_base": (g / "issue_001_page_10_back_page_candidate_hq20261214.png", b10),
+             "p10_cand": (g / "issue_001_page_10_back_page_candidate_art20261214.png", b10)}
+    for k in have:
+        files[k][1].save(files[k][0])
+    return S.check_art20261214_pixels(require=require)
+
+
+def test_windows_gate_passes_only_with_all_six_inputs(tmp_path, monkeypatch):
+    ok, rows = _gate_case(tmp_path, monkeypatch, GATE_INPUTS, require=True)
+    assert ok is True, rows
+    assert not [r for r in rows if r.get("missing_inputs")]
+
+
+@pytest.mark.parametrize("gone", GATE_INPUTS)
+def test_windows_gate_fails_when_any_one_input_is_missing(tmp_path, monkeypatch, gone):
+    ok, rows = _gate_case(tmp_path, monkeypatch, [k for k in GATE_INPUTS if k != gone], require=True)
+    assert ok is False, rows
+    assert any(r.get("missing_inputs") for r in rows)
+
+
+@pytest.mark.parametrize("have", [[], ["p10_base", "p10_cand"], GATE_INPUTS[:4]])
+def test_windows_gate_fails_with_no_page_9_or_no_page_10_or_nothing(tmp_path, monkeypatch, have):
+    ok, rows = _gate_case(tmp_path, monkeypatch, have, require=True)
+    assert ok is False, rows
+
+
+def test_without_the_gate_flag_a_partial_render_was_accepted(tmp_path, monkeypatch):
+    """The 7917bde behaviour HQ asked about, kept for local runs without Chromium: a missing Page 9 is skipped."""
+    ok, _ = _gate_case(tmp_path, monkeypatch, ["p10_base", "p10_cand"], require=False)
+    assert ok is True
+    ok, _ = _gate_case(tmp_path / "empty", monkeypatch, [], require=False)
+    assert ok is None
+
+
+def test_sprint_checks_main_fails_closed_with_the_gate_flag(tmp_path, monkeypatch):
+    calls = []
+    def fake(require=False):
+        calls.append(require)
+        return (False, [{"page": "9", "missing_inputs": ["x"]}]) if require else (None, "not rendered")
+    passing = lambda: (True, [])
+    for name in ["check_bindings", "check_art_html", "check_v004_html", "check_protected", "check_candidate_hq20261214",
+                 "check_candidate_art20261214", "check_v004_pixels", "check_art_pixels"]:
+        monkeypatch.setattr(S, name, passing)
+    monkeypatch.setattr(S, "check_art20261214_pixels", fake)
+    assert S.main([]) == 0                              # local run: skipped
+    assert S.main([S.REQUIRE_FLAG]) == 1                # Windows gate: missing input fails
+    assert calls == [False, True]
+
+
+def test_windows_runner_step_08_requires_the_art20261214_inputs():
+    ps = (ROOT / "issues/issue_001/production/sprint-2026-12-13/windows-render/render_issue001.ps1").read_text(encoding="utf-8")
+    line = next(l for l in ps.splitlines() if l.startswith('Invoke-Step "08_sprint_checks"'))
+    assert '"--require-art20261214"' in line and S.REQUIRE_FLAG == "--require-art20261214"
+
+
+def _validation(tmp_path, rows=None, passed=True, name="validation.json"):
+    if rows is None:
+        rows = [{"page": "9", "changed_px": 10, "changed_outside_allowed_px": 0, "pass": True},
+                {"page": "10", "changed_px": 10, "changed_outside_allowed_px": 0, "pass": True},
+                {"page": "9", "image": "baseline", "treated_reproduces_from_layer": True, "differing_px": 0},
+                {"page": "9", "image": "candidate", "treated_reproduces_from_layer": True, "differing_px": 0}]
+    v = tmp_path / name
+    v.write_text(json.dumps({"art20261214_pixels": {"pass": passed, "detail": rows}}), encoding="utf-8")
+    return v
+
+
+def test_integrity_requires_a_complete_art20261214_result(tmp_path):
+    import check_windows_run_integrity as I
+    assert I.art20261214_complete(_validation(tmp_path))["ok"] is True
+    full = json.loads(_validation(tmp_path).read_text())["art20261214_pixels"]["detail"]
+    bad = {"missing_report": tmp_path / "absent.json",
+           "skipped": _validation(tmp_path, rows="not rendered", passed=None, name="a.json"),
+           "failed": _validation(tmp_path, passed=False, name="b.json"),
+           "no_page_10": _validation(tmp_path, [r for r in full if r["page"] != "10"], name="c.json"),
+           "no_page_9_untreated": _validation(tmp_path, [r for r in full if not (r["page"] == "9" and "pass" in r)], name="d.json"),
+           "no_baseline_reconstruction": _validation(tmp_path, [r for r in full if r.get("image") != "baseline"], name="e.json"),
+           "candidate_not_reconstructed": _validation(tmp_path, full[:3] + [dict(full[3], treated_reproduces_from_layer=False)], name="f.json"),
+           "missing_input_row": _validation(tmp_path, full + [{"page": "10", "pass": False, "missing_inputs": ["x"]}], name="g.json")}
+    for why, v in bad.items():
+        assert I.art20261214_complete(v)["ok"] is False, why
+

@@ -8,6 +8,11 @@ the Windows run to show, and writes them to a JSON report when --json is given:
 2. No committed HTML was overwritten: `git diff` lists no tracked .html file, and the four 2026-12-13 UP-020
    historical candidates still match the SHA-256 recorded in render_environment.json.
 
+3. Step 08 ran the art20261214 pixel check completely (HQ Defects 003 and 004 methodology acceptance, 2026-12-16):
+   validation.json must report art20261214_pixels as passed, with a passing Page 9 untreated comparison, passing exact
+   reconstructions of both treated Page 9 images (baseline and candidate), a passing Page 10 comparison, and no
+   missing input. A skipped, partial or missing result fails.
+
 It also records the checked-out commit (and, with --expect-commit, fails if it is a different one).
 
     python tools/check_windows_run_integrity.py [--expect-commit <40-hex sha>] [--json <report.json>]
@@ -23,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROD = ROOT / "issues/issue_001/production"
 RECORD = PROD / "sprint-2026-12-13/render_environment.json"
 FINAL = PROD / "candidate-2026-12-14/proof-art20261214/PROOF_MANIFEST.json"
+VALIDATION = PROD / "sprint-2026-12-13/validation.json"
 V006_PNG = "issues/issue_001/production/page-1-portland/v006/issue_001_page_1_portland_candidate_v006.png"
 V006_HTML = "page-1-portland/v006/issue_001_page_1_portland_candidate_v006.html"
 UP020 = [f"sprint-2026-12-13/pages/issue_001_page_{s}_art_candidate_up020.html" for s in (
@@ -37,7 +43,25 @@ def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 
 
-def checks(expect_commit=None, manifest=FINAL, record=RECORD, changed_html=None):
+def art20261214_complete(validation=VALIDATION):
+    """Step 08's art20261214_pixels result is present, passed, complete and has no missing input."""
+    v = Path(validation)
+    if not v.exists():
+        return {"ok": False, "missing": str(v)}
+    res = json.loads(v.read_text(encoding="utf-8")).get("art20261214_pixels") or {}
+    rows = res.get("detail") if isinstance(res.get("detail"), list) else []
+    def has(**want):
+        return any(all(r.get(k) == x for k, x in want.items()) for r in rows)
+    need = {"page_9_untreated_comparison": has(page="9", **{"pass": True}),
+            "page_9_baseline_reconstruction": has(page="9", image="baseline", treated_reproduces_from_layer=True),
+            "page_9_candidate_reconstruction": has(page="9", image="candidate", treated_reproduces_from_layer=True),
+            "page_10_comparison": has(page="10", **{"pass": True})}
+    missing = [r for r in rows if r.get("missing_inputs")]
+    ok = res.get("pass") is True and all(need.values()) and not missing
+    return {"ok": ok, "pass": res.get("pass"), "required": need, "missing_inputs": [m["missing_inputs"] for m in missing]}
+
+
+def checks(expect_commit=None, manifest=FINAL, record=RECORD, changed_html=None, validation=VALIDATION):
     rows = {}
     head = git("rev-parse", "HEAD").strip()
     rows["checked_out_commit"] = {"ok": not expect_commit or head == expect_commit, "head": head,
@@ -64,6 +88,9 @@ def checks(expect_commit=None, manifest=FINAL, record=RECORD, changed_html=None)
         p = PROD / key
         got = p.exists() and sha(p)
         rows[f"up020_unchanged:{key.split('/')[-1]}"] = {"ok": bool(recorded.get(key)) and got == recorded.get(key), "sha256": got}
+
+    # 3. The art20261214 pixel check ran completely in step 08
+    rows["art20261214_pixels_complete"] = art20261214_complete(validation)
     return rows
 
 

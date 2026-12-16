@@ -97,7 +97,8 @@ Invoke-Step "07_pages8_9_press"  @("tools\lf_run.py", "tools\compose_press_fresh
 Invoke-Step "07a_playtest_v2"    @("tools\lf_run.py", "templates\puzzle-dojo\original-v1\build_pack.py", "--out", "issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14")
 
 # 3.5 Checks
-Invoke-Step "08_sprint_checks"   @("tools\lf_run.py", "tools\sprint_2026_12_13_checks.py", "--json", "$Sprint\validation.json")
+# --require-art20261214: a missing Page 9 or Page 10 comparison input fails this step instead of being skipped
+Invoke-Step "08_sprint_checks"   @("tools\lf_run.py", "tools\sprint_2026_12_13_checks.py", "--require-art20261214", "--json", "$Sprint\validation.json")
 Invoke-Step "09_page1_guard"     @("tools\validate_page1_candidate.py", "--v003")
 Invoke-Step "09a_page1_v006"     @("tools\validate_page1_candidate.py", "--v006")
 Invoke-Step "09b_candidate_copy" @("tools\validate_pages_5_10_content.py", "--candidate")
@@ -133,8 +134,9 @@ Get-ChildItem -Path $Outputs -Recurse -File -ErrorAction SilentlyContinue |
 & git diff --stat | Set-Content -Encoding utf8 (Join-Path $Log "git-diff-stat-after.txt")
 
 # 14. Integrity (HQ Windows Proof Continuation, 2026-12-15; reads only): the final ten-page proof's Page 1 is Front
-# Page v006, no tracked HTML changed, the four 2026-12-13 UP-020 candidates match their recorded SHA-256, and HEAD is
-# the controlling checkpoint when -ExpectCommit is given. Runs last so the checksums above exist even if it fails.
+# Page v006, no tracked HTML changed, the four 2026-12-13 UP-020 candidates match their recorded SHA-256, step 08's
+# validation.json holds a complete passing art20261214_pixels result (Page 9 untreated comparison, both treated Page 9
+# reconstructions, Page 10 comparison), and HEAD is the controlling checkpoint when -ExpectCommit is given. Runs last so the checksums above exist even if it fails.
 $IntegrityArgs = @("tools\check_windows_run_integrity.py", "--json", (Join-Path $Log "integrity.json"))
 if ($ExpectCommit) { $IntegrityArgs += @("--expect-commit", $ExpectCommit.Trim().ToLower()) }
 Invoke-Step "14_integrity" $IntegrityArgs

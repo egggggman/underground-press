@@ -22,6 +22,14 @@ feature-box title (`directives/HQ_ISSUE_001_WINDOWS_PROOF_AUTHORIZATION_2026-12-
 it. A new step 14 (`tools/check_windows_run_integrity.py`, reads only) shows that the final ten-page proof's Page 1 is
 Front Page v006 and that no committed HTML changed, including the four 2026-12-13 UP-020 candidates.
 
+## 0f. Fail-closed Windows gate (HQ methodology acceptance, 2026-12-16)
+
+HQ accepted the Defect 003 and 004 approach and asked that a missing comparison input can never give an accepted run
+(`directives/HQ_DEFECTS_003_004_METHODOLOGY_ACCEPTANCE_2026-12-16.md`). At `7917bde` it could, because a missing
+Page 9 or Page 10 input was skipped. Step 08 now passes `--require-art20261214`, so any missing input fails, and step 14
+checks that `validation.json` holds a complete passing result (Page 9 untreated comparison, both treated Page 9
+reconstructions, Page 10 comparison). Details: `WINDOWS_PROOF_DEFECTS_003_004_2026-12-15.md` section F.
+
 ## 0e. Windows Proof Defects 003 and 004 (2026-12-15)
 
 The PR #48 run at `63baf65` (`run-20261215-203013`, `C:\up-pr48`, kept as evidence) stopped at step 08 on two defects

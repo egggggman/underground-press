@@ -1,0 +1,10 @@
+# Gate probe after the correction: art20261214_pixels with --require-art20261214, as step 08 now calls it.
+all six inputs present                     -> PASS (gate continues)
+missing p9_base_layer                      -> FAIL (gate stops)
+missing p9_base_treated                    -> FAIL (gate stops)
+missing p9_cand_layer                      -> FAIL (gate stops)
+missing p9_cand_treated                    -> FAIL (gate stops)
+missing p10_base                           -> FAIL (gate stops)
+missing p10_cand                           -> FAIL (gate stops)
+all Page 9 inputs missing                  -> FAIL (gate stops)
+all six inputs missing                     -> FAIL (gate stops)

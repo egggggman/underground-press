@@ -339,7 +339,7 @@ def _treat9(img):
     return PT.treat(img, "stronger", seed=P9_SEED, rects=rects, paper_zones=P9_ZONES)
 
 
-def check_page9_treatment_reproduces():
+def check_page9_treatment_reproduces(require=False):
     """HQ Windows Proof Defect 004: each treated Page 9 (styled master baseline and art candidate) must equal the press
     treatment of its own full-page layer with the same parameters, so both come from the same deterministic process."""
     import numpy as np
@@ -350,6 +350,10 @@ def check_page9_treatment_reproduces():
     rows, ok, ran = [], True, False
     for k, (layer, treated) in pairs.items():
         if not (layer.exists() and treated.exists()):
+            if require:   # Windows gate: a missing input is a failure, never a skip
+                ran, ok = True, False
+                rows.append({"page": "9", "image": k, "treated_reproduces_from_layer": False,
+                             "missing_inputs": [_rel(f) for f in (layer, treated) if not f.exists()]})
             continue
         ran = True
         want = np.asarray(_treat9(Image.open(layer).convert("RGB")).convert("RGB"))
@@ -361,7 +365,12 @@ def check_page9_treatment_reproduces():
     return (ok if ran else None), rows
 
 
-def check_art20261214_pixels():
+def _rel(p):
+    p = Path(p)
+    return p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)
+
+
+def check_art20261214_pixels(require=False):
     """Rendered Page 9 / Page 10 art candidates against their same-environment baselines (styled-v1 Page 9; candidate
     2026-12-14 Page 10): every changed pixel must lie inside the regions this change touches, plus a 6 pt margin.
     Page 9 compares the full-page layers before press treatment (compose_press's p9.bg.png of each run): the press
@@ -377,6 +386,9 @@ def check_art20261214_pixels():
     rows, ok, ran = [], True, False
     for k, (base, cand, regions) in pairs.items():
         if not (base.exists() and cand.exists()):
+            if require:   # Windows gate: a missing input is a failure, never a skip
+                ran, ok = True, False
+                rows.append({"page": k, "pass": False, "missing_inputs": [_rel(f) for f in (base, cand) if not f.exists()]})
             continue
         ran = True
         a = np.asarray(Image.open(base).convert("RGB")).astype(int)
@@ -393,7 +405,7 @@ def check_art20261214_pixels():
         outside = int((m & ~allow).sum())
         ok &= outside == 0
         rows.append({"page": k, "changed_px": int(m.sum()), "changed_outside_allowed_px": outside, "pass": outside == 0})
-    t_ok, t_rows = check_page9_treatment_reproduces()
+    t_ok, t_rows = check_page9_treatment_reproduces(require)
     if t_ok is not None:
         ran = True
         ok &= t_ok
@@ -401,11 +413,17 @@ def check_art20261214_pixels():
     return (ok if ran else None), rows or "not rendered"
 
 
+# The Windows runner (step 08) passes this flag: every art20261214_pixels input (Page 9 untreated layers, both treated
+# Page 9 images with their exact reconstruction, and the Page 10 pair) must then exist, so a missing input FAILS the
+# run instead of being skipped. Without the flag (Linux, no Chromium) the check is skipped when nothing is rendered.
+REQUIRE_FLAG = "--require-art20261214"
+
+
 def main(argv):
     res, ok = {}, True
     for name, fn in [("bindings", check_bindings), ("art_html", check_art_html), ("v004_html", check_v004_html),
                      ("protected", check_protected), ("candidate_hq20261214", check_candidate_hq20261214), ("candidate_art20261214", check_candidate_art20261214), ("v004_pixels", check_v004_pixels), ("art_pixels", check_art_pixels), ("art20261214_pixels", check_art20261214_pixels)]:
-        r, detail = fn()
+        r, detail = fn(require=True) if (name == "art20261214_pixels" and REQUIRE_FLAG in argv) else fn()
         res[name] = {"pass": r, "detail": detail}
         print(f"{name:12s} {'SKIPPED (not rendered)' if r is None else ('PASS' if r else 'FAIL')}")
         if r is False:

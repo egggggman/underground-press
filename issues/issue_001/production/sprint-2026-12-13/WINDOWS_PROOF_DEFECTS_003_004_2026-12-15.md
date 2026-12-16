@@ -97,3 +97,42 @@ On the Windows workstation, as HQ directs: `C:\up-pr48` (the two rewritten previ
 Render the new controlling checkpoint in a new clone, `C:\up-pr48b` (`windows-render/RENDER_WINDOWS.md`). Expected:
 step 07 prints `historical previews unchanged`; step 08 `protected` and `art20261214_pixels` PASS; step 14
 `integrity PASSED`.
+
+## F. Fail-closed Windows gate (HQ methodology acceptance, 2026-12-16)
+
+HQ accepted the Defect 003 correction and the Defect 004 method in principle, and asked for proof that the Windows run
+cannot be accepted with a missing comparison input (`directives/HQ_DEFECTS_003_004_METHODOLOGY_ACCEPTANCE_2026-12-16.md`).
+
+**Finding at `7917bde`: it could.** `art20261214_pixels` skipped any Page 9 or Page 10 pair whose files were missing and
+reported PASS when at least one pair ran, or SKIPPED (exit 0) when none did. Step 08 fails only on exit code 1, and
+step 14 did not look at the pixel check. Probe (`evidence/GATE_PROBE_7917bde_RED.txt`): each of the six inputs missing,
+all Page 9 inputs missing, all PASS; all six missing, SKIPPED. Nothing later in the runner catches it.
+
+**Correction (narrow; no threshold, region or margin change):**
+
+1. `tools/sprint_2026_12_13_checks.py`: with `--require-art20261214`, a missing Page 9 untreated layer, a missing treated
+   Page 9 image (so its exact reconstruction cannot run), or a missing Page 10 image is a FAIL row with
+   `missing_inputs`, never a skip. Without the flag (Linux, no Chromium) behaviour is unchanged.
+2. `windows-render/render_issue001.ps1`: step 08 passes `--require-art20261214`.
+3. `tools/check_windows_run_integrity.py` (step 14, reads only): new row `art20261214_pixels_complete` fails unless
+   step 08's `validation.json` reports `art20261214_pixels` passed with a passing Page 9 untreated comparison, passing
+   exact reconstructions of both treated Page 9 images, a passing Page 10 comparison, and no missing input. A missing,
+   skipped, partial or failed result fails, so a run without the flag cannot pass either.
+
+After the correction the same probe fails every missing-input case (`evidence/GATE_PROBE_FAIL_CLOSED_GREEN.txt`).
+
+| HQ confirmation | Where it is enforced |
+|---|---|
+| Both Page 9 untreated images mandatory | step 08 with the flag; step 14 requires the Page 9 untreated row |
+| Both treated images and exact reconstruction mandatory | step 08 with the flag; step 14 requires baseline and candidate reconstruction rows, true |
+| Page 10 comparison mandatory | step 08 with the flag; step 14 requires the Page 10 row |
+| Missing inputs cannot produce an accepted run | step 08 exits 1 on any missing input; step 14 fails on a missing, skipped or partial result |
+| Original RED evidence preserved | on the Windows workstation, untouched (section C); nothing here edits or replaces it |
+| Protected preview checksums unchanged | committed previews still `6696e4fc…4b36` (Page 8) and `e482830e…0089` (Page 9); step 07 guard and step 08 `protected` |
+
+Regression tests (14 new, `tests/test_sprint_2026_12_13.py`): all six inputs pass; each single missing input fails (6);
+no Page 9, no Page 10, nothing rendered fail (3); the 7917bde skip behaviour without the flag (kept for local runs);
+`main` exits 1 with the flag and 0 without; runner step 08 carries the flag; the step 14 row passes a complete result and
+fails a missing report, a skipped result, a failed result, no Page 10, no Page 9 untreated row, no baseline
+reconstruction, a candidate not reconstructed, and a missing-input row.
+

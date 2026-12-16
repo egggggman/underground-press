@@ -214,5 +214,19 @@
    "same_input_twice_px": 0
   },
   "outputs_sha256": "unchanged"
+ },
+ "hq_defects_003_004_methodology_acceptance_2026-12-16": {
+  "directive": "directives/HQ_DEFECTS_003_004_METHODOLOGY_ACCEPTANCE_2026-12-16.md",
+  "finding_at_7917bde": "art20261214_pixels skipped missing Page 9 or Page 10 inputs: PASS with any one pair, SKIPPED (exit 0) with none; step 08 and step 14 did not catch it",
+  "correction": [
+   "sprint_2026_12_13_checks.py --require-art20261214: missing input = FAIL row with missing_inputs",
+   "runner step 08 passes the flag",
+   "check_windows_run_integrity.py row art20261214_pixels_complete reads validation.json"
+  ],
+  "unchanged": "authorized regions, 6 pt margin, zero unauthorized changed pixels, protected paths, recorded checksums",
+  "evidence": [
+   "evidence/GATE_PROBE_7917bde_RED.txt",
+   "evidence/GATE_PROBE_FAIL_CLOSED_GREEN.txt"
+  ]
  }
 }

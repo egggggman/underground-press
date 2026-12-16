@@ -119,7 +119,7 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 06 | `templates\newspaper-pages\build_pages_5_10.py 10` (Page 10 only) |
 | 07 | `tools\compose_press_fresh.py --profile stronger --pages 8,9` (runs `styled-v1\compose_press.py` unchanged, with its previews sent to `styled-v1\_generated\`; the committed historical previews are never written, and the step stops if one changed: Defect 003. Page 8 now carries the Decision 23 clue) |
 | 07a | `templates\puzzle-dojo\original-v1\build_pack.py --out issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14` (playtest pack v2 PDFs) |
-| 08 | `tools\sprint_2026_12_13_checks.py --json ...\validation.json` |
+| 08 | `tools\sprint_2026_12_13_checks.py --require-art20261214 --json ...\validation.json` (a missing Page 9 or Page 10 comparison input fails, never skips) |
 | 09 | `tools\validate_page1_candidate.py --v003` |
 | 09a | `tools\validate_page1_candidate.py --v006` |
 | 09b | `tools\validate_pages_5_10_content.py --candidate` |
@@ -130,7 +130,7 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 | 13 | `tools\build_sprint_proof.py proof` |
 | 13a | `tools\build_sprint_proof.py proof-hq20261214` (ten-page proof of the 2026-12-14 candidate before the art integration) |
 | 13b | `tools\build_sprint_proof.py proof-art20261214` (ten-page proof of the current candidate: all ten pages with accepted art) |
-| 14 | `tools\check_windows_run_integrity.py --expect-commit <COMMIT> --json ...\integrity.json` (reads only; after the checksums are written): the final proof's Page 1 is Front Page v006 (its `PROOF_MANIFEST.json` names the v006 PNG with that PNG's SHA-256, and the v006 HTML matches its recorded SHA-256); `git diff` lists no tracked HTML; the four 2026-12-13 UP-020 HTML files match `render_environment.json`; `HEAD` is the expected commit |
+| 14 | `tools\check_windows_run_integrity.py --expect-commit <COMMIT> --json ...\integrity.json` (reads only; after the checksums are written): the final proof's Page 1 is Front Page v006 (its `PROOF_MANIFEST.json` names the v006 PNG with that PNG's SHA-256, and the v006 HTML matches its recorded SHA-256); `git diff` lists no tracked HTML; the four 2026-12-13 UP-020 HTML files match `render_environment.json`; `validation.json` holds a complete passing `art20261214_pixels` (Page 9 untreated comparison, both treated Page 9 reconstructions, Page 10 comparison, no missing input); `HEAD` is the expected commit |
 
 Logs, versions, `checkout.txt` (the commit and branch rendered), `integrity.json` and `OUTPUT_SHA256.txt` go to `windows-render\generated\run-<time>\` (git-ignored). To repeat a run after
 fixing a failure, run the script again; add `-SkipPreflight` only if the preflight already passed on this machine.
@@ -172,6 +172,8 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 - Step 07 `HISTORICAL PREVIEW CHANGED`: send `07_pages8_9_press.err.log`; do not restore or edit the previews to pass.
 - Step 08 `art20261214_pixels` FAIL: send `validation.json`. Page 9 is compared before press treatment (Defect 004); a
   `treated_reproduces_from_layer: false` row means a treated Page 9 was not made from its own layer.
+- Step 08 `art20261214_pixels` FAIL with `missing_inputs`: a comparison image was not rendered. Send `validation.json` and
+  the step 05c and 07 logs; do not copy images in or rerun without the flag.
 - Step 14 `integrity FAILED`: send `integrity.json` and `14_integrity.out.log`; do not edit files to make it pass.
 - Step 05 `UP-020 HISTORICAL CHECKSUM MISMATCH`: nothing was written. Do not edit the HTML or `render_environment.json`
   to match; send `05_art_pages.err.log`.
