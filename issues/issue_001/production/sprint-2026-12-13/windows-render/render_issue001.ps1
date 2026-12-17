@@ -6,6 +6,16 @@ Read RENDER_WINDOWS.md first. Run from the repository root, after setup (section
 
 It runs the steps of RENDER_HANDOFF.md section 3 in order, stops at the first failure, keeps a log per step and
 writes checksums of every output. It never installs, downloads, commits, pushes or merges anything.
+
+Continuing a run that passed steps 00-11 and stopped at step 12 (Windows Proof Defect 006, HQ 2026-12-17):
+
+    ... render_issue001.ps1 -ExpectCommit <controlling commit> -ResumeRun <that run's generated\run-<time> folder>
+
+writes a new run-<time>-resume folder (the failed run's folder is never written), checks continuity (no rendering input
+changed since the commit the run rendered, the failed run reached step 12, no output written since), repeats no
+rendering step (01-07a), re-runs the checks 08-11
+against the existing outputs (step 08's validation.json must come out byte-identical), then runs 12, 13, 13a, 13b,
+confirms no step 01-11 output changed, and runs step 14. RENDER_WINDOWS.md section 4a.
 Review proofs only: not visual, print or publication approval.
 #>
 [CmdletBinding()]
@@ -13,7 +23,8 @@ param(
     [string]$Python = ".venv\Scripts\python.exe",   # the project venv made in setup
     [switch]$SkipPreflight,                         # only to re-run after a fixed failure; the preflight must pass once
     [string]$V005Fit = "",                          # optional: fit.json of the failed Windows v005 run, to check v006 changed no neighbouring zone
-    [string]$ExpectCommit = ""                      # the controlling checkpoint commit (40 hex); the run stops if HEAD is another commit
+    [string]$ExpectCommit = "",                     # the controlling checkpoint commit (40 hex); the run stops if HEAD is another commit
+    [string]$ResumeRun = ""                         # a run folder that passed steps 00-11 and stopped at step 12: continue it (needs -ExpectCommit)
 )
 
 Set-StrictMode -Version Latest
@@ -32,12 +43,21 @@ if ($ExpectCommit -and $Head -ne $ExpectCommit.Trim().ToLower()) {
     throw "HEAD is $Head, not the controlling checkpoint $ExpectCommit. Check out that exact commit (RENDER_WINDOWS.md section 3)."
 }
 
+$Resume = [bool]$ResumeRun
+if ($Resume) {
+    if (-not $ExpectCommit) { throw "-ResumeRun needs -ExpectCommit <controlling commit>." }
+    if (-not (Test-Path $ResumeRun -PathType Container)) { throw "Run folder not found: $ResumeRun" }
+    $ResumeRun = (Resolve-Path $ResumeRun).Path
+}
+
 $Sprint = "issues\issue_001\production\sprint-2026-12-13"
 $Out = Join-Path $Sprint "windows-render\generated"           # git-ignored (issues/**/generated/)
 $Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-$Log = Join-Path $Out "run-$Stamp"
-New-Item -ItemType Directory -Force -Path $Log | Out-Null
-"commit $Head`nbranch $((& git rev-parse --abbrev-ref HEAD).Trim())`nexpected $(if ($ExpectCommit) { $ExpectCommit } else { 'not given' })" |
+$Log = Join-Path $Out ("run-$Stamp" + $(if ($Resume) { "-resume" } else { "" }))
+if (Test-Path $Log) { throw "Log folder $Log already exists; wait a second and run again." }
+New-Item -ItemType Directory -Path $Log | Out-Null
+"commit $Head`nbranch $((& git rev-parse --abbrev-ref HEAD).Trim())`nexpected $(if ($ExpectCommit) { $ExpectCommit } else { 'not given' })" +
+    $(if ($Resume) { "`nresumed_from $ResumeRun`nresume_step 12_pytest" } else { "" }) |
     Set-Content -Encoding utf8 (Join-Path $Log "checkout.txt")
 
 function Invoke-Step {
@@ -54,6 +74,11 @@ function Invoke-Step {
     }
 }
 
+# Resume only: before anything else, check the failed run and record its folder and the outputs (writes only into $Log)
+if ($Resume) {
+    Invoke-Step "R0_continuity_before" @("tools\check_resume_continuity.py", "before", "--run", $ResumeRun, "--log", $Log, "--expect-commit", $ExpectCommit.Trim().ToLower())
+}
+
 # 0. Record versions (pip freeze, Playwright, tesseract), then preflight (reads only)
 & $Py -c "import platform; print(platform.python_version(), platform.platform())" | Set-Content -Encoding utf8 (Join-Path $Log "python-version.txt")
 & $Py -m pip freeze | Set-Content -Encoding utf8 (Join-Path $Log "pip-freeze.txt")
@@ -63,7 +88,13 @@ try {
     (& tesseract --version 2>&1 | Select-Object -First 1 | Out-String) | Set-Content -Encoding utf8 (Join-Path $Log "tesseract-version.txt")
 } catch { "tesseract not found" | Set-Content -Encoding utf8 (Join-Path $Log "tesseract-version.txt") }
 finally { $ErrorActionPreference = "Stop" }
-if (-not $SkipPreflight) { Invoke-Step "00_preflight" @("tools\render_preflight.py", "--json", (Join-Path $Log "preflight.json")) }
+if ($Resume) {
+    # always runs on a resume: every pinned package (requirements-windows.txt), Chromium, tesseract, recorded HTML
+    # checksums, no tracked HTML changed, font subsets present
+    Invoke-Step "R00_preflight_resume" @("tools\render_preflight.py", "--resume", "--json", (Join-Path $Log "preflight.json"))
+} elseif (-not $SkipPreflight) { Invoke-Step "00_preflight" @("tools\render_preflight.py", "--json", (Join-Path $Log "preflight.json")) }
+
+if (-not $Resume) {
 
 # 3.1 Fonts: restore the subsets embedded in the committed pages (never fetch_fonts.py for these proofs)
 Invoke-Step "01_restore_fonts" @("tools\lf_run.py", "tools\restore_committed_font_subsets.py")
@@ -95,10 +126,18 @@ Invoke-Step "06_page10"          @("tools\lf_run.py", "templates\newspaper-pages
 Invoke-Step "07_pages8_9_press"  @("tools\lf_run.py", "tools\compose_press_fresh.py", "--profile", "stronger", "--pages", "8,9")
 # Puzzle Dojo playtest pack v2 (Decision 23 LAMP clue); original-v1 PDFs stay as the v1 pack
 Invoke-Step "07a_playtest_v2"    @("tools\lf_run.py", "templates\puzzle-dojo\original-v1\build_pack.py", "--out", "issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14")
+}
 
 # 3.5 Checks
 # --require-art20261214: a missing Page 9 or Page 10 comparison input fails this step instead of being skipped
+if ($Resume) {
+    # the failed run's validation.json stays as it is; the re-run must reproduce it byte for byte from the same outputs
+    # (both step 08 lines start at column 1: tests/test_sprint_2026_12_13.py reads the first one)
+Invoke-Step "08_sprint_checks"   @("tools\lf_run.py", "tools\sprint_2026_12_13_checks.py", "--require-art20261214", "--json", (Join-Path $Log "validation.json"))
+    Invoke-Step "R08_validation_compare" @("tools\check_resume_continuity.py", "validation", "--log", $Log)
+} else {
 Invoke-Step "08_sprint_checks"   @("tools\lf_run.py", "tools\sprint_2026_12_13_checks.py", "--require-art20261214", "--json", "$Sprint\validation.json")
+}
 Invoke-Step "09_page1_guard"     @("tools\validate_page1_candidate.py", "--v003")
 Invoke-Step "09a_page1_v006"     @("tools\validate_page1_candidate.py", "--v006")
 Invoke-Step "09b_candidate_copy" @("tools\validate_pages_5_10_content.py", "--candidate")
@@ -132,6 +171,8 @@ Get-ChildItem -Path $Outputs -Recurse -File -ErrorAction SilentlyContinue |
     Set-Content -Encoding utf8 (Join-Path $Log "OUTPUT_SHA256.txt")
 & git status --porcelain | Set-Content -Encoding utf8 (Join-Path $Log "git-status-after.txt")
 & git diff --stat | Set-Content -Encoding utf8 (Join-Path $Log "git-diff-stat-after.txt")
+# Resume only: no output of steps 01-11 changed during the resume; new or changed files only in the three proof folders
+if ($Resume) { Invoke-Step "R13_continuity_after" @("tools\check_resume_continuity.py", "after", "--log", $Log) }
 
 # 14. Integrity (HQ Windows Proof Continuation, 2026-12-15; reads only): the final ten-page proof's Page 1 is Front
 # Page v006, no tracked HTML changed, the four 2026-12-13 UP-020 candidates match their recorded SHA-256, step 08's

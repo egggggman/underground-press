@@ -1,0 +1,14 @@
+# Python packages for the Issue 001 Windows render (render_issue001.ps1, steps 00-14). Exact versions.
+# One source of truth: RENDER_WINDOWS.md section 3 installs this file, and tools/render_preflight.py fails when any
+# package here is missing or at another version. Windows Proof Defect 006 (HQ, 2026-12-17): step 12 (pytest) imports
+# scripts/build_component_library.py through tests/test_tooling.py, and that script needs reportlab; the earlier install
+# line had no reportlab. reportlab 5.0.1 and its dependency charset-normalizer 3.5.1 are the versions of the established
+# development environment (cloud computer venv, where the full suite passes).
+playwright==1.66.0
+pillow==13.0.0
+numpy==2.5.3
+scipy==1.18.1
+pytest==9.1.1
+fonttools==4.69.1
+reportlab==5.0.1
+charset-normalizer==3.5.1

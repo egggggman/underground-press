@@ -43,7 +43,9 @@ Not tried on Windows yet: no Windows machine is available to Production. The Pyt
 | File | What it does |
 |---|---|
 | `render_issue001.ps1` | Runs every step in order, stops at the first failure, writes one log per step, records versions and SHA-256 of every output. Installs, downloads, commits and pushes nothing. |
-| `../../../../../tools/render_preflight.py` | Reads the machine and the checkout and says PASS or FAIL per check (Python 3.13, Playwright 1.66.0, Chromium present, scipy, tesseract, clean checkout, LF line endings, recorded HTML checksums, font subsets). Changes nothing. |
+| `../../../../../tools/render_preflight.py` | Reads the machine and the checkout and says PASS or FAIL per check (Python 3.13, every package of `requirements-windows.txt` at its exact version, Chromium present, tesseract, clean checkout, LF line endings, recorded HTML checksums, font subsets). Changes nothing. |
+| `requirements-windows.txt` | The exact Python packages for every step, 00 to 14 (Windows Proof Defect 006: reportlab 5.0.1 and charset-normalizer 3.5.1 were missing from the earlier install line, so step 12 failed). Section 3 installs it; the preflight fails if any package in it is missing or at another version. |
+| `../../../../../tools/check_resume_continuity.py` | Guards a run continued at step 12 (section 4a): same commit, the failed run reached step 12 and no output changed since, step 08 reproduces its `validation.json` byte for byte, and no step 01-11 output changes during the resume. Writes only into the new resume folder. |
 | `../../../../../tools/lf_run.py` | Runs a repository script so the text files it writes keep LF line endings (see section 5). |
 
 ## 2. Versions
@@ -60,6 +62,8 @@ Not tried on Windows yet: no Windows machine is available to Production. The Pyt
 | pytest | 9.1.1 | PyPI |
 | fontTools | 4.69.1 (optional; only `fetch_fonts.py` uses it, and these proofs do not) | PyPI |
 | scipy | 1.18.1 (installed and tested on the cloud computer 2026-12-14 under Nick's authorization; press-treatment tests 8/8 pass) | PyPI |
+| reportlab | **5.0.1** exactly (step 12: `tests/test_tooling.py` loads `scripts/build_component_library.py`, which imports it; Windows Proof Defect 006) | PyPI |
+| charset-normalizer | **3.5.1** exactly (a reportlab dependency; pip would otherwise pick a newer one) | PyPI |
 | tesseract | 5.x command line, on PATH; record the version | the Windows build that the tesseract-ocr project's documentation points to |
 
 The script records what was actually used (`pip-freeze.txt`, `python-version.txt`, `playwright-version.txt`,
@@ -83,7 +87,7 @@ git status --porcelain                               # must print nothing
 
 py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install --upgrade pip
-.venv\Scripts\python.exe -m pip install playwright==1.66.0 pillow==13.0.0 numpy==2.5.3 pytest==9.1.1 fonttools==4.69.1 scipy==1.18.1
+.venv\Scripts\python.exe -m pip install -r issues\issue_001\production\sprint-2026-12-13\windows-render\requirements-windows.txt
 .venv\Scripts\python.exe -m playwright install chromium
 ```
 
@@ -135,6 +139,43 @@ change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` sectio
 
 Logs, versions, `checkout.txt` (the commit and branch rendered), `integrity.json` and `OUTPUT_SHA256.txt` go to `windows-render\generated\run-<time>\` (git-ignored). To repeat a run after
 fixing a failure, run the script again; add `-SkipPreflight` only if the preflight already passed on this machine.
+A run that passed steps 00-11 and stopped at step 12 can instead be continued (section 4a).
+
+## 4a. Continue a run that stopped at step 12 (Windows Proof Defect 006, 2026-12-17)
+
+Only for a run that passed steps 00-11 and failed at step 12. Check out, in the same clone, the commit that carries the
+resume (`$Commit` below; it may be the commit the run rendered, or a later commit on PR #48 that changes only the
+resume tooling, its tests and documents, which step R0 checks). The checkout keeps every rendered output and the
+tracked outputs the run changed. Install the packages into the same `.venv` (installing touches no file in the checkout), then:
+
+```powershell
+cd C:\up-pr48c
+$Commit = "<COMMIT>"
+git status --porcelain > C:\up-pr48c-status-before-resume.txt   # outside the clone; the tracked outputs the run changed
+git fetch origin issue-001/up020-historical-pin-2026-12-15
+git checkout --detach $Commit
+git rev-parse HEAD                                   # must print $Commit exactly
+git status --porcelain                               # must list the same files as C:\up-pr48c-status-before-resume.txt
+.venv\Scripts\python.exe -m pip install -r issues\issue_001\production\sprint-2026-12-13\windows-render\requirements-windows.txt
+.venv\Scripts\python.exe tools\render_preflight.py --resume
+powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -ExpectCommit $Commit -ResumeRun issues\issue_001\production\sprint-2026-12-13\windows-render\generated\run-<time>
+```
+
+The resume writes a new `run-<time>-resume` folder and never writes into the failed run's folder or its outputs. In order:
+
+| Step | What it does |
+|---|---|
+| R0 | `check_resume_continuity.py before`: `HEAD` is `-ExpectCommit`; it is the commit in the failed run's `checkout.txt`, or a descendant that changes only the resume tooling, its tests and documents (`RESUME_SAFE_FILES`), so every input of steps 01-07a is the one the run used; the failed run logged steps 01-11 and step 12 (the runner stops at the first failure, so a step 12 log means 01-11 exited 0); it has no `OUTPUT_SHA256.txt`, `integrity.json` or step 13-14 log; no rendered output is newer than the failed run's last log. Records the failed run's files (`RUN_EVIDENCE_SHA256.txt`) and every output (`OUTPUTS_BEFORE_RESUME.sha256`) |
+| R00 | `render_preflight.py --resume`: every package in `requirements-windows.txt`, Chromium, tesseract, LF HTML, recorded HTML checksums, no tracked HTML changed (in place of the clean-checkout check, since steps 05-07 legitimately change tracked outputs), font subsets present (step 01 restored them) |
+| 01-07a | not run; their outputs are used as they are |
+| 08 | the sprint checks again, against the existing outputs, written to the resume folder's `validation.json` |
+| R08 | that `validation.json` must be byte-identical to the failed run's `sprint-2026-12-13\validation.json`, and every check in it must pass |
+| 09-11 | the page, copy, repository and Puzzle Dojo checks again (they read only) |
+| 12, 13, 13a, 13b | pytest and the three ten-page proofs |
+| R13 | `check_resume_continuity.py after`: every output recorded in R0 is unchanged except inside the three proof folders, and no new file appears outside them |
+| 14 | the integrity check, unchanged |
+
+Send back the failed run's folder and the resume folder together; section 6 applies to the resume folder.
 
 ## 5. What Windows changes, and how the package handles it
 
@@ -176,6 +217,10 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 - Step 08 `art20261214_pixels` FAIL with `missing_inputs`: a comparison image was not rendered. Send `validation.json` and
   the step 05c and 07 logs; do not copy images in or rerun without the flag.
 - Step 14 `integrity FAILED`: send `integrity.json` and `14_integrity.out.log`; do not edit files to make it pass.
+- Preflight `FAIL package ...`: install `requirements-windows.txt` (section 3) into `.venv`; do not install other versions.
+- A resume step `R0`, `R08` or `R13` fails: send the resume folder and the failed run's folder; do not edit outputs or
+  logs to make it pass. Keep both folders and the clone; a full render then needs a fresh clone (section 3, a new
+  folder name), because the preflight requires a clean checkout.
 - Step 05 `UP-020 HISTORICAL CHECKSUM MISMATCH`: nothing was written. Do not edit the HTML or `render_environment.json`
   to match; send `05_art_pages.err.log`.
 

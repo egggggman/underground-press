@@ -22,6 +22,21 @@ feature-box title (`directives/HQ_ISSUE_001_WINDOWS_PROOF_AUTHORIZATION_2026-12-
 it. A new step 14 (`tools/check_windows_run_integrity.py`, reads only) shows that the final ten-page proof's Page 1 is
 Front Page v006 and that no committed HTML changed, including the four 2026-12-13 UP-020 candidates.
 
+## 0h. Windows Proof Defect 006: reportlab missing at step 12 (HQ, 2026-12-17)
+
+The full Windows render of `6a8e9fa` (`C:\up-pr48c`, run `run-20261216-195941`) passed steps 00-11 and stopped at
+step 12: `tests/test_tooling.py` loads `scripts/build_component_library.py`, which imports reportlab, and the Windows
+install line had no reportlab (149 passed, 1 failed). The Windows packages are now one file,
+`windows-render/requirements-windows.txt` (the earlier six pins plus reportlab 5.0.1 and charset-normalizer 3.5.1,
+the versions of the development environment). `tools/render_preflight.py` fails when any of them is missing, at another
+version or not importable. A scan of every tracked Python file finds no other third-party import that a runner step or
+a test reaches (`tests/test_windows_dependency_spec.py`). The failed run can be continued at step 12 without repeating
+the rendering steps: `render_issue001.ps1 -ResumeRun` (RENDER_WINDOWS.md section 4a, `tools/check_resume_continuity.py`,
+`tests/test_windows_resume.py`). The resume runs at the Defect 006 commit, which changes no input of the rendering steps
+(checked by step R0 against the commit the run rendered); it re-runs the checks 08-11 on the existing outputs, step 08's
+`validation.json` must come out byte-identical, and steps 12, 13, 13a, 13b and 14 all run. No check, threshold, test,
+page, artwork or puzzle changed.
+
 ## 0g. F2 correction accepted; render in `C:\up-pr48c` (HQ, 2026-12-16)
 
 The run at `dedfb71` (`C:\up-pr48b`, kept as evidence with both F2 probes) passed steps 00 to 10 and stopped at step 11
@@ -176,8 +191,10 @@ watch), and both validators pass. The proof labels Page 9 (Acceptance 005 raster
 | scipy | 1.18.1 | needed for Pages 8 and 9 (`compose_press.py`), `validate_puzzle_styled` and `tests/test_press_treatment.py`; installed here 2026-12-14, press-treatment tests 8/8 pass |
 | tesseract | command-line `tesseract` on PATH | needed only for `validate_puzzle_styled` |
 | pytest | 9.1.1 | |
+| reportlab | 5.0.1 | needed by `scripts/build_component_library.py`, which `tests/test_tooling.py` loads (step 12); Windows Proof Defect 006 |
+| charset-normalizer | 3.5.1 | reportlab dependency. On Windows install everything with `pip install -r windows-render/requirements-windows.txt` |
 
-Record the versions you actually used: `python -c "from importlib.metadata import version as v; print({p: v(p) for p in ['playwright','fonttools','pillow','numpy','scipy','pytest']})"` and `python -m playwright --version`.
+Record the versions you actually used: `python -c "from importlib.metadata import version as v; print({p: v(p) for p in ['playwright','fonttools','pillow','numpy','scipy','pytest','reportlab','charset-normalizer']})"` and `python -m playwright --version`.
 
 ## 3. Commands, in order (from the repository root)
 
