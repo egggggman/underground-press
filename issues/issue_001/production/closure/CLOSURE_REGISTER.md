@@ -33,9 +33,12 @@ PR #48 `4866783`, not yet the controlling checkpoint).
 **Revision 16, 2026-12-16T23:59Z**, records HQ's "F2 Correction Acceptance and Production Authorization" (focused Windows F2
 probe GREEN, 5/5) and the checkpoint the full Windows render targets: PR #48 `6a8e9fa` (HQ's accepted `4866783` plus
 the Windows evidence moved out of the production tree so that step 10 can pass), in a new clone `C:\up-pr48c`.
+**Revision 17, 2026-12-17T01:40Z**, records HQ's "Windows Render Attempt 4: Defect 006" (the full run of `6a8e9fa` passed
+steps 00-11 and stopped at step 12: reportlab missing) and the proposed correction and resume on PR #48 `8cd0d7d`
+(not yet the controlling checkpoint).
 Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`, revision 11 in `history/2026-12-15-rev11/`, revision 12 in `history/2026-12-15-rev12/`, revision 13 in `history/2026-12-16-rev13/`, revision 14 in `history/2026-12-16-rev14/`, revision 15 in `history/2026-12-16-rev15/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`, revision 11 in `history/2026-12-15-rev11/`, revision 12 in `history/2026-12-15-rev12/`, revision 13 in `history/2026-12-16-rev13/`, revision 14 in `history/2026-12-16-rev14/`, revision 15 in `history/2026-12-16-rev15/`, revision 16 in `history/2026-12-16-rev16/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
@@ -459,6 +462,38 @@ Directive kept verbatim on PR #48: `sprint-2026-12-13/directives/HQ_F2_CORRECTIO
 - Not changed: no creative, typography, puzzle or threshold change and no OCR substitution. Nothing merged or
   published. The ten-page proof goes to visual acceptance only after a full Windows run passes every step through 14.
   Physical Prototype 001 not started.
+
+## Revision 17: Windows Render Attempt 4, Defect 006 (2026-12-17)
+
+Directive kept verbatim on PR #48: `sprint-2026-12-13/directives/HQ_WINDOWS_RENDER_ATTEMPT_4_DEFECT_006_2026-12-17.md`.
+
+- Results recorded (HQ's figures, from Nick's log): the full Windows render of `6a8e9fa` in `C:\up-pr48c`, run
+  `run-20261216-195941`, passed steps 00 to 11: all eight sprint validation groups, repository validation, Puzzle Dojo
+  38/38, and every gate of Defects 001 to 005. Step 12 (pytest) stopped with 149 passed, 1 failed:
+  `tests/test_tooling.py::ToolingTests::test_component_builder_import_has_no_output_side_effect`, because
+  `scripts/build_component_library.py` imports reportlab and the Windows install line had no reportlab.
+- Cause and audit: the development environment has reportlab 5.0.1 with charset-normalizer 3.5.1. A clean Python 3.13
+  venv with only the old six Windows pins reproduces the failure here; with reportlab 5.0.1 added, only the Chromium
+  test fails here (expected on the cloud computer). Steps 13 (numpy, Pillow) and 14 (standard library) need nothing
+  else. A scan of every tracked Python file finds no other third-party import that a runner step or test reaches.
+- Proposed correction on PR #48 `8cd0d7d2ce598b0e627cd324f3fed12dbe659bdc` (controlling checkpoint stays `6a8e9fa`
+  until HQ accepts): one pinned list, `windows-render/requirements-windows.txt` (the six earlier pins plus reportlab
+  5.0.1 and charset-normalizer 3.5.1); the preflight fails when any pinned package is missing, at another version or
+  not importable; `tests/test_windows_dependency_spec.py` (9 tests) keeps the list, the preflight and the repository's
+  imports in step and shows the failure cases. pytest 173 passed, 1 failed (Chromium); repository check passed.
+- Continuation: `render_issue001.ps1 -ResumeRun` continues the failed run at step 12 in the same clone without repeating
+  rendering steps 01 to 07a. `tools/check_resume_continuity.py` checks that `8cd0d7d` changes no rendering input since
+  `6a8e9fa`, that the run reached step 12 and that no output changed since; steps 08 to 11 run again on the existing
+  outputs and step 08's `validation.json` must come out byte-identical; then 12, 13, 13a, 13b, a check that no step 01
+  to 11 output changed, and step 14 unchanged. It writes only a new `run-<time>-resume` folder; the failed run's folder
+  and outputs are never written. `tests/test_windows_resume.py` (15 tests). The PowerShell runner itself was not run
+  here (no PowerShell on the cloud computer).
+- Package for Nick: `Issue001_defect006_resume_package_8cd0d7d.zip`, SHA-256
+  `ffa3d5359cb779466d0ab07246887033364d5ab1002000e8d74e56e21a1ee278` (`EXECUTE.txt`: keep the evidence, check out
+  `8cd0d7d` in `C:\up-pr48c`, install the list, focused verification, resume). If a continuity check fails, the path is
+  a full render of `8cd0d7d` in a fresh clone.
+- Not changed: no test excluded, no validator or threshold weakened, no artwork, copy or puzzle change. Nothing merged or
+  published. Steps 13 and 14 remain mandatory. Physical Prototype 001 not started.
 
 ## Preserved
 
