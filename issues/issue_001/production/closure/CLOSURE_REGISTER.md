@@ -36,9 +36,12 @@ the Windows evidence moved out of the production tree so that step 10 can pass),
 **Revision 17, 2026-12-17T01:40Z**, records HQ's "Windows Render Attempt 4: Defect 006" (the full run of `6a8e9fa` passed
 steps 00-11 and stopped at step 12: reportlab missing) and the proposed correction and resume on PR #48 `8cd0d7d`
 (not yet the controlling checkpoint).
+**Revision 18, 2026-12-18T01:15Z**, records HQ's "Issue 001 Production Validation Acceptance": the step-12 resume of
+`8cd0d7d` passed through step 14 and HQ accepted Windows production validation as GREEN at `8cd0d7d`; the project moves
+to proof review (evidence transfer, proof verification, checksum-bound candidate, prototype and playtest instructions).
 Revision 1 (2026-12-12, closure
 directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `history/2026-12-13-rev2/` to
-`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`, revision 11 in `history/2026-12-15-rev11/`, revision 12 in `history/2026-12-15-rev12/`, revision 13 in `history/2026-12-16-rev13/`, revision 14 in `history/2026-12-16-rev14/`, revision 15 in `history/2026-12-16-rev15/`, revision 16 in `history/2026-12-16-rev16/`; the `up-017/`,
+`history/2026-12-13-rev5/`, revision 6 in `history/2026-12-14-rev6/`, revision 7 in `history/2026-12-14-rev7/`, revision 8 in `history/2026-12-14-rev8/`, revision 9 in `history/2026-12-15-rev9/`, revision 10 in `history/2026-12-15-rev10/`, revision 11 in `history/2026-12-15-rev11/`, revision 12 in `history/2026-12-15-rev12/`, revision 13 in `history/2026-12-16-rev13/`, revision 14 in `history/2026-12-16-rev14/`, revision 15 in `history/2026-12-16-rev15/`, revision 16 in `history/2026-12-16-rev16/`, revision 17 in `history/2026-12-17-rev17/`; the `up-017/`,
 `up-018/` and `up-019/` registers and their evidence also stay as they are. Machine-readable copy:
 `closure_register.json`. Item 4 labels: `VISUAL_ASSET_LABELS.json`.
 
@@ -47,7 +50,7 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
   `0f12444` (stacked on PR #43); it carries the files of PRs #39, #42 and #45 byte-identical. Front Page v006 correction:
   PR #47, branch `issue-001/front-page-v006-2026-12-15` at `348763b` (stacked on PR #46, which stays at `0f12444` as the
   failed Windows run's exact source). Defect 002 correction (historical UP-020 isolation): PR #48, branch
-  `issue-001/up020-historical-pin-2026-12-15` at `6a8e9fa` (controlling checkpoint `6a8e9fa4e68a83a3ce0aba0a01ee0542969f1794`; Defect 002 correction `ec904bc`, Defects 003/004 corrections `7917bde`, fail-closed gate `dedfb71`, HQ-accepted F2 correction `4866783`, evidence relocation `6a8e9fa`; stacked on PR #47, which stays at `348763b` as the focused
+  `issue-001/up020-historical-pin-2026-12-15` at `f1882f7` (HQ-accepted Windows production checkpoint `8cd0d7d2ce598b0e627cd324f3fed12dbe659bdc`, 2026-12-18; Defect 002 correction `ec904bc`, Defects 003/004 corrections `7917bde`, fail-closed gate `dedfb71`, HQ-accepted F2 correction `4866783`, evidence relocation `6a8e9fa`, Defect 006 correction `8cd0d7d`, documentation-only `f1882f7`; stacked on PR #47, which stays at `348763b` as the focused
   v006 run's source). All of PRs #38 to #48 are drafts and not for merge.
 - Evidence verified 2026-12-13 against those commits. An item is CLOSED only where repository evidence shows it; nothing
   already resolved was reopened.
@@ -67,12 +70,12 @@ directive) is kept unchanged in `history/2026-12-12/`, revisions 2 to 5 in `hist
 | 4 | Golden Image vs execution benchmark labels | CLOSED | Decision 13 applied (rev 8): `page_one_execution_benchmark_sha256` and `golden_image_sha256` in page_contract.json, consumers and test updated, PR #43 `f4cb173` | Production | none |
 | 5 | Final copyedit and Portland canon review | PREPARED | Decisions 14 to 19 applied after the witness and LTR-010 checks (rev 8, PR #43 `f4cb173`) | Editorial (HQ) | Items 1, 2, 3; HQ review |
 | 6 | Business, calendar, classified, poll consistency | PREPARED | Decisions 20 and 21 applied, rooms and weekdays rechecked with no clashes; 22 kept (rev 8, PR #43 `f4cb173`) | Editorial (HQ) | Decisions 9, 10; candidate render |
-| 7 | Crossword provenance and human playtest | OPEN | Decision 23 clue applied, geometry unchanged; playtest pack v2 (rev 8, PR #43 `f4cb173`) | Nick (testers); HQ | No playtest results recorded |
+| 7 | Crossword provenance and human playtest | OPEN | Decision 23 clue applied, geometry unchanged; playtest pack v2 (rev 8, PR #43 `f4cb173`); rev 18: v2 pack PDFs built on Windows (step 07a), checksums in the continuation run's OUTPUT_SHA256.txt, to verify after transfer; facilitator guide updated | Nick (testers); HQ | No playtest results recorded; run the playtest from the verified v2 PDFs |
 | 8 | RPR-001 font reproducibility | CLOSED | none | Production | none |
 | 9 | RPR-002 press-render determinism | OPEN | Press-treatment tests pass here (8/8, scipy 1.18.1, 2026-12-14) | HQ | Disposition decision, tied to item 12 |
 | 10 | RPR-003 remains closed | CLOSED | none | Production | none |
-| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6); rev 9: ten-page proof of all pages with accepted art (`proof-art20261214`, Windows steps 05c, 09c, 13b); rev 10: first Windows run passed steps 00-05 and stopped at Front Page v005 (AROUND THE BLOCK overflow); Front Page v006 correction (PR #47) with focused step 05a1; both proofs place v006; rev 11: v006 passed HQ's focused Windows check (8.28pt, 0 over); Defect 002 (historical UP-020 rebuild drift) corrected on PR #48; rev 12: HQ made PR #48 the controlling checkpoint (`63baf65`); runner checks the exact commit and, in step 14, that the final proof's Page 1 is v006 and no committed HTML changed; rev 13: Windows run at `63baf65` stopped at step 08 (Defects 003 historical previews, 004 Page 9 pixel stage); both corrected on PR #48 `7917bde`; rev 14: HQ accepted the method; Windows gate made fail-closed on missing inputs, PR #48 `dedfb71` | HQ; Production | Complete Windows render of PR #48 at `dedfb71` in a new clone (Nick's workstation); HQ review of the ten-page proof; items 1, 3, 5, 6 |
-| 12 | Actual-size print proof and press treatment | OPEN | none | Nick (print); HQ | Item 11; B2 provisional |
+| 11 | Final ten-page visual review | OPEN | Proof builder prepared; renders blocked (no Chromium here; HQ accepted); Windows rendering package (rev 6); rev 9: ten-page proof of all pages with accepted art (`proof-art20261214`, Windows steps 05c, 09c, 13b); rev 10: first Windows run passed steps 00-05 and stopped at Front Page v005 (AROUND THE BLOCK overflow); Front Page v006 correction (PR #47) with focused step 05a1; both proofs place v006; rev 11: v006 passed HQ's focused Windows check (8.28pt, 0 over); Defect 002 (historical UP-020 rebuild drift) corrected on PR #48; rev 12: HQ made PR #48 the controlling checkpoint (`63baf65`); runner checks the exact commit and, in step 14, that the final proof's Page 1 is v006 and no committed HTML changed; rev 13: Windows run at `63baf65` stopped at step 08 (Defects 003 historical previews, 004 Page 9 pixel stage); both corrected on PR #48 `7917bde`; rev 14: HQ accepted the method; Windows gate made fail-closed on missing inputs, PR #48 `dedfb71`; rev 15-17: F2 correction, evidence relocation, Defect 006; rev 18: Windows production validation accepted (GREEN) at `8cd0d7d`, three ten-page proofs built on the workstation | HQ; Production | Transfer and verify the workstation evidence; checksum-bound art candidate proof; HQ visual acceptance; items 1, 3, 5, 6 |
+| 12 | Actual-size print proof and press treatment | OPEN | rev 18: actual-size prototype instructions (`sprint-2026-12-13/PROTOTYPE_AND_PLAYTEST_INSTRUCTIONS_2026-12-18.md`); print file follows the transfer | Nick (print); HQ | Item 11; print file; HQ decision on a folded mock-up (ten pages); B2 provisional |
 | 13 | Production master, archival manifest, publication authorization | OPEN | none | Production; HQ (authorization) | Items 1 to 12 |
 
 ## 1. Art Desk commissions
@@ -495,7 +498,36 @@ Directive kept verbatim on PR #48: `sprint-2026-12-13/directives/HQ_WINDOWS_REND
 - Not changed: no test excluded, no validator or threshold weakened, no artwork, copy or puzzle change. Nothing merged or
   published. Steps 13 and 14 remain mandatory. Physical Prototype 001 not started.
 
+## Revision 18: Windows production validation accepted (2026-12-18)
+
+Directive kept verbatim on PR #48: `sprint-2026-12-13/directives/HQ_PRODUCTION_VALIDATION_ACCEPTANCE_2026-12-18.md`.
+Record: `sprint-2026-12-13/PRODUCTION_VALIDATION_ACCEPTANCE_2026-12-18.md` (PR #48 `f1882f7`, documentation only).
+
+- Results accepted by HQ (from Nick's log): in `C:\up-pr48c` at `8cd0d7d`, the continuation
+  `run-20261217-195120-resume` of `run-20261216-195941` passed: package checksum, all eight pins, continuity before,
+  sprint checks 8/8 with `validation.json` byte-identical, repository validation, Puzzle Dojo 38/38, pytest 174 passed,
+  three ten-page proofs, continuity after, step 14 integrity. HQ: all six known Windows production defects have passed
+  their production gates. `8cd0d7d` is the accepted checkpoint; `f1882f7` adds documents only.
+- Evidence transfer (actions 1-2): read-only collector `Issue001_windows_evidence_tool_8cd0d7d.zip`, SHA-256
+  `7c116632c4d392a105fd3e28f957a94d0d73b83cc2c0185e937a228c3cbf8194` (shared sprint folder). Both run folders, git
+  state, every untracked or ignored output and an audit of tracked changes, in zip parts with a manifest. Nothing in
+  the clone is changed or deleted.
+- Tracked changes on the workstation (action 4, traced from the code; final once the transferred audit confirms it):
+  `seagullotine-panel.ap005.svg` is rewritten by pytest (step 12) through `build_candidate_art20261214.page9_html()`
+  without `lf_run.py`, so its one trailing line feed becomes CR LF (expected SHA-256 `94ef8ec9…c07a`, raster
+  `dfc9ad16…` unchanged; steps 05c and 08 write it with LF). The Page 10 fit report and preview are rewritten by step
+  06 (Windows rendering of an unchanged master). No proof reads the SVG after step 05c. Any restore or code change is
+  left to HQ.
+- Proof verification and candidate binding (actions 3, 6): checks listed in the record; to run on the transferred
+  files. The candidate is the art candidate proof (`proof-art20261214`).
+- Prototype and playtest (action 7): `PROTOTYPE_AND_PLAYTEST_INSTRUCTIONS_2026-12-18.md`, `PROTOTYPE_REVIEW_SHEET.csv`,
+  updated `playtest/FACILITATOR_GUIDE.md`. The labelled proofs are 11 x 17.625 in, so an unlabelled 11 x 17 print
+  file is assembled from the bound page images after the transfer. A folded mock-up needs an HQ decision (ten pages,
+  four per folded sheet).
+- Not changed: no rendering, artwork, copy or puzzle change; no evidence deleted; nothing merged or published. Visual
+  acceptance and physical print approval remain separate gates.
+
 ## Preserved
 
-Revisions 1 to 14 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
+Revisions 1 to 17 of this register (`history/`), historical proofs, approved advertisements, the Golden Image,
 Front Page v001-v003 and puzzle geometry are untouched. No Figma work.
