@@ -1,0 +1,15 @@
+F2 OCR diagnosis probe (read-only). Keep C:\up-pr48b and its run folder exactly as they are.
+
+1. Unzip this package anywhere outside C:\up-pr48b, for example C:\up-f2-probe.
+2. In PowerShell:
+   cd C:\up-pr48b
+   git status --porcelain > C:\up-f2-git-before.txt
+   $env:PYTHONUTF8 = "1"
+   .venv\Scripts\python.exe C:\up-f2-probe\diagnose_f2_ocr.py --out C:\up-f2-diagnosis
+   git status --porcelain > C:\up-f2-git-after.txt
+   fc.exe C:\up-f2-git-before.txt C:\up-f2-git-after.txt      # must report no differences
+3. Send back: the whole C:\up-f2-diagnosis folder (f2_diagnosis.txt, f2_diagnosis.json, crops\), and from the failed run
+   folder windows-render\generated\run-<time>\: 11_puzzle_styled.out.log and 11_puzzle_styled.err.log.
+
+The probe needs styled-v1\_generated\issue_001_page_8_puzzle_dojo_styled.png and p8.facts.json from step 07; it stops
+without them and never rebuilds. It refuses an --out folder inside the clone.

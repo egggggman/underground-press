@@ -1,0 +1,16 @@
+== validator at dedfb71 (before the change)
+8 failed, 9 passed in 0.35s
+== mutation: row-dark limit 0.45 (would paint lettering rows)
+1 failed, 16 passed in 0.35s
+== mutation: no 40% edge limit
+1 failed, 16 passed in 0.40s
+== mutation: OCR threshold lowered to 0.85
+1 failed, 16 passed in 0.41s
+== mutation: extra confusable fold for W
+1 failed, 16 passed in 0.39s
+== mutation: seventh crop added
+3 failed, 14 passed in 0.42s
+== mutation: F2 bypasses the label-interior step
+1 failed, 16 passed in 0.40s
+== proposed validator
+17 passed in 0.40s

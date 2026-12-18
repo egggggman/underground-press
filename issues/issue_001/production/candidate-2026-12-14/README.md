@@ -104,7 +104,9 @@ every r4 block is printed verbatim; "ARTWORK PENDING" is gone.
 - Feature box: r4's three headed sections, verbatim. DESIGN HISTORY's two paragraphs run together, because each column
   is one paragraph. The page prints a full stop after each run-in heading, as it did for r2.
 - Feature box title: r4 gives none, and r2's "FIELD NOTES: READING A HARBOR CAP" would repeat r4's "FIELD NOTES —
-  WHAT TO LOOK FOR". The box uses r2's own approved label "COLLECTOR'S DESK". HQ can change this in proofing.
+  WHAT TO LOOK FOR". The box uses r2's own approved label "COLLECTOR'S DESK". HQ confirmed "COLLECTOR'S DESK" as the
+  production candidate's Page 10 feature-box title on 2026-12-15 (`../sprint-2026-12-13/directives/HQ_ISSUE_001_WINDOWS_PROOF_AUTHORIZATION_2026-12-15.md`);
+  the page already prints it, so nothing changed.
 
 ### Records
 

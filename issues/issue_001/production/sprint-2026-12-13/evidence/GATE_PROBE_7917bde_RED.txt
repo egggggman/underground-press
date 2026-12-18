@@ -1,0 +1,11 @@
+# Gate probe at 7917bde (before the fail-closed correction): art20261214_pixels as step 08 called it, no flag.
+# Each case writes the named inputs to a temporary folder (press treatment replaced by a cheap deterministic stand-in) and runs the check. Reproduced by tests/test_sprint_2026_12_13.py (test_without_the_gate_flag_a_partial_render_was_accepted).
+all six inputs present                     -> PASS (gate continues)
+missing p9_base_layer                      -> PASS (gate continues)
+missing p9_base_treated                    -> PASS (gate continues)
+missing p9_cand_layer                      -> PASS (gate continues)
+missing p9_cand_treated                    -> PASS (gate continues)
+missing p10_base                           -> PASS (gate continues)
+missing p10_cand                           -> PASS (gate continues)
+all Page 9 inputs missing                  -> PASS (gate continues)
+all six inputs missing                     -> SKIPPED (exit 0, gate continues)

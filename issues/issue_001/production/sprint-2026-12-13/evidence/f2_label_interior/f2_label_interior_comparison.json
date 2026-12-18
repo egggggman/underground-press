@@ -1,0 +1,779 @@
+[
+ {
+  "label": "THE UNDERGROUND CROSSWORD",
+  "box_pt": [
+   282.01,
+   92.5,
+   130.73,
+   13.5
+  ],
+  "crops": [
+   {
+    "crop": 0,
+    "ex_ey_scale": [
+     2,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.51,
+    "min_dark_fraction_painted_rows": 0.808,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 1,
+    "ex_ey_scale": [
+     1,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.517,
+    "min_dark_fraction_painted_rows": 0.805,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 2,
+    "ex_ey_scale": [
+     2,
+     0,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.51,
+    "min_dark_fraction_painted_rows": 0.808,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 3,
+    "ex_ey_scale": [
+     3,
+     -1,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 31,
+    "rows_painted_white": [
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "max_dark_fraction_kept_rows": 0.503,
+    "min_dark_fraction_painted_rows": 0.81,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 4,
+    "ex_ey_scale": [
+     1.5,
+     0,
+     2.5
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.514,
+    "min_dark_fraction_painted_rows": 0.806,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 5,
+    "ex_ey_scale": [
+     2.5,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.506,
+    "min_dark_fraction_painted_rows": 0.809,
+    "kept_rows_unchanged": true
+   }
+  ]
+ },
+ {
+  "label": "ACROSS · DOWN",
+  "box_pt": [
+   688.56,
+   92.5,
+   64.18,
+   13.5
+  ],
+  "crops": [
+   {
+    "crop": 0,
+    "ex_ey_scale": [
+     2,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.423,
+    "min_dark_fraction_painted_rows": 0.819,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 1,
+    "ex_ey_scale": [
+     1,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.438,
+    "min_dark_fraction_painted_rows": 0.812,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 2,
+    "ex_ey_scale": [
+     2,
+     0,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.423,
+    "min_dark_fraction_painted_rows": 0.819,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 3,
+    "ex_ey_scale": [
+     3,
+     -1,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 31,
+    "rows_painted_white": [
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "max_dark_fraction_kept_rows": 0.412,
+    "min_dark_fraction_painted_rows": 0.824,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 4,
+    "ex_ey_scale": [
+     1.5,
+     0,
+     2.5
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.43,
+    "min_dark_fraction_painted_rows": 0.816,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 5,
+    "ex_ey_scale": [
+     2.5,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.418,
+    "min_dark_fraction_painted_rows": 0.821,
+    "kept_rows_unchanged": true
+   }
+  ]
+ },
+ {
+  "label": "ONE SOLUTION · NO GUESSING",
+  "box_pt": [
+   630.63,
+   352.49,
+   122.11,
+   13.5
+  ],
+  "crops": [
+   {
+    "crop": 0,
+    "ex_ey_scale": [
+     2,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.446,
+    "min_dark_fraction_painted_rows": 0.878,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 1,
+    "ex_ey_scale": [
+     1,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.455,
+    "min_dark_fraction_painted_rows": 0.876,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 2,
+    "ex_ey_scale": [
+     2,
+     0,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.446,
+    "min_dark_fraction_painted_rows": 0.878,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 3,
+    "ex_ey_scale": [
+     3,
+     -1,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 31,
+    "rows_painted_white": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "max_dark_fraction_kept_rows": 0.439,
+    "min_dark_fraction_painted_rows": 0.88,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 4,
+    "ex_ey_scale": [
+     1.5,
+     0,
+     2.5
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.449,
+    "min_dark_fraction_painted_rows": 0.877,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 5,
+    "ex_ey_scale": [
+     2.5,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.444,
+    "min_dark_fraction_painted_rows": 0.879,
+    "kept_rows_unchanged": true
+   }
+  ]
+ },
+ {
+  "label": "16 WORDS · 1 SECRET",
+  "box_pt": [
+   322.59,
+   634.49,
+   90.15,
+   13.5
+  ],
+  "crops": [
+   {
+    "crop": 0,
+    "ex_ey_scale": [
+     2,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.426,
+    "min_dark_fraction_painted_rows": 0.825,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 1,
+    "ex_ey_scale": [
+     1,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.435,
+    "min_dark_fraction_painted_rows": 0.825,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 2,
+    "ex_ey_scale": [
+     2,
+     0,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.426,
+    "min_dark_fraction_painted_rows": 0.825,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 3,
+    "ex_ey_scale": [
+     3,
+     -1,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 31,
+    "rows_painted_white": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "max_dark_fraction_kept_rows": 0.418,
+    "min_dark_fraction_painted_rows": 0.828,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 4,
+    "ex_ey_scale": [
+     1.5,
+     0,
+     2.5
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.431,
+    "min_dark_fraction_painted_rows": 0.823,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 5,
+    "ex_ey_scale": [
+     2.5,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.421,
+    "min_dark_fraction_painted_rows": 0.827,
+    "kept_rows_unchanged": true
+   }
+  ]
+ },
+ {
+  "label": "CAESAR · SHIFT 3",
+  "box_pt": [
+   680.07,
+   634.49,
+   72.67,
+   13.5
+  ],
+  "crops": [
+   {
+    "crop": 0,
+    "ex_ey_scale": [
+     2,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.407,
+    "min_dark_fraction_painted_rows": 0.873,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 1,
+    "ex_ey_scale": [
+     1,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.417,
+    "min_dark_fraction_painted_rows": 0.874,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 2,
+    "ex_ey_scale": [
+     2,
+     0,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.407,
+    "min_dark_fraction_painted_rows": 0.873,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 3,
+    "ex_ey_scale": [
+     3,
+     -1,
+     3
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 31,
+    "rows_painted_white": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "max_dark_fraction_kept_rows": 0.395,
+    "min_dark_fraction_painted_rows": 0.867,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 4,
+    "ex_ey_scale": [
+     1.5,
+     0,
+     2.5
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.411,
+    "min_dark_fraction_painted_rows": 0.876,
+    "kept_rows_unchanged": true
+   },
+   {
+    "crop": 5,
+    "ex_ey_scale": [
+     2.5,
+     0,
+     2
+    ],
+    "current_input_identical_to_windows": true,
+    "rows": 36,
+    "rows_painted_white": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "max_dark_fraction_kept_rows": 0.401,
+    "min_dark_fraction_painted_rows": 0.865,
+    "kept_rows_unchanged": true
+   }
+  ]
+ }
+]

@@ -1,6 +1,6 @@
 # Puzzle Dojo human playtest: facilitator guide (Issue 001)
 
-Prepared for the HQ Completion Sprint (2026-12-13), section E; updated 2026-12-14 for the v2 pack (HQ Decision 23:
+Prepared for the HQ Completion Sprint (2026-12-13), section E; updated 2026-12-18 (where the v2 PDFs' checksums are; actual-size newsprint check) and 2026-12-14 for the v2 pack (HQ Decision 23:
 25A LAMP clue now "Green ___ community room, listed in the City Beat calendar"; answer, letter count, crossings and grid
 unchanged). Use only the v2 pack; the original-v1 PDFs (`9ca01fac…3107`, `054934b9…8597`) carry the old 25A clue and are
 kept as the v1 record. This guide runs the playtest; it does not change any
@@ -12,10 +12,10 @@ puzzles printed on the styled Pages 8-9 (`templates/puzzle-dojo/styled-v1/build_
 
 | File | Who gets it | How |
 |---|---|---|
-| `issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14/PLAYTEST_PACK.pdf` (built on the Windows workstation, step 07a; checksum in that run's OUTPUT_SHA256.txt) | each tester | US Letter, single-sided, 100% scale. Instructions, the four puzzles and a two-page record sheet. No answers, no difficulty labels. |
+| `issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14/PLAYTEST_PACK.pdf` (built on the Windows workstation, step 07a of `run-20261216-195941`; its SHA-256 is in the continuation run `run-20261217-195120-resume`'s OUTPUT_SHA256.txt, because the first run stopped before writing checksums) | each tester | US Letter, single-sided, 100% scale. Instructions, the four puzzles and a two-page record sheet. No answers, no difficulty labels. |
 | `issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14/ANSWER_KEYS.pdf` (same step; the Markdown key `ANSWER_KEYS.md` is already in that folder) | facilitator only | Keep it away from testers until they hand in. |
 | `RESULTS_TEMPLATE.csv` (this folder) | facilitator | One row per tester per puzzle. |
-| Optional newsprint check: Pages 8 and 9 from the ten-page proof, at 100% on 11 x 17 in | one or two testers, after the pack | Only to judge legibility at the printed size; solving happens on the pack. |
+| Optional newsprint check: Pages 8 and 9 from the actual-size print file (`../PROTOTYPE_AND_PLAYTEST_INSTRUCTIONS_2026-12-18.md`, section B), at 100% | one or two testers, after the pack | Only to judge legibility at the printed size; solving happens on the pack. Not the review proof PDF: its sheets carry a label bar and are 11 x 17.625 in, so they do not print at actual size on 11 x 17. |
 
 ## Who
 
