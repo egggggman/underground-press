@@ -1,0 +1,356 @@
+{
+ "register": "Issue 001 closure register",
+ "schema_version": 1,
+ "directive": "HQ Issue 001 Completion Sprint (2026-12-13); revision 1: HQ Issue 001 Closure Directive (2026-12-12)",
+ "foundation": "issue-001/closure-register bdb11b0; sprint work PR #43 issue-001/completion-sprint-2026-12-13 f4cb173 (stacked on #41 091bbcb); art integration PR #46 issue-001/art-integration-2026-12-14 0f12444 (stacked on #43; carries #39, #42, #45 files byte-identical); Front Page v006 correction PR #47 issue-001/front-page-v006-2026-12-15 348763b (stacked on #46, which stays at 0f12444); Defect 002 correction PR #48 issue-001/up020-historical-pin-2026-12-15 7917bde (controlling checkpoint 7917bde6b2189333dd52b8e75567f82c613035d5; Defect 002 correction ec904bc, Defects 003/004 corrections 7917bde; stacked on #47, which stays at 348763b)",
+ "verified_on": "2026-12-13",
+ "note": "Gates are separate: intake, art acceptance, integration, visual acceptance, print acceptance, publication authorization. Nothing here is print approval or publication authorization. Human-readable: CLOSURE_REGISTER.md.",
+ "status_words": {
+  "CLOSED": "verified by repository evidence",
+  "READY FOR HQ": "work done, HQ acceptance outstanding",
+  "OPEN": "work or decision outstanding",
+  "DEFECT": "open with a demonstrated defect",
+  "PREPARED": "change built and source-verified; render and HQ acceptance outstanding"
+ },
+ "items": [
+  {
+   "id": 1,
+   "title": "Remaining Art Desk commissions",
+   "status": "PREPARED",
+   "owner": "Art Desk (HQ); intake: production",
+   "depends_on": [],
+   "evidence": [
+    "issues/issue_001/art-desk/replacements/STATUS.md",
+    "issues/issue_001/art-desk/ART_DESK_REGISTER.md",
+    "issues/issue_001/production/sprint-2026-12-13/ART_INTEGRATION_REGISTER.md",
+    "issues/issue_001/production/sprint-2026-12-13/directives/HQ_ART_ACCEPTANCE_002_003.md",
+    "rev 8: Acceptance 005 raster dfc9ad16 not received; no record; Page 9 unchanged. Acceptance 004 text not recovered.",
+    "rev 9: Acceptances 005 and 004 recorded (approval.json, approved_on UNVERIFIED); integrations in PR #46 0f12444; directives/HQ_ARTWORK_AUTHORIZATION_RELAY_2026-12-14.md"
+   ],
+   "next": "Page renders (Windows workstation); HQ actual-size review conditions for P09 and P10",
+   "commissions": [
+    {
+     "commission": "AD-P01-01",
+     "page": 1,
+     "hq_state": "done",
+     "intake": "PASSED (8fabd6a)",
+     "art_acceptance": "ACCEPTED art-only, sha256 528db3762eadef40d3c3f36a1941057610038f00b3db72b54646d9eb391d9c54",
+     "integration": "Front Page candidates v003 and v004 only",
+     "next": "HQ visual decision on Front Page v004"
+    },
+    {
+     "commission": "AD-P02-01",
+     "page": 2,
+     "hq_state": "done (reference, not outstanding)",
+     "intake": "n/a (recovered source)",
+     "art_acceptance": "ACCEPTED art-only (ER-13), sha256 0b9c9fd7d9065b4c6154752b3814284d3741481ce0b64d0b3977af46d45f8b32",
+     "integration": "existing placement",
+     "next": "physical print proof (item 12)"
+    },
+    {
+     "commission": "AD-P03-01",
+     "page": 3,
+     "hq_state": "art accepted",
+     "intake": "PASSED v003 R1 (091bbcb; 0 px outside R1)",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 003 (2026-12-12), sha256 96f438c56c0b82d4b55d2e91daf72c8140c75e2a1e0c47a21fcdaa30b10835f7 verified; approval.json written",
+     "integration": "PREPARED: versioned candidate in PR #43; page master unchanged",
+     "next": "Render proof; at printed size check seam, latch scratch, shadow ambiguity, caption placement, texture",
+     "sha256": "96f438c56c0b82d4b55d2e91daf72c8140c75e2a1e0c47a21fcdaa30b10835f7"
+    },
+    {
+     "commission": "AD-P05-01",
+     "page": 5,
+     "hq_state": "art accepted",
+     "intake": "PASSED v001 (03ead0d)",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 002 (original approval date UNVERIFIED; relayed and recorded 2026-12-13), sha256 f2657a9b490d34f4c790f069869cd8a1764c02c120398499e4e6c7930183e26c verified; approval.json written",
+     "integration": "PREPARED: versioned candidate in PR #43; page master unchanged",
+     "next": "Render proof; cumulative texture at physical proof",
+     "sha256": "f2657a9b490d34f4c790f069869cd8a1764c02c120398499e4e6c7930183e26c"
+    },
+    {
+     "commission": "AD-P06-01",
+     "page": 6,
+     "hq_state": "art accepted",
+     "intake": "PASSED v001 (03ead0d)",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 002, sha256 967f1ec22b8f7c0b15ff694a6eb3ca81e0c73b7127d797bbaa2c0e24ac49edca verified; approval.json written",
+     "integration": "PREPARED: versioned candidate in PR #43; page master unchanged",
+     "next": "Render proof; deli scale recognizable at printed size",
+     "sha256": "967f1ec22b8f7c0b15ff694a6eb3ca81e0c73b7127d797bbaa2c0e24ac49edca"
+    },
+    {
+     "commission": "AD-P07-01",
+     "page": 7,
+     "hq_state": "art accepted",
+     "intake": "PASSED v001 (03ead0d)",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 002, sha256 4c40cad462c33094eb5b428fd0d51981908a84279c904f7b8aa1cd8b997a0b10 verified; approval.json written",
+     "integration": "PREPARED: versioned candidate in PR #43; page master unchanged",
+     "next": "Render proof; protect ink #171812; readability and cork texture at actual size",
+     "sha256": "4c40cad462c33094eb5b428fd0d51981908a84279c904f7b8aa1cd8b997a0b10"
+    },
+    {
+     "commission": "AD-P09-01",
+     "page": 9,
+     "hq_state": "art accepted",
+     "intake": "v001 package 2026-12-14; source_raster.png dfc9ad16 reassembled here byte-identical from the original and four patches (PR #42 kit), 0 protected px changed",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 005 (original date UNVERIFIED; relayed and recorded 2026-12-14), sha256 dfc9ad16972dd09e1b6addbcc526e5838985463e705ffffec4d72985e1c78e71; approval.json written",
+     "integration": "PREPARED: Page 9 candidate in PR #46 (Seagullotine panel only)",
+     "next": "Render proof; actual size: R1 lettering contrast, cumulative texture, patch boundaries",
+     "sha256": "dfc9ad16972dd09e1b6addbcc526e5838985463e705ffffec4d72985e1c78e71"
+    },
+    {
+     "commission": "AD-P10-01",
+     "page": 10,
+     "hq_state": "art accepted",
+     "intake": "PASSED v001 (PR #45 203cf70), byte-identical to the 2026-12-14 package",
+     "art_acceptance": "ACCEPTED art-only, HQ Acceptance 004 (original date UNVERIFIED; relayed and recorded 2026-12-14), sha256 07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244; approval.json written",
+     "integration": "PREPARED: Page 10 candidate in PR #46 (cap in collector frame, alpha kept; Collector's File r4 page10.r4.json, source bad98c59; r2 kept)",
+     "next": "Render proof; PDF transparency, text fit, actual-size appearance (feature box title COLLECTOR'S DESK confirmed by HQ 2026-12-15, rev 12)",
+     "sha256": "07321b51fc4cdf7bab2a55b5e4294ceb041ad93919acc575cff72c00499ab244"
+    }
+   ],
+   "no_commission_pages": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": 2,
+   "title": "UP-020A editorial closure status",
+   "status": "PREPARED",
+   "owner": "HQ / Nick",
+   "depends_on": [],
+   "evidence": [
+    "Sprint directive sec. C names the banner correction UP-020A",
+    "templates/newspaper-pages/press_page1_v004.py",
+    "issues/issue_001/production/page-1-portland/v004/V004_NOTES.md"
+   ],
+   "next": "Render v004; HQ visual acceptance"
+  },
+  {
+   "id": 3,
+   "title": "Front Page puzzle-answer disclosure (yellow banner)",
+   "status": "PREPARED",
+   "owner": "Production (fix); HQ (visual acceptance)",
+   "depends_on": [],
+   "evidence": [
+    "page-1-portland/v003 banner reads MEET BENEATH THE GREEN LAMP AT SEVEN. (also v002); v001 read THREE MARKS ARE NOT THREE PEOPLE.",
+    "templates/newspaper-pages/press_page1_v002.py:54 TICKER",
+    "puzzle-dojo/original-v1/ANSWER_KEYS.md sec.4",
+    "v004 banner THREE MARKS ARE NOT THREE PEOPLE.; tools/sprint_2026_12_13_checks.py v004_html PASS, protected PASS"
+   ],
+   "next": "Run v004_pixels after render; HQ visual acceptance",
+   "previous_status": "DEFECT"
+  },
+  {
+   "id": 4,
+   "title": "Golden Image vs execution benchmark checksum labels",
+   "status": "CLOSED",
+   "owner": "HQ",
+   "depends_on": [],
+   "evidence": [
+    "issues/issue_001/production/closure/VISUAL_ASSET_LABELS.json",
+    "issues/issue_001/production/up-019/GOLDEN_IMAGE_CHECKSUM_INVESTIGATION.md",
+    "issues/issue_001/production/sprint-2026-12-13/audit/GOLDEN_IMAGE_LABEL_RECONCILIATION.md (re-verified on 48cfed1, 3e2bebd, ddd069d)",
+    "rev 8: Decision 13 applied: page_one_execution_benchmark_sha256 and golden_image_sha256 (PR #43 f4cb173)"
+   ],
+   "next": "HQ accepts labels; contract key rename and carrying the v3 file stay HQ decisions",
+   "previous_status": "READY FOR HQ"
+  },
+  {
+   "id": 5,
+   "title": "Final copyediting and Portland canon review",
+   "status": "PREPARED",
+   "owner": "Editorial (HQ)",
+   "depends_on": [
+    1,
+    2,
+    3
+   ],
+   "evidence": [
+    "no full-issue copyedit record",
+    "tools/validate_up019.py passes (technical check only)",
+    "issues/issue_001/production/sprint-2026-12-13/EDITORIAL_REVIEW_CHECKLIST.md",
+    "issues/issue_001/production/sprint-2026-12-13/audit/EDITORIAL_AND_CONSISTENCY_AUDIT.md",
+    "rev 8: Decisions 14-19 applied after witness and LTR-010 checks (PR #43 f4cb173)"
+   ],
+   "next": "HQ decisions 14 to 19; then editorial approval",
+   "previous_status": "OPEN"
+  },
+  {
+   "id": 6,
+   "title": "Fictional business, calendar, classified and poll consistency",
+   "status": "PREPARED",
+   "owner": "Editorial (HQ)",
+   "depends_on": [],
+   "evidence": [
+    "ER-14 residual: The Crust Bucket (Pages 3, 6; Front Page ad); Zory's Donuts copy vs Tony's Donuts ad",
+    "Gull & Ladle ad near The Wandering Gull Tap",
+    "ER-05 to ER-09 proposed wording awaits editor approval",
+    "issues/issue_001/production/sprint-2026-12-13/audit/EDITORIAL_AND_CONSISTENCY_AUDIT.md (20 classifieds, 5 polls match inventory; 14 listings; calendar conflicts)",
+    "rev 8: Decisions 20, 21 applied; rooms and weekdays rechecked; 22 kept (PR #43 f4cb173)"
+   ],
+   "next": "HQ decisions 9, 10, 20, 21, 22; approved ads unchanged",
+   "previous_status": "OPEN"
+  },
+  {
+   "id": 7,
+   "title": "Crossword provenance and human Puzzle Dojo playtest",
+   "status": "OPEN",
+   "owner": "Nick (testers); HQ (editorial acceptance)",
+   "depends_on": [],
+   "evidence": [
+    "puzzle-dojo/original-v1/CROSSWORD_PROVENANCE.md (29 entries)",
+    "puzzle-dojo/original-v1/STATUS.json human_playtest PENDING x4",
+    "tools/validate_puzzle_original.py 39/39 pass (2026-12-12)",
+    "issues/issue_001/production/sprint-2026-12-13/playtest/FACILITATOR_GUIDE.md",
+    "issues/issue_001/production/sprint-2026-12-13/playtest/RESULTS_TEMPLATE.csv",
+    "tools/validate_puzzle_original.py 39/39 PASS 2026-12-13",
+    "issues/issue_001/production/sprint-2026-12-13/audit/CROSSWORD_AND_PUZZLE_PROVENANCE_CHECK.md (29/29 entries and clues, 11/11 canon terms)",
+    "issues/issue_001/production/sprint-2026-12-13/audit/PLAYTEST_READINESS.md (validators 39/39, 67/67)",
+    "rev 8: Decision 23 clue applied, geometry unchanged; playtest pack v2 (PR #43 f4cb173)"
+   ],
+   "next": "Human playtest with 3+ testers; HQ decisions 22, 23 after playtest"
+  },
+  {
+   "id": 8,
+   "title": "RPR-001 font reproducibility",
+   "status": "CLOSED",
+   "owner": "Production",
+   "depends_on": [],
+   "evidence": [
+    "2026-12-12: fetch_fonts.py from github.com/google/fonts wrote 7 latin subsets from empty; tests/test_rpr001_font_rebuild.py 3 passed, 0 skipped",
+    "2026-12-13: fresh fetch_fonts.py subsets differ byte for byte; tools/restore_committed_font_subsets.py restores the committed subsets (PR #43); not reopened"
+   ],
+   "next": null
+  },
+  {
+   "id": 9,
+   "title": "RPR-002 isolated press-render determinism disposition",
+   "status": "OPEN",
+   "owner": "HQ",
+   "depends_on": [
+    12
+   ],
+   "evidence": [
+    "issues/issue_001/production/up-018/RPR-002_EVIDENCE.md",
+    "tools/experiments/press_grain_isolation/comparison_up019/",
+    "2026-12-14 rev7: scipy 1.18.1 installed; tests/test_press_treatment.py 8 passed (PR #43 e51571e)"
+   ],
+   "next": "HQ decides promote isolated stream or keep B2"
+  },
+  {
+   "id": 10,
+   "title": "RPR-003 remains closed",
+   "status": "CLOSED",
+   "owner": "Production",
+   "depends_on": [],
+   "evidence": [
+    "styled Page 8-9 HTML and build_html.py unchanged since c9e5291",
+    "static check 2026-12-12: 0 absolute refs, 15/15 refs resolve",
+    "tools/validate_repo.py passes",
+    "Chromium render half not re-run (no Playwright here)"
+   ],
+   "next": null
+  },
+  {
+   "id": 11,
+   "title": "Final ten-page visual review",
+   "status": "OPEN",
+   "owner": "HQ",
+   "depends_on": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "evidence": [
+    "up-019/PRODUCTION_REGISTER_UP019.md: visual acceptance not granted",
+    "tools/build_sprint_proof.py (labelled ten-page proof; not yet built: renders pending)",
+    "issues/issue_001/production/sprint-2026-12-13/RENDER_HANDOFF.md",
+    "issues/issue_001/production/sprint-2026-12-13/audit/BRANCH_RECONCILIATION_PLAN.md (local trial merge of #42-#45: no conflicts)",
+    "issues/issue_001/production/sprint-2026-12-13/windows-render/RENDER_WINDOWS.md (PR #43 dd9f9f3)",
+    "issues/issue_001/production/sprint-2026-12-13/IMPLEMENTATION_REPORT_2026-12-14.md",
+    "rev 9: tools/build_sprint_proof.py proof-art20261214 (all ten pages with accepted art), Windows steps 05c, 09c, 13b (PR #46 0f12444)",
+    "rev 10: first Windows run (0f12444) passed steps 00-05, stopped at 05a Front Page v005 (AROUND THE BLOCK 8pt fill 1.02); Front Page v006 correction on PR #47 348763b, focused step 05a1; both proofs place v006",
+    "rev 11: Front Page v006 passed HQ's focused Windows check at 348763b (8.28pt, 0 over; HQ's figures); Defect 002 (2026-12-13 UP-020 pages 03/06/07 rebuilt with 2026-12-14 wording) corrected on PR #48 ec904bc: historical copy pinned, checksum guard before write",
+    "rev 12: HQ Windows Proof Continuation made PR #48 the controlling checkpoint, now 63baf651f65ecd8c398c5b541a6cd07348f5b66e; checkout by exact commit (-ExpectCommit); step 14 tools/check_windows_run_integrity.py (final proof Page 1 is v006; no tracked HTML changed; UP-020 HTML match recorded SHA-256); package Issue001_windows_render_package_63baf65.zip sha256 1b49ac4f58ff955b273e7702198b885b57d546aed6193495dd7d72aa7eb7412e",
+    "rev 13: Windows run at 63baf65 (run-20261215-203013) stopped at step 08; Defect 003 (step 07 compose_press preview JPEGs written over the committed Page 8/9 previews) fixed by tools/compose_press_fresh.py; Defect 004 (whole-page press treatment; page 9 compared at the treated stage) fixed by comparing untreated p9.bg.png layers plus exact treated-from-layer reproduction; PR #48 7917bde6b2189333dd52b8e75567f82c613035d5; package 12fdbf4b7e7a19bcc4e6e43ed3040e846fc1b9e6e82a57d6c990593e63a75bdc"
+   ],
+   "next": "Complete Windows render of PR #48 at 7917bde6b2189333dd52b8e75567f82c613035d5 in a new clone C:\\up-pr48b per windows-render/RENDER_WINDOWS.md (Nick's workstation); HQ review of the ten-page proof"
+  },
+  {
+   "id": 12,
+   "title": "Actual-size print proof and press-treatment acceptance",
+   "status": "OPEN",
+   "owner": "Nick (print); HQ (acceptance)",
+   "depends_on": [
+    11
+   ],
+   "evidence": [
+    "calibration/up-012/CALIBRATION_GATE.md (on-screen only)",
+    "B2 provisional"
+   ],
+   "next": "Physical proof at 100% on target paper"
+  },
+  {
+   "id": 13,
+   "title": "Production master, archival manifest, publication authorization",
+   "status": "OPEN",
+   "owner": "Production; HQ (authorization)",
+   "depends_on": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "evidence": [
+    "none exists; publication NOT AUTHORIZED"
+   ],
+   "next": "After items 1-12"
+  }
+ ],
+ "revision": 13,
+ "revised_on": "2026-12-16T02:35Z",
+ "history": 12,
+ "hq_decisions": [
+  "CLOSED 2026-12-13: Acceptance 002/003 recorded and verified; open only: Acceptance 002 original approval date (UNVERIFIED; 2026-12-13 is the relay and recording date)",
+  "Front Page v004 visual acceptance; candidate vs Golden Image (ER-01, ER-02)",
+  "Page 03 caption band: empty or overlay text",
+  "Page 07 pull-quote or none",
+  "CLOSED by Acceptance 002: P05 wear and lamps; P06 cropped scale; P07 fresh card (proof checks remain)",
+  "CLOSED by Acceptance 003: P03 soft shadows, railing shadow, left seam; latch scratch checked at printed size",
+  "P09 R1 lettering; R2-R4 from Art Desk",
+  "P10 v001: checksum-bound art acceptance (07321b51...) and authorization of the staged Collector's File wording (PR #45)",
+  "Crust Bucket; Zory's vs Tony's Donuts; Gull & Ladle vs Wandering Gull Tap",
+  "ER-05 to ER-09 wording (calendar conflicts: decision 20)",
+  "Pizza Cipher destination; crossword clues and freeform grid",
+  "RPR-002 disposition",
+  "Golden Image vs benchmark labels; page_contract.json key (re-verified rev 5)",
+  "P1 'such a group' has no referent on Page 1",
+  "P1/P2 vs P3 waterfront witness accounts not reconciled",
+  "P1/P3 'black clothing' vs 'dark clothing'",
+  "P2 'LOUDER IS NOT CLOSER.' vs quote 'Louder is not clearer.'",
+  "P2 'Page One' vs 'Page 1' style",
+  "P6 pull quote credited 'D. K.'; LTR-010 not printed",
+  "Calendar conflicts: Tuesday repair group, Thursday green-lamp room, Sunday vs Thursday soup, 'first day of the week'",
+  "Bells vs clock hours (POL-012, 'seven bells'); press-drop naming",
+  "Crossword 7A BEAR names a real Portland establishment",
+  "Crossword 25A LAMP clue points to CLS-016, which is not printed"
+ ],
+ "note_rev6": "No HQ ruling on record for decisions 2-4 and 7-23 as of 2026-12-14; copy unchanged.",
+ "note_rev7": "Acceptances 004/005 and rulings on decisions 13-23 not found anywhere on record; nothing implemented for them. Collector's File r4 staged on PR #45 only. Accepted art checksums verified in candidate HTML (PR #43 e51571e). scipy 1.18.1 installed; press-treatment tests 8/8.",
+ "note_rev8": "Decisions 13-23 implemented in sources as candidate 2026-12-14 (PR #43 f4cb173). Acceptance 005 BLOCKED: raster dfc9ad16 not received, no record, Page 9 unchanged. Acceptance 004 text not recovered, no record. pytest 72 pass / 1 Chromium; press tests 8/8.",
+ "note_rev9": "HQ Artwork Handoff Recovered: Acceptances 005 (P09 dfc9ad16) and 004 (P10 07321b51) verified and recorded once each, original dates UNVERIFIED; integrated with Collector's File r4 (bad98c59) as candidate art 2026-12-14 (PR #46 0f12444). 8/8 art accepted. pytest 88 pass / 1 Chromium; sprint checks PASS. READY for Windows render, then physical proofing.",
+ "note_rev10": "HQ Windows Proof Defect 001 and Front Page v006 Correction Authorization (2026-12-15): Windows run at 0f12444 stopped at Front Page v005 (AROUND THE BLOCK overflow, cause Decision 21 'staffed' at the 8pt floor); v006 = v005 + one scoped CSS rule, draft PR #47 348763b stacked on PR #46 (unchanged at 0f12444). Report sprint-2026-12-13/FRONT_PAGE_V006_CORRECTION_2026-12-15.md. Physical proofing READY once the Windows render passes.",
+ "note_rev11": "HQ Windows Proof Defect 001 Resolution (v006 focused Windows check PASSED at 348763b), Windows Proof Defect 002 (historical UP-020 rebuild drift on pages 03, 06, 07) and its Correction Authorization (2026-12-15): draft PR #48 ec904bc stacked on PR #47; four historical pages byte-identical; checksum guard stops before any write. Report sprint-2026-12-13/WINDOWS_PROOF_DEFECT_002_CORRECTION_2026-12-15.md. Complete newspaper not accepted.",
+ "note_rev12": "HQ Windows Proof Continuation (2026-12-15T22:59Z) superseded the PR #46 render target: draft PR #48 is controlling, at 63baf651f65ecd8c398c5b541a6cd07348f5b66e after documentation/runner/read-only-check changes (correction ec904bc). HQ confirmed the Page 10 feature-box title COLLECTOR'S DESK (already printed; no copy change). pytest 98 passed, 1 failed (Chromium). Newspaper not accepted; Physical Prototype 001 not started.",
+ "note_rev13": "HQ Windows Proof Defects 003 & 004 (2026-12-15): root causes found and corrected on PR #48, now 7917bde6b2189333dd52b8e75567f82c613035d5. Region, 6 pt margin, zero-outside rule, protected paths and recorded checksums unchanged. pytest 110 passed, 1 failed (Chromium). Disposition READY for the Windows render. Newspaper not accepted; Physical Prototype 001 not started."
+}
