@@ -22,6 +22,25 @@ feature-box title (`directives/HQ_ISSUE_001_WINDOWS_PROOF_AUTHORIZATION_2026-12-
 it. A new step 14 (`tools/check_windows_run_integrity.py`, reads only) shows that the final ten-page proof's Page 1 is
 Front Page v006 and that no committed HTML changed, including the four 2026-12-13 UP-020 candidates.
 
+## 0i. Windows production validation accepted; proof review next (HQ, 2026-12-18)
+
+HQ accepted the Windows production validation as GREEN at `8cd0d7d` (`C:\up-pr48c`; original run
+`run-20261216-195941`, continuation `run-20261217-195120-resume`: continuity, sprint checks 8/8, repository
+validation, Puzzle Dojo 38/38, pytest 174 passed, three proofs, integrity PASSED). **No further rendering unless a
+material defect requires it.** What is left is proof review, not rendering:
+
+1. Transfer the workstation evidence with the read-only collector (`Issue001_windows_evidence_tool_8cd0d7d.zip`,
+   SHA-256 `7c116632…8194`, shared sprint folder). Keep `C:\up-pr48c` and both run folders as they are.
+2. Verify the transferred proofs, manifests, checksums, contact sheets and playtest PDFs, then bind the art candidate
+   proof to its checksums for HQ visual acceptance (`PRODUCTION_VALIDATION_ACCEPTANCE_2026-12-18.md`).
+3. Three tracked files differ from HEAD on the workstation; the traced causes (pytest writes the Seagullotine panel
+   SVG in text mode; step 06 rewrites the Page 10 fit report and preview) are in the same file. Nothing was changed
+   in response; any restore or code change is HQ's decision.
+4. Actual-size prototype and human playtest: `PROTOTYPE_AND_PLAYTEST_INSTRUCTIONS_2026-12-18.md`. The review proof
+   PDFs are 11 x 17.625 in (label bar), so they are not the print file.
+
+Visual acceptance, physical print approval and publication remain separate gates. Keep every PR draft.
+
 ## 0h. Windows Proof Defect 006: reportlab missing at step 12 (HQ, 2026-12-17)
 
 The full Windows render of `6a8e9fa` (`C:\up-pr48c`, run `run-20261216-195941`) passed steps 00-11 and stopped at
