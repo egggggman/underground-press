@@ -1,0 +1,37 @@
+{
+  "seed": 193,
+  "generator": "tools/sudoku_generator.py (xorshift64*, 180-degree symmetric removal)",
+  "givens": [
+    "6........",
+    "....4..8.",
+    "27816.9..",
+    "72...4...",
+    ".9325746.",
+    "...3...79",
+    "..4.28713",
+    ".1..7....",
+    "........4"
+  ],
+  "solution": [
+    "649582137",
+    "531749682",
+    "278163945",
+    "726894351",
+    "193257468",
+    "485316279",
+    "954628713",
+    "312475896",
+    "867931524"
+  ],
+  "clue_count": 31,
+  "difficulty": "Medium",
+  "human_solvable_without_guessing": true,
+  "technique_steps": {
+    "naked_single": 39,
+    "hidden_single": 11,
+    "locked_candidates": 2,
+    "naked_subset": 0,
+    "hidden_subset": 0,
+    "x_wing": 0
+  }
+}

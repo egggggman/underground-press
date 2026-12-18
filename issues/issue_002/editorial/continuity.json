@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "previous_issue": "001",
+  "baseline_kind": "accepted-source / owner-reported physical prototype; not published",
+  "baseline_commit": "8cd0d7d2ce598b0e627cd324f3fed12dbe659bdc",
+  "next_issue": "002",
+  "facts": [
+    {
+      "id": "C-001",
+      "status": "locked",
+      "claim": "Portland, Maine; published beneath Portland in a fictional neighborhood.",
+      "source": "world/WORLD_BIBLE.md",
+      "anchor": "Portland, Maine is the official city.",
+      "guard": "No invented real tunnel geography or relocation."
+    },
+    {
+      "id": "C-002",
+      "status": "locked",
+      "claim": "Sliding Time; no reader-facing date or year.",
+      "source": "docs/DECISIONS.md",
+      "anchor": "reader-facing issues display no calendar year or date",
+      "guard": "Use Issue 002 and relative chronology only."
+    },
+    {
+      "id": "C-003",
+      "status": "locked",
+      "claim": "Motto and anonymous standing credit.",
+      "source": "docs/NEWSROOM_CHARTER.md",
+      "anchor": "Published by Nobody / Contributors Everybody / Approved by Myrtle",
+      "guard": "Do not assign a named staff roster.",
+      "additional_anchors": [
+        "We’re all looking for a place to land."
+      ]
+    },
+    {
+      "id": "C-004",
+      "status": "locked",
+      "claim": "Myrtle is the hissy cat and her ink mark authenticates the paper; Alice is a bored black fly and Cassiopeia sincerely values her repurposed garbage.",
+      "source": "world/WORLD_BIBLE.md",
+      "anchor": "Myrtle",
+      "guard": "No change to personality/species; do not fabricate a permanent new trait.",
+      "additional_anchors": [
+        "Alice is a harmless, bored black fly",
+        "Cassiopeia sincerely believes her repurposed garbage is better than everyone else's garbage",
+        "Her ink mark is the paper's official authentication stamp."
+      ]
+    },
+    {
+      "id": "C-005",
+      "status": "locked",
+      "claim": "The Crust Bucket is recurring pizza advertiser; coupons may rotate.",
+      "source": "world/businesses/FLAGSHIP_BUSINESSES.md",
+      "anchor": "Rotating coupons, specials, slogans, and ad concepts",
+      "guard": "Keep advertising separate from reporting."
+    },
+    {
+      "id": "C-006",
+      "status": "prior-candidate",
+      "claim": "Conflicting accounts at waterfront door: no faces or loss confirmed.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_3_neighborhood_watch_candidate_hq20261214.html",
+      "anchor": "Separate witness accounts give conflicting counts. No faces or loss confirmed.",
+      "guard": "No confirmed count, identity or group attribution.",
+      "additional_anchors": [
+        "Bent latch; two sets of steps heard; three muddy marks observed later."
+      ]
+    },
+    {
+      "id": "C-007",
+      "status": "rumor",
+      "claim": "Foot Clan named by residents without direct knowledge; link to incidents not confirmed.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_3_neighborhood_watch_candidate_hq20261214.html",
+      "anchor": "neither claimed direct knowledge",
+      "guard": "Remain unconfirmed; no faction reveal."
+    },
+    {
+      "id": "C-008",
+      "status": "prior-candidate",
+      "claim": "Common dark cloth found at delivery turn; no insignia or confirmed owner.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_3_neighborhood_watch_candidate_hq20261214.html",
+      "anchor": "No insignia and no confirmed owner.",
+      "guard": "Never conflate with an identified organization."
+    },
+    {
+      "id": "C-009",
+      "status": "prior-candidate",
+      "claim": "Produce crate returned empty and dry with a WRONG TURN note; no claimed handwriting.",
+      "source": "issues/issue_001/production/page-1-portland/v006/issue_001_page_1_portland_candidate_v006.html",
+      "anchor": "Nobody has claimed the handwriting.",
+      "guard": "Keep author and significance open; found item not threat.",
+      "additional_anchors": [
+        "empty, dry, and carrying a note that read, “WRONG TURN.”",
+        "found item, not a threat"
+      ]
+    },
+    {
+      "id": "C-010",
+      "status": "prior-candidate",
+      "claim": "June organized temporary bell cords; not a permanent route system.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_2_city_beat_candidate_hq20261214.html",
+      "anchor": "not a permanent route system",
+      "guard": "Any continued use is explicitly a new draft event.",
+      "additional_anchors": [
+        "three temporary bell cords"
+      ]
+    },
+    {
+      "id": "C-011",
+      "status": "prior-candidate",
+      "claim": "Step-free long ramp and staffed press drop are established Issue 001 locations.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_2_city_beat_candidate_hq20261214.html",
+      "anchor": "Step-free passage remains open by the long ramp",
+      "guard": "Conditions may change, but do not silently close accessibility.",
+      "additional_anchors": [
+        "staffed press drop"
+      ]
+    },
+    {
+      "id": "C-012",
+      "status": "prior-candidate",
+      "claim": "Eleven latches checked, three needed second screw.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_2_city_beat_candidate_hq20261214.html",
+      "anchor": "eleven shop latches and found three that needed a second screw",
+      "guard": "If repeating numbers, match them; do not confuse wear and damage.",
+      "additional_anchors": [
+        "Owners were shown the repair before it was made."
+      ]
+    },
+    {
+      "id": "C-013",
+      "status": "prior-candidate",
+      "claim": "Reader previously asked for a plain bench at transfer corner.",
+      "source": "issues/issue_001/production/page-4/issue_001_page_4_editorial_opinion.html",
+      "anchor": "The transfer corner needs a bench, even a plain one.",
+      "guard": "New bench is a proposal, not an established prior fact."
+    },
+    {
+      "id": "C-014",
+      "status": "prior-candidate",
+      "claim": "Closing-time singalong occurs in green-lamp community room; song unnamed.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_5_arts_music_entertainment_candidate_hq20261214.html",
+      "anchor": "it did not need one",
+      "guard": "Do not name the song or invent its origin as settled fact."
+    },
+    {
+      "id": "C-015",
+      "status": "prior-candidate",
+      "claim": "Harbor Wrap & Roll spotlight; the Wandering Gull Tap and Crust Bucket are existing fictional establishments.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_6_business_neighborhood_life_candidate_hq20261214.html",
+      "anchor": "At Harbor Wrap & Roll",
+      "guard": "No new real-business facts or endorsements."
+    },
+    {
+      "id": "C-016",
+      "status": "prior-candidate",
+      "claim": "Brass key on blue string held at staffed press drop for two weeks; owner not identified.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_7_community_classifieds_candidate_hq20261214.html",
+      "anchor": "Held at the staffed press drop for two weeks.",
+      "guard": "Preserve tag privacy; outcome may be proposed only.",
+      "additional_anchors": [
+        "Brass key on blue string",
+        "Describe the tag."
+      ]
+    },
+    {
+      "id": "C-017",
+      "status": "prior-candidate",
+      "claim": "Issue 001 cap No. 001 PORTLAND on Page 9.",
+      "source": "templates/puzzle-dojo/golden-skin/components/sewer-cap.svg",
+      "anchor": "No. 001",
+      "guard": "Never renumber or reissue as new."
+    },
+    {
+      "id": "C-018",
+      "status": "prior-candidate",
+      "claim": "Issue 001 cap No. 002 PORTLAND HARBOR on Page 10.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_10_back_page_candidate_art20261214.html",
+      "anchor": "#002 — PORTLAND HARBOR",
+      "guard": "Next new number 003; optional earlier-cap references clearly labeled.",
+      "additional_anchors": [
+        "PORTLAND HARBOR"
+      ]
+    },
+    {
+      "id": "C-019",
+      "status": "locked",
+      "claim": "Sewer Cap numbering continuous across issues.",
+      "source": "docs/DECISIONS.md",
+      "anchor": "Sewer Cap numbering is continuous across issues",
+      "guard": "One new cap proposed; do not infer special-edition suffix rules."
+    },
+    {
+      "id": "C-020",
+      "status": "prior-candidate",
+      "claim": "Previous issue answer key exists; issue 002 owes answers to issue 001.",
+      "source": "issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14/ANSWER_KEYS.md",
+      "anchor": "FOUNDYOURWAY",
+      "guard": "Carry exact accepted source answers; no new issue solutions printed early.",
+      "additional_anchors": [
+        "MEET ME BELOW",
+        "THE GREEN LAMP"
+      ]
+    },
+    {
+      "id": "C-021",
+      "status": "locked",
+      "claim": "Hold unsupported real-world ownership and promotional details.",
+      "source": "docs/EDITORIAL_REAL_WORLD_POLICY.md",
+      "anchor": "Withhold unsupported details",
+      "guard": "Use fictional setting and avoid assertions about actual businesses."
+    },
+    {
+      "id": "C-022",
+      "status": "prior-candidate",
+      "claim": "Issue 001 reader poll on bicycle bell; no tally evidence received.",
+      "source": "issues/issue_001/production/page-4/issue_001_page_4_editorial_opinion.html",
+      "anchor": "Is a bicycle bell polite, necessary, or both?",
+      "guard": "Do not fabricate actual reader vote totals."
+    },
+    {
+      "id": "C-023",
+      "status": "prior-candidate",
+      "claim": "Seagullotine column Crumb Policy; reader argued not to feed gulls.",
+      "source": "issues/issue_001/production/page-4/issue_001_page_4_editorial_opinion.html",
+      "anchor": "Let the Gulls Lose",
+      "guard": "Editorial jokes, not factual allegations."
+    },
+    {
+      "id": "C-024",
+      "status": "prior-candidate",
+      "claim": "Harbor Steps notice board, press drop workbench and green-lamp community room recur.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_2_city_beat_candidate_hq20261214.html",
+      "anchor": "Harbor Steps notice board",
+      "guard": "Use the correct locations and distinguish room from workbench.",
+      "additional_anchors": [
+        "Green-lamp community room",
+        "Press drop workbench"
+      ]
+    },
+    {
+      "id": "C-025",
+      "status": "locked",
+      "claim": "New durable facts become canon only after approval/publication.",
+      "source": "docs/DECISIONS.md",
+      "anchor": "Canon follows publication",
+      "guard": "All proposed Issue 002 additions remain draft."
+    },
+    {
+      "id": "C-026",
+      "status": "prior-candidate",
+      "claim": "Paper is fictional; incidents, businesses, letters, forecasts and schedules invented.",
+      "source": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_10_back_page_candidate_art20261214.html",
+      "anchor": "The Underground Press is a work of fiction.",
+      "guard": "Print fiction notice, avoid real readers or news claims."
+    }
+  ],
+  "threads": [
+    {
+      "id": "T-01",
+      "subject": "Waterfront-door / conflicting accounts",
+      "facts": [
+        "C-006",
+        "C-007",
+        "C-008"
+      ],
+      "state": "open",
+      "disposition": "continue without resolution",
+      "pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "T-02",
+      "subject": "Returned crate / WRONG TURN",
+      "facts": [
+        "C-009"
+      ],
+      "state": "open",
+      "disposition": "continue as found item; author unknown",
+      "pages": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "T-03",
+      "subject": "Fog, bells and accessibility",
+      "facts": [
+        "C-010",
+        "C-011",
+        "C-012"
+      ],
+      "state": "condition-specific",
+      "disposition": "follow up; avoid permanent route or code claim",
+      "pages": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "T-04",
+      "subject": "Transfer-corner bench",
+      "facts": [
+        "C-013"
+      ],
+      "state": "request",
+      "disposition": "propose trial bench; temporary, not permanent",
+      "pages": [
+        1,
+        4,
+        10
+      ]
+    },
+    {
+      "id": "T-05",
+      "subject": "Closing-time singalong",
+      "facts": [
+        "C-014"
+      ],
+      "state": "established in candidate",
+      "disposition": "revisit; song remains unnamed",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "T-06",
+      "subject": "Found brass key",
+      "facts": [
+        "C-016"
+      ],
+      "state": "unclaimed in prior candidate",
+      "disposition": "reprint within hold period; no claim invented",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "T-07",
+      "subject": "Sewer Cap collection",
+      "facts": [
+        "C-017",
+        "C-018",
+        "C-019"
+      ],
+      "state": "001 and 002 used",
+      "disposition": "propose No. 003 Green-Lamp Community Room (fictional design); no art commissioned yet",
+      "pages": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "T-08",
+      "subject": "Issue 001 Puzzle Dojo solutions",
+      "facts": [
+        "C-020"
+      ],
+      "state": "owed",
+      "disposition": "print data-derived Issue 001 key, subject to prior proof verification",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "T-09",
+      "subject": "Reader ballots and outside feedback",
+      "facts": [
+        "C-022"
+      ],
+      "state": "awaiting real feedback",
+      "disposition": "no purported result or attributed outside quote",
+      "pages": [
+        4,
+        10
+      ]
+    }
+  ],
+  "cap_ledger": [
+    {
+      "number": 1,
+      "name": "PORTLAND",
+      "issue": "001",
+      "page": 9,
+      "status": "prior-candidate"
+    },
+    {
+      "number": 2,
+      "name": "PORTLAND HARBOR",
+      "issue": "001",
+      "page": 10,
+      "status": "prior-candidate"
+    },
+    {
+      "number": 3,
+      "name": "GREEN-LAMP COMMUNITY ROOM",
+      "issue": "002",
+      "page": 10,
+      "status": "proposed"
+    }
+  ]
+}

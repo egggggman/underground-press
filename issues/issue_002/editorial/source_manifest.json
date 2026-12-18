@@ -1,0 +1,129 @@
+{
+  "commit": "8cd0d7d2ce598b0e627cd324f3fed12dbe659bdc",
+  "sources": [
+    {
+      "path": "world/WORLD_BIBLE.md",
+      "sha": "a6cfec68a5285bd74f501af2aa52ad54b4cb8380"
+    },
+    {
+      "path": "world/businesses/FLAGSHIP_BUSINESSES.md",
+      "sha": "6fe771b7138b2806c38354c96d21d4a929eb91bc"
+    },
+    {
+      "path": "docs/CANON.md",
+      "sha": "98b8703c2738678d4384db26fa95cf7c56f1fd8f"
+    },
+    {
+      "path": "docs/NEWSROOM_CHARTER.md",
+      "sha": "1ecd2ff661c283330b9277c6422e02bb592e4904"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha": "c285cb07a30023c58125b14af89eb1d36024025d"
+    },
+    {
+      "path": "docs/EDITORIAL_REAL_WORLD_POLICY.md",
+      "sha": "07e4654c233a7602341fde97ec8932c411044a66"
+    },
+    {
+      "path": "design-system/issue-production-v1/page_contract.json",
+      "sha": "ab2e4dfe94846823a0064b2c659f6c1354b8c259"
+    },
+    {
+      "path": "tools/crossword_generator.py",
+      "sha": "ff70172c220ddc6237f44f2d4e89ff29aa0366fe"
+    },
+    {
+      "path": "tools/sudoku_generator.py",
+      "sha": "eef6248f7c6bce78a9d7898d2af6ec809b95f545"
+    },
+    {
+      "path": "tools/neighborhood_search_generator.py",
+      "sha": "56bffbf87de56afa56c38e92a88ddba2ec98b22e"
+    },
+    {
+      "path": "tools/data/crossword_vocab.psv",
+      "sha": "d107d17acd35dd4ff90702296d0f58b69815c9a5"
+    },
+    {
+      "path": "templates/puzzle-dojo/golden-skin/components/sewer-cap.svg",
+      "sha": "67b84fa241916d431ed1b1143fdae50cdc20386e"
+    },
+    {
+      "path": "issues/issue_001/production/puzzle-dojo/playtest-v2-2026-12-14/ANSWER_KEYS.md",
+      "sha": "d80382733d73b97405fa3e4c30f5d5c743930988"
+    },
+    {
+      "path": "issues/issue_001/production/up-019/revisions/page10.r4.json",
+      "sha": "165fd3f82b61b3104d63eb4b1b2456c1841c0742"
+    },
+    {
+      "path": "issues/issue_001/production/hq-2026-12-14/revisions/copy_edits.hq20261214.json",
+      "sha": "81bb8cdc267f2e1471a599ff597fcbb4d292d945"
+    },
+    {
+      "path": "issues/issue_001/assets/puzzle-dojo/functional-v1/data/crossword.json",
+      "sha": "716180589d3c733f343923758e678a1b30c9d696"
+    },
+    {
+      "path": "issues/issue_001/assets/puzzle-dojo/functional-v1/data/sudoku.json",
+      "sha": "0ed2e38e2f71421bb1724de2b815d6b762d37104"
+    },
+    {
+      "path": "issues/issue_001/assets/puzzle-dojo/neighborhood-search.json",
+      "sha": "dd9c4666ca63f377333479a41c7d0e8e42f7c0d1"
+    },
+    {
+      "path": "issues/issue_001/assets/puzzle-dojo/functional-v1/data/pizza_cipher.json",
+      "sha": "f2be37e63287c3fe890a7f2fbc04fd1666fb4a94"
+    },
+    {
+      "path": "issues/issue_001/assets/puzzle-dojo/original-v1/data/crossword.json",
+      "sha": "6785c5d46c6b689c73238b26e65356e59d9047ce"
+    },
+    {
+      "path": "issues/issue_001/assets/puzzle-dojo/original-v1/data/sudoku.json",
+      "sha": "95912a9bbb56030e126591709d8d0c2217810997"
+    },
+    {
+      "path": "issues/issue_001/assets/puzzle-dojo/original-v1/data/neighborhood_search.json",
+      "sha": "478ef07f7a2aed36a657f564571e808713bb334b"
+    },
+    {
+      "path": "issues/issue_001/assets/puzzle-dojo/original-v1/data/pizza_cipher.json",
+      "sha": "7f355fbced73933ec74af215d7b62331894c4b87"
+    },
+    {
+      "path": "issues/issue_001/production/page-1-portland/v006/issue_001_page_1_portland_candidate_v006.html",
+      "sha": "86434e257cc26b25526ed7fdbfcf9646bf195aa8"
+    },
+    {
+      "path": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_2_city_beat_candidate_hq20261214.html",
+      "sha": "f2cda4c349ddf9196ac5afa0dde8a9648e0bb6f3"
+    },
+    {
+      "path": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_3_neighborhood_watch_candidate_hq20261214.html",
+      "sha": "11a6ea14cfa8b4bd1478ec790b719ac53e3c8474"
+    },
+    {
+      "path": "issues/issue_001/production/page-4/issue_001_page_4_editorial_opinion.html",
+      "sha": "a11e3da998071f0819e3afa9d5c1c1d59b2f8674"
+    },
+    {
+      "path": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_5_arts_music_entertainment_candidate_hq20261214.html",
+      "sha": "ff4a775669142652c6d134b8cb8317c4defd79ab"
+    },
+    {
+      "path": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_6_business_neighborhood_life_candidate_hq20261214.html",
+      "sha": "d3e777a0092fe3f7180e4775afa45b0596465c01"
+    },
+    {
+      "path": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_7_community_classifieds_candidate_hq20261214.html",
+      "sha": "abf70dc4bbf428e54ca3171a3b176dc20f4dd65f"
+    },
+    {
+      "path": "issues/issue_001/production/candidate-2026-12-14/pages/issue_001_page_10_back_page_candidate_art20261214.html",
+      "sha": "9d967f62b50c29ff3e2389af0c2f9cad5123c486"
+    }
+  ]
+}
