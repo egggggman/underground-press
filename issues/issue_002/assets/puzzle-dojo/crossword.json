@@ -1,0 +1,344 @@
+{
+  "seed": 2002,
+  "width": 13,
+  "height": 13,
+  "grid": [
+    "A##HARP#DOG##",
+    "R##A##ALE##G#",
+    "CLOTH#R#WHEAT",
+    "#A####K####T#",
+    "#TAP#Z#CRATE#",
+    "#C###O##A#O##",
+    "#HARBORSTEPS#",
+    "H###E#A####C#",
+    "A#HEN#M##YARD",
+    "M#O#C#PIE##E#",
+    "MAP#H##N#BOWL",
+    "E####MINT#I#O",
+    "ROSE######L#G"
+  ],
+  "entries": [
+    {
+      "number": 2,
+      "dir": "A",
+      "row": 1,
+      "col": 4,
+      "answer": "HARP",
+      "clue": "Angel's instrument",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 4,
+      "dir": "A",
+      "row": 1,
+      "col": 9,
+      "answer": "DOG",
+      "clue": "Barking pet",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 5,
+      "dir": "A",
+      "row": 2,
+      "col": 7,
+      "answer": "ALE",
+      "clue": "Pub pour",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 7,
+      "dir": "A",
+      "row": 3,
+      "col": 1,
+      "answer": "CLOTH",
+      "clue": "Common dark material without a confirmed owner",
+      "kind": "lore",
+      "provenance": "Issue 002 draft Page 3"
+    },
+    {
+      "number": 9,
+      "dir": "A",
+      "row": 3,
+      "col": 9,
+      "answer": "WHEAT",
+      "clue": "Bread grain",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 10,
+      "dir": "A",
+      "row": 5,
+      "col": 2,
+      "answer": "TAP",
+      "clue": "Faucet",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 12,
+      "dir": "A",
+      "row": 5,
+      "col": 8,
+      "answer": "CRATE",
+      "clue": "Returned produce container with the note",
+      "kind": "lore",
+      "provenance": "Issue 002 draft Page 3"
+    },
+    {
+      "number": 15,
+      "dir": "A",
+      "row": 7,
+      "col": 2,
+      "answer": "HARBORSTEPS",
+      "clue": "Where the posted notice board stands (two words)",
+      "kind": "lore",
+      "provenance": "Issue 002 draft Page 7"
+    },
+    {
+      "number": 20,
+      "dir": "A",
+      "row": 9,
+      "col": 3,
+      "answer": "HEN",
+      "clue": "Egg layer",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 21,
+      "dir": "A",
+      "row": 9,
+      "col": 10,
+      "answer": "YARD",
+      "clue": "Lawn area",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 22,
+      "dir": "A",
+      "row": 10,
+      "col": 7,
+      "answer": "PIE",
+      "clue": "Dessert with a crust",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 24,
+      "dir": "A",
+      "row": 11,
+      "col": 1,
+      "answer": "MAP",
+      "clue": "Route guide",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 25,
+      "dir": "A",
+      "row": 11,
+      "col": 10,
+      "answer": "BOWL",
+      "clue": "Soup holder",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 28,
+      "dir": "A",
+      "row": 12,
+      "col": 6,
+      "answer": "MINT",
+      "clue": "Candy flavor",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 29,
+      "dir": "A",
+      "row": 13,
+      "col": 1,
+      "answer": "ROSE",
+      "clue": "Thorny bloom",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 1,
+      "dir": "D",
+      "row": 1,
+      "col": 1,
+      "answer": "ARC",
+      "clue": "Curved path",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 2,
+      "dir": "D",
+      "row": 1,
+      "col": 4,
+      "answer": "HAT",
+      "clue": "Head covering",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 3,
+      "dir": "D",
+      "row": 1,
+      "col": 7,
+      "answer": "PARK",
+      "clue": "Green space",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 4,
+      "dir": "D",
+      "row": 1,
+      "col": 9,
+      "answer": "DEW",
+      "clue": "Morning moisture",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 6,
+      "dir": "D",
+      "row": 2,
+      "col": 12,
+      "answer": "GATE",
+      "clue": "Fence opening",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 8,
+      "dir": "D",
+      "row": 3,
+      "col": 2,
+      "answer": "LATCH",
+      "clue": "Shop fastener checked by the repair table",
+      "kind": "lore",
+      "provenance": "Issue 002 draft Page 6"
+    },
+    {
+      "number": 11,
+      "dir": "D",
+      "row": 5,
+      "col": 6,
+      "answer": "ZOO",
+      "clue": "Place to see animals",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 13,
+      "dir": "D",
+      "row": 5,
+      "col": 9,
+      "answer": "RAT",
+      "clue": "Rodent",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 14,
+      "dir": "D",
+      "row": 5,
+      "col": 11,
+      "answer": "TOP",
+      "clue": "Summit",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 16,
+      "dir": "D",
+      "row": 7,
+      "col": 5,
+      "answer": "BENCH",
+      "clue": "Seat requested at the transfer corner",
+      "kind": "lore",
+      "provenance": "Issue 002 draft Page 4"
+    },
+    {
+      "number": 17,
+      "dir": "D",
+      "row": 7,
+      "col": 7,
+      "answer": "RAMP",
+      "clue": "Step-free approach to the community room",
+      "kind": "lore",
+      "provenance": "Issue 002 draft Page 2"
+    },
+    {
+      "number": 18,
+      "dir": "D",
+      "row": 7,
+      "col": 12,
+      "answer": "SCREW",
+      "clue": "Spare fastener requested by the repair table",
+      "kind": "lore",
+      "provenance": "Issue 002 draft Page 6"
+    },
+    {
+      "number": 19,
+      "dir": "D",
+      "row": 8,
+      "col": 1,
+      "answer": "HAMMER",
+      "clue": "Nail driver",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 20,
+      "dir": "D",
+      "row": 9,
+      "col": 3,
+      "answer": "HOP",
+      "clue": "Bunny's move",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 23,
+      "dir": "D",
+      "row": 10,
+      "col": 8,
+      "answer": "INN",
+      "clue": "Roadside lodging",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 26,
+      "dir": "D",
+      "row": 11,
+      "col": 11,
+      "answer": "OIL",
+      "clue": "Lamp fuel",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    },
+    {
+      "number": 27,
+      "dir": "D",
+      "row": 11,
+      "col": 13,
+      "answer": "LOG",
+      "clue": "Fireplace fuel",
+      "kind": "general",
+      "provenance": "tools/data/crossword_vocab.psv"
+    }
+  ],
+  "generator": "tools/crossword_generator.py",
+  "restarts": 500
+}

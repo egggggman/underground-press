@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "issue": "002",
+  "status": "editorial-draft",
+  "edition": "regular",
+  "date_policy": "sliding-time",
+  "motto": "We're all looking for a place to land.",
+  "credit": "Published by Nobody / Contributors Everybody / Approved by Myrtle",
+  "cap_number": 3,
+  "pages": [
+    {
+      "page": 1,
+      "department": "Front Page",
+      "headline": "A PLACE TO WAIT",
+      "dek": "A trial bench and a repaired latch: the block takes stock of what can be fixed while questions remain unanswered.",
+      "body": [
+        "Last issue, neighbors described quick steps near a locked waterfront service door. Their counts differed. Nobody reported a face, and no loss was confirmed. This issue the repair table proposes a smaller task: make the way home easier to use.",
+        "The bench requested in a reader letter is now the subject of a proposed trial at the transfer corner. Volunteers would place it clear of the walking route and ask neighbors whether it helps. A seat is not a solution to every problem, but it is a solution to standing.",
+        "The waterfront-door questions remain with the Watch Desk. A damaged latch is evidence of a damaged latch, not the name of the person who damaged it. See Page 3."
+      ],
+      "secondary": "Around the block: bring feedback on the trial bench to the staffed press drop; see City Beat on Page 2.",
+      "discovery": "A BENCH IS A SHORTCUT TO SITTING.",
+      "continuity_refs": [
+        "C-006",
+        "C-007",
+        "C-010",
+        "C-011",
+        "C-013",
+        "C-003"
+      ],
+      "thread_refs": [
+        "T-01",
+        "T-03",
+        "T-04"
+      ],
+      "art_brief": "A warm lantern over an unoccupied bench, no identifiable witness or purported evidence.",
+      "new_claims": [
+        {
+          "text": "Volunteer trial bench proposed; no claim of installation or results.",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "department": "City Beat",
+      "headline": "THE BELL AFTER THE FOG",
+      "dek": "The neighborhood revisits temporary fog precautions without turning a courtesy into an official code.",
+      "body": [
+        "During the fog spell, June and the volunteer repair table put three temporary bell cords at the neighborhood approaches. The desk is asking which should be put away and which would still help on a wet work round.",
+        "The long ramp was the step-free way into the green-lamp community room in our first issue. Any change must be posted before a neighbor arrives carrying a load. The desk has no new closure to report.",
+        "At the press drop workbench, bring a lamp to the next repair hour rather than guessing what a flicker means. Local memories are welcome at the listening hour; memories are not a route map."
+      ],
+      "secondary": "Calendar proposal: Lantern repair at the press drop workbench; listening hour and mending in the green-lamp community room. Times require schedule review.",
+      "discovery": "LOUDER IS STILL NOT CLEARER.",
+      "continuity_refs": [
+        "C-010",
+        "C-011",
+        "C-012",
+        "C-024"
+      ],
+      "thread_refs": [
+        "T-03"
+      ],
+      "art_brief": "Bell cord beside a lamp and ramp sign, illustrated fictional scene.",
+      "new_claims": [
+        {
+          "text": "Request feedback on retention of temporary bell cords.",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "department": "Crime & Neighborhood Watch",
+      "headline": "THE NOTE IS NOT A NAME",
+      "dek": "The waterfront file remains open; neither a strip of cloth nor a crate note identifies a culprit.",
+      "body": [
+        "The first edition recorded accounts at the waterfront service door, the green-lamp approach and the delivery turn. No witness identified a face. A strip of common dark cloth had no insignia and no confirmed owner.",
+        "A returned produce crate carried a note reading WRONG TURN. It was empty and dry; nobody had claimed the handwriting. The desk still treats the note as a found item, not a threat. There is no evidence tying it to the cloth.",
+        "Some neighbors have repeated the name Foot Clan. The paper has not verified the name as an organization or linked it to these incidents. We ask for direct observations, not guesses. The file stays open."
+      ],
+      "secondary": "Incident ledger: waterfront door — reported; approach — disputed count; delivery turn — found cloth; crate note — unclaimed. No new identification.",
+      "discovery": "A NOTE IS NOT A NAME.",
+      "continuity_refs": [
+        "C-006",
+        "C-007",
+        "C-008",
+        "C-009"
+      ],
+      "thread_refs": [
+        "T-01",
+        "T-02"
+      ],
+      "art_brief": "Generic close-up of paper note and latch as an editorial illustration, explicitly not documentary evidence.",
+      "new_claims": []
+    },
+    {
+      "page": 4,
+      "department": "Editorial & Opinion",
+      "headline": "MAKE ROOM FOR THE NEXT PERSON",
+      "dek": "Opinion: measuring a useful improvement by the people who can use it.",
+      "body": [
+        "Last issue, a reader asked for a plain bench. We favor a trial that leaves the walking route clear. A good seat should not be an obstacle to the next person coming through.",
+        "The same applies to the paper. A correction keeps the previous record visible. A rumor needs a label, not larger type. The useful inch remains our measure.",
+        "The Seagullotine objects to giving lunch crumbs to gulls. The board agrees that the bench does not require a catering department."
+      ],
+      "secondary": "Reader response desk: we invite honest remarks on the bench idea and the bicycle-bell question. No poll totals are available for this draft.",
+      "discovery": "DO NOT RESERVE THE BENCH FOR YOUR SANDWICH.",
+      "continuity_refs": [
+        "C-013",
+        "C-022",
+        "C-023"
+      ],
+      "thread_refs": [
+        "T-04",
+        "T-09"
+      ],
+      "art_brief": "Bench with a sandwich wrapper, clearly editorial spot art.",
+      "new_claims": []
+    },
+    {
+      "page": 5,
+      "department": "Arts, Music & Entertainment",
+      "headline": "THE VERSE WE DO NOT KNOW",
+      "dek": "Returning to the closing-time singalong, where humming is welcome.",
+      "body": [
+        "Last issue, the green-lamp community room declined to name its closing song. We see no reason to rename it for the convenience of a headline.",
+        "The next proposed singalong welcomes the neighbors who know only the chorus. Sing the verse you know; hum the rest. Keep the ramp clear when the room fills.",
+        "A paper sleeve set beside the cassette swap could carry a favorite chorus suggestion without requiring anyone to sign a name."
+      ],
+      "secondary": "Notices: proposed cassette swap and paperback exchange; confirm event times before typesetting.",
+      "discovery": "HUMMING COUNTS AS PARTICIPATION.",
+      "continuity_refs": [
+        "C-014",
+        "C-024"
+      ],
+      "thread_refs": [
+        "T-05"
+      ],
+      "art_brief": "A hand-drawn cassette sleeve and crowded music stand; no identifiable musicians.",
+      "new_claims": [
+        {
+          "text": "Suggestion box at the cassette swap, pending editorial approval.",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "department": "Business & Neighborhood Life",
+      "headline": "THE SMALL THING THAT FITS",
+      "dek": "The repair-table story continues with ordinary useful goods and the people who bring them.",
+      "body": [
+        "Eleven shop latches were checked in our first issue; three needed a second screw. That count belongs to the first report, not to a fresh inspection.",
+        "The repair table is asking for useful spare screws, washers and sound hinges. A container of parts is only helpful if the parts are labeled and the sharp things are kept separate.",
+        "Harbor Wrap & Roll was last issue’s sandwich-counter spotlight. The Crust Bucket remains a recurring pizza advertiser. Keep the two kinds of copy clearly marked: a coupon is an advertisement, not a news lead."
+      ],
+      "secondary": "Ad rotation proposal: reuse approved Crust Bucket and fictional local-shop ad frames; no new offer or claim about a real proprietor without review.",
+      "discovery": "A WASHER IS NOT A VERY SMALL SEWER CAP.",
+      "continuity_refs": [
+        "C-005",
+        "C-012",
+        "C-015",
+        "C-021"
+      ],
+      "thread_refs": [
+        "T-03"
+      ],
+      "art_brief": "Hardware sorting tray and folded paper sandwich wrap.",
+      "new_claims": [
+        {
+          "text": "Request for spare hardware proposed.",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "department": "Community & Classifieds",
+      "headline": "KEEP THE BOARD CURRENT",
+      "dek": "Return notices should not quietly turn into permanent mysteries.",
+      "body": [
+        "In the first edition, the staffed press drop held a brass key on blue string for two weeks. The claimant must still describe the tag. We have no verified claim to print.",
+        "The crate note reading WRONG TURN remains a found item. If a neighbor recognizes the handwriting, leave a direct account with the Watch Desk rather than a rumor on the board.",
+        "Old notices should come down when their hold period ends. Anyone putting up a new notice should write the collection point clearly."
+      ],
+      "secondary": "New fictional classifieds: wanted, clean jars for sorting screws; offered, one spare cushion for the proposed bench trial; exchange, readable cassette labels. Check the Harbor Steps notice board for posted community notices.",
+      "discovery": "TAKE ONE NOTICE DOWN BEFORE ADDING THREE.",
+      "continuity_refs": [
+        "C-009",
+        "C-016",
+        "C-024"
+      ],
+      "thread_refs": [
+        "T-02",
+        "T-06"
+      ],
+      "art_brief": "Thumbtacked notice board; blank claim-tag area, never reveal the actual tag.",
+      "new_claims": [
+        {
+          "text": "Three new proposed classifieds, no external contact or actual offer.",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "department": "Puzzle Dojo",
+      "headline": "PUZZLE DOJO",
+      "dek": "New original puzzles: solve, circle, decode and pass the paper along.",
+      "body": [
+        "Crossword, Sudoku, Neighborhood Search and Pizza Cipher use new issue-specific data. See the instructions beside each puzzle. New solutions remain with the facilitator until the following issue."
+      ],
+      "secondary": "The crossword includes neighborhood references; a first-time reader should find all story-dependent answers in this issue.",
+      "discovery": "PENCIL FIRST. INK LATER.",
+      "continuity_refs": [
+        "C-001",
+        "C-003",
+        "C-004",
+        "C-020"
+      ],
+      "thread_refs": [
+        "T-08"
+      ],
+      "art_brief": "Retain approved solving geometry during integration; use the separate newspaper-match study only subject to acceptance.",
+      "new_claims": []
+    },
+    {
+      "page": 9,
+      "department": "Puzzle Dojo — Side Quests",
+      "headline": "LAST ISSUE SOLVED",
+      "dek": "The promised Issue 001 answer key and another chance to trade hints.",
+      "body": [
+        "The answers on this page belong to Issue 001 only. If you are still working on the first edition, fold this page away until you finish.",
+        "Puzzle Bench: leave room for the next solver. A crossed-out guess is still evidence of trying. Keep the second edition’s answers covered."
+      ],
+      "secondary": "Prior cap No. 001 PORTLAND and No. 002 PORTLAND HARBOR: reference only, not new collectibles. The new cap is on the back page.",
+      "discovery": "PASS THE PAPER. KEEP THIS ISSUE’S ANSWERS COVERED.",
+      "continuity_refs": [
+        "C-017",
+        "C-018",
+        "C-019",
+        "C-020"
+      ],
+      "thread_refs": [
+        "T-07",
+        "T-08"
+      ],
+      "art_brief": "Prior answer key must remain legible; no new key on this page; optional returning cartoon only after art approval.",
+      "new_claims": []
+    },
+    {
+      "page": 10,
+      "department": "Back Page",
+      "headline": "THIS WEEK’S SEWER CAP",
+      "dek": "Collector’s File No. 003 — Green-Lamp Community Room (proposed fictional collectible).",
+      "body": [
+        "No. 001 kept to Portland and its green lamp. No. 002 turned toward the harbor. No. 003 proposes the place where the neighborhood gathers to sing, mend and listen.",
+        "Collector’s Desk: look for the lamp, a simple bench and a circular rim. The first two numbers keep their own designs. The new number belongs to a fictional collectible, not an actual municipal cover.",
+        "Last word: tell us whether the paper leaves enough room to read, write and work a puzzle. No reader response is represented as received yet."
+      ],
+      "secondary": "Community note: bench trial is a proposal; no votes, installation, or confirmed results yet. The Underground Press is a work of fiction. Its neighborhood, businesses, letters, reports, forecasts and schedules are invented, and real place names appear only fictionally.",
+      "discovery": "COLLECT • CLIP • TRADE • DO NOT FLUSH.",
+      "continuity_refs": [
+        "C-013",
+        "C-017",
+        "C-018",
+        "C-019",
+        "C-022",
+        "C-026"
+      ],
+      "thread_refs": [
+        "T-04",
+        "T-07",
+        "T-09"
+      ],
+      "art_brief": "Commission brief only: original No. 003 green lamp and bench motif, numbered 003; no final art or municipal emblem.",
+      "new_claims": [
+        {
+          "text": "New cap No. 003 design concept, not accepted artwork.",
+          "status": "proposed"
+        }
+      ]
+    }
+  ]
+}

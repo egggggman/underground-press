@@ -1,0 +1,22 @@
+{
+  "title": "Pizza Cipher",
+  "shift": 3,
+  "plaintext_lines": [
+    "LEAVE ROOM",
+    "FOR THE NEXT SOLVER"
+  ],
+  "ciphertext_lines": [
+    "OHDYH URRP",
+    "IRU WKH QHAW VROYHU"
+  ],
+  "wheel": {
+    "order": "A-Z clockwise, A at top",
+    "decode": "move each letter 3 slices counterclockwise",
+    "example": {
+      "coded": "S",
+      "plain": "P"
+    }
+  },
+  "direction": "Move each coded letter three letters backward. Keep spaces.",
+  "provenance": "New original Issue 002 Puzzle Bench courtesy message."
+}

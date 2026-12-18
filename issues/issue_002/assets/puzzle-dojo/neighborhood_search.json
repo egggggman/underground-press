@@ -1,0 +1,174 @@
+{
+  "seed": 2002,
+  "rows": 12,
+  "cols": 15,
+  "message": "KEEPLAMPSLIT",
+  "rule": "Find and circle all 16 words. Then read the letters that are NOT part of any word: in each row, the first unused letter (reading left to right) is one letter of the answer. Read the rows top to bottom.",
+  "grid": [
+    "UNKANOTICESOWEO",
+    "NEIWPCORRIDORIE",
+    "DSETEWORKBENCHW",
+    "EPHRECTADNETTIM",
+    "RSLOALNESGETPMM",
+    "GLUARWLCRATETSO",
+    "RIARMEDUPNPMARE",
+    "OCPTONNRBOWIRON",
+    "UNSTCHALANTERNT",
+    "NELOVHCTPHTFAWR",
+    "DPHCIWDNASIYDGT",
+    "THOLSREPAIRROOE"
+  ],
+  "words": [
+    "UNDERGROUND",
+    "BULLETIN",
+    "WORKBENCH",
+    "LANTERN",
+    "HARDWARE",
+    "CORRIDOR",
+    "SANDWICH",
+    "REPAIR",
+    "SHORE",
+    "RAMP",
+    "LATCH",
+    "CRATE",
+    "NOTICE",
+    "CHORUS",
+    "PENCIL",
+    "MITTEN"
+  ],
+  "placements": {
+    "UNDERGROUND": {
+      "row": 1,
+      "col": 1,
+      "dir": "S"
+    },
+    "BULLETIN": {
+      "row": 8,
+      "col": 9,
+      "dir": "NW"
+    },
+    "WORKBENCH": {
+      "row": 3,
+      "col": 6,
+      "dir": "E"
+    },
+    "LANTERN": {
+      "row": 9,
+      "col": 8,
+      "dir": "E"
+    },
+    "HARDWARE": {
+      "row": 10,
+      "col": 10,
+      "dir": "NW"
+    },
+    "CORRIDOR": {
+      "row": 2,
+      "col": 6,
+      "dir": "E"
+    },
+    "SANDWICH": {
+      "row": 11,
+      "col": 10,
+      "dir": "W"
+    },
+    "REPAIR": {
+      "row": 12,
+      "col": 6,
+      "dir": "E"
+    },
+    "SHORE": {
+      "row": 3,
+      "col": 2,
+      "dir": "SE"
+    },
+    "RAMP": {
+      "row": 7,
+      "col": 14,
+      "dir": "W"
+    },
+    "LATCH": {
+      "row": 6,
+      "col": 2,
+      "dir": "SE"
+    },
+    "CRATE": {
+      "row": 6,
+      "col": 8,
+      "dir": "E"
+    },
+    "NOTICE": {
+      "row": 1,
+      "col": 5,
+      "dir": "E"
+    },
+    "CHORUS": {
+      "row": 10,
+      "col": 7,
+      "dir": "NW"
+    },
+    "PENCIL": {
+      "row": 11,
+      "col": 2,
+      "dir": "N"
+    },
+    "MITTEN": {
+      "row": 4,
+      "col": 15,
+      "dir": "W"
+    }
+  },
+  "message_cells": [
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      12,
+      1
+    ]
+  ],
+  "unused_cell_count": 74,
+  "premarked_letters": false,
+  "generator": "tools/neighborhood_search_generator.py"
+}

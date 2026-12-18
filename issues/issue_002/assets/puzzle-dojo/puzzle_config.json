@@ -1,0 +1,113 @@
+{
+  "crossword_seed": 2002,
+  "crossword_restarts": 500,
+  "sudoku_seed": 193,
+  "sudoku_target_givens": 32,
+  "search_seed": 2002,
+  "search_words": [
+    "UNDERGROUND",
+    "BULLETIN",
+    "WORKBENCH",
+    "LANTERN",
+    "HARDWARE",
+    "CORRIDOR",
+    "SANDWICH",
+    "REPAIR",
+    "SHORE",
+    "RAMP",
+    "LATCH",
+    "CRATE",
+    "NOTICE",
+    "CHORUS",
+    "PENCIL",
+    "MITTEN"
+  ],
+  "search_message": "KEEPLAMPSLIT",
+  "cipher_shift": 3,
+  "cipher_plaintext": [
+    "LEAVE ROOM",
+    "FOR THE NEXT SOLVER"
+  ],
+  "new_lore": [
+    [
+      "WORKBENCH",
+      "Press drop surface used for lantern repair",
+      "2"
+    ],
+    [
+      "BULLETIN",
+      "Community ___ board where notices belong",
+      "7"
+    ],
+    [
+      "WATERFRONT",
+      "Service door location examined by the Watch Desk",
+      "3"
+    ],
+    [
+      "GREENLAMP",
+      "Community room named for a green light (two words)",
+      "2"
+    ],
+    [
+      "HARBORSTEPS",
+      "Where the posted notice board stands (two words)",
+      "7"
+    ],
+    [
+      "PRESSDROP",
+      "Staffed collection point for notes (two words)",
+      "1"
+    ],
+    [
+      "MENDING",
+      "Clothes-repair gathering in the community room",
+      "2"
+    ],
+    [
+      "CHORUS",
+      "Part of the closing song that newcomers may know",
+      "5"
+    ],
+    [
+      "LATCH",
+      "Shop fastener checked by the repair table",
+      "6"
+    ],
+    [
+      "CRATE",
+      "Returned produce container with the note",
+      "3"
+    ],
+    [
+      "BENCH",
+      "Seat requested at the transfer corner",
+      "4"
+    ],
+    [
+      "CLOTH",
+      "Common dark material without a confirmed owner",
+      "3"
+    ],
+    [
+      "RAMP",
+      "Step-free approach to the community room",
+      "2"
+    ],
+    [
+      "PENCIL",
+      "Tool recommended before using ink",
+      "8"
+    ],
+    [
+      "SCREW",
+      "Spare fastener requested by the repair table",
+      "6"
+    ],
+    [
+      "JARS",
+      "Containers wanted for sorting screws",
+      "7"
+    ]
+  ]
+}
