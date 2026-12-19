@@ -14,7 +14,12 @@ the failed run at `0f12444` (Defects 001 and 002), and the focused v006 run at `
 Do not render in either of those folders, nor in `C:\up-pr48` (the run at `63baf65` that stopped at step 08 on
 Defects 003 and 004, `run-20261215-203013`), nor in `C:\up-pr48b` (the run at `dedfb71` that stopped at step 11 on
 the F2 header-tag OCR check, with the F2 probes run there): keep them as evidence and render the new checkpoint in a new
-clone (section 3 uses `C:\up-pr48c`).
+clone.
+
+**Folders since 2026-12-19** (`docs/WORKSTATION_STORAGE.md`): the paths in the paragraph above are where those runs
+happened. All but `C:\up-pr48c` are now in `C:\projects\underground-press\archive`. `C:\up-pr48c` holds the accepted
+run; do not render in it or move it. Any future authorized render uses a new clone under
+`C:\projects\underground-press\active`, which the commands below call `$Clone`. No further render is authorized now.
 
 Defect 002: step 05 rebuilds the four 2026-12-13 UP-020 art candidates (pages 03, 05, 06, 07). It now builds them with
 the editorial copy of 2026-12-13 and checks each HTML against the SHA-256 recorded in `render_environment.json` before
@@ -73,12 +78,13 @@ The script records what was actually used (`pip-freeze.txt`, `python-version.txt
 
 Use a short folder without spaces. The checkout **must** keep LF line endings (section 5).
 
-Replace `<COMMIT>` with the controlling checkpoint commit, all 40 characters. `C:\up-pr48c` must not exist yet.
+Replace `<COMMIT>` with the controlling checkpoint commit, all 40 characters. The `$Clone` folder must not exist yet.
 
 ```powershell
 $Commit = "<COMMIT>"
-git clone --config core.autocrlf=false https://github.com/egggggman/underground-press.git C:\up-pr48c
-cd C:\up-pr48c
+$Clone = "C:\projects\underground-press\active\render-$($Commit.Substring(0,7))"
+git clone --config core.autocrlf=false https://github.com/egggggman/underground-press.git $Clone
+cd $Clone
 git fetch origin issue-001/up020-historical-pin-2026-12-15
 git checkout --detach $Commit
 git rev-parse HEAD                                   # must print $Commit exactly
@@ -97,14 +103,14 @@ to PATH, then open a new PowerShell window. `.venv` is git-ignored.
 ## 4. Run
 
 ```powershell
-cd C:\up-pr48c
+cd $Clone
 .venv\Scripts\python.exe tools\render_preflight.py
-powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -ExpectCommit $Commit -V005Fit C:\up\issues\issue_001\production\page-1-portland\v005\issue_001_page_1_portland_candidate_v005.fit.json
+powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -ExpectCommit $Commit -V005Fit C:\projects\underground-press\archive\up-proof-001\issues\issue_001\production\page-1-portland\v005\issue_001_page_1_portland_candidate_v005.fit.json
 ```
 
 `-ExpectCommit` stops the run before any step if `HEAD` is not the controlling checkpoint, and step 14 checks it again.
-`-V005Fit` reads, never writes, the fit report the failed v005 run wrote in its own clone (shown here as `C:\up`; use
-the folder that run actually used, and leave the option out if the file is not there).
+`-V005Fit` reads, never writes, the fit report the failed v005 run wrote in its own clone (archived as
+`up-proof-001`; leave the option out if the file is not there).
 
 The preflight must end with `preflight PASSED`. The `-ExecutionPolicy Bypass` applies to this one run only; it does not
 change the machine's policy. Steps, in order (same as `RENDER_HANDOFF.md` section 3):
@@ -149,13 +155,15 @@ resume tooling, its tests and documents, which step R0 checks). The checkout kee
 tracked outputs the run changed. Install the packages into the same `.venv` (installing touches no file in the checkout), then:
 
 ```powershell
-cd C:\up-pr48c
+$Clone = "<the clone that holds the failed run>"
+$Evidence = "C:\projects\underground-press\evidence"
+cd $Clone
 $Commit = "<COMMIT>"
-git status --porcelain > C:\up-pr48c-status-before-resume.txt   # outside the clone; the tracked outputs the run changed
+git status --porcelain > "$Evidence\$(Split-Path $Clone -Leaf)-status-before-resume.txt"   # outside the clone; the tracked outputs the run changed
 git fetch origin issue-001/up020-historical-pin-2026-12-15
 git checkout --detach $Commit
 git rev-parse HEAD                                   # must print $Commit exactly
-git status --porcelain                               # must list the same files as C:\up-pr48c-status-before-resume.txt
+git status --porcelain                               # must list the same files as that snapshot
 .venv\Scripts\python.exe -m pip install -r issues\issue_001\production\sprint-2026-12-13\windows-render\requirements-windows.txt
 .venv\Scripts\python.exe tools\render_preflight.py --resume
 powershell -NoProfile -ExecutionPolicy Bypass -File issues\issue_001\production\sprint-2026-12-13\windows-render\render_issue001.ps1 -ExpectCommit $Commit -ResumeRun issues\issue_001\production\sprint-2026-12-13\windows-render\generated\run-<time>
@@ -195,8 +203,8 @@ Pass conditions are those of `RENDER_HANDOFF.md` section 5. Then:
 0. Step 14 must end with `integrity PASSED`.
 1. `git-status-after.txt` must list only the tracked outputs in `RENDER_HANDOFF.md` section 4. If an HTML file appears
    in `git diff`, stop: discard it with `git checkout -- <file>` and report the difference instead of sending it.
-2. Make one patch of the tracked outputs: `git diff --binary > C:\up-pr48c-render.patch`.
-3. Send back to Production: `C:\up-pr48c-render.patch`, the whole `run-<time>` folder, and the three ten-page proof PDFs
+2. Make one patch of the tracked outputs: `git diff --binary --output="C:\projects\underground-press\evidence\render-<commit>.patch"`.
+3. Send back to Production: that patch, the whole `run-<time>` folder, and the three ten-page proof PDFs
    (`candidate-2026-12-14\proof-art20261214\_generated\issue_001_ten_page_proof_candidate_art_2026_12_14.pdf`, the
    current candidate; `candidate-2026-12-14\proof\_generated\issue_001_ten_page_proof_candidate_2026_12_14.pdf`; and
    `sprint-2026-12-13\proof\_generated\issue_001_ten_page_proof_sprint_2026_12_13.pdf`), plus the two playtest v2
