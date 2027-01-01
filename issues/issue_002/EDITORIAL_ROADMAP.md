@@ -1,0 +1,80 @@
+# Issue 002 — Editorial roadmap, Phase B
+
+**Direction approved by the project owner in conversation, 2027-01-01.** Editorial development only. Copy, placement, artwork and new canon remain candidates for review. No production, print, publication or merge approval.
+
+## Foundation and boundaries
+
+Continue the ten-page Phase A candidate *A Place to Wait* (PR #49, `eb8c8048945dcdb7eee7249f7c01e9cca376ec4c`); do not restart it. Its source baseline is Issue 001's accepted Windows source `8cd0d7d2ce598b0e627cd324f3fed12dbe659bdc`. Preserve the Phase A draft and all Issue 001 evidence. Keep the final evidence-transfer and physical/visual acceptance gates separate. No relocation of `C:\up-pr48c`, no changes to Issue 001 or shared production builders in this roadmap change.
+
+Use [the continuity register](CONTINUITY_REGISTER.md), pinned source manifest, editorial inventory, existing page contract, anonymous newsroom attribution and house motto. Preserve D-008 Sliding Time: 1991-rooted aesthetic, no printed issue date/year; adapt the original story's October/Halloween sequence to relative in-world chronology rather than fixing dates. D-009 canon follows publication.
+
+## What carries forward
+
+| Page | Department | Existing Phase A direction | Phase B addition or safeguard |
+|---|---|---|---|
+| 1 | Front Page | A Place to Wait; proposed transfer-corner bench | Keep lead; optional brief pointer to City Beat only if it fits. |
+| 2 | City Beat | Bell cords after fog; long ramp; repair hour | Introduce a small Back Cove odor report (SERIAL-001). Preserve the bell/ramp lead. |
+| 3 | Crime & Neighborhood Watch | Waterfront-door, conflicting counts, cloth, WRONG TURN crate | Keep open, no identified culprit/confirmed loss or conflation with the new serial. |
+| 4 | Editorial & Opinion | Make Room for the Next Person; Seagullotine; reader response | Keep existing editorial and bicycle-bell follow-up; no invented results. |
+| 5 | Arts, Music & Entertainment | Unnamed singalong, proposed cassette swap | Possible small fictional record or video-shop ad; no invented song identity. |
+| 6 | Business & Neighborhood Life | Repair-table hardware; Harbor Wrap & Roll; Crust Bucket | Rotate established fictional advertisers; add modular options where measured space permits. |
+| 7 | Community & Classifieds | Found brass key, crate note, community notices | Keep claimant detail private; check hold period; add fictional modular classifieds. |
+| 8 | Puzzle Dojo | New crossword, sudoku, word search and cipher | Keep solve areas, verified answers and instructions; review the newspaper-match study separately. |
+| 9 | Puzzle Dojo — Side Quests | Issue 001 answer key | Preserve exact prior answers; no Issue 002 solution leaks or reduced solving/reading area. |
+| 10 | Back Page | Proposed Sewer Cap No. 003, Green-Lamp Community Room | Continue Collector's Desk and cap numbering; commission only after review; retain fiction notice. |
+
+No new thread supersedes existing threads. Check the nine existing thread dispositions and all 26 source-linked facts in Phase A; update structured records only as a new candidate, not retroactively.
+
+## SERIAL-001 — The Tukey investigation
+
+Source: the project owner's original campfire story, *The Stench of Tukey's Bridge*, supplied in the editorial working conversation. Preserve the source separately; this public repository roadmap deliberately contains no plot resolution, unrevealed clues or full story text.
+
+**Approach:** recurring newspaper investigation, not a chapter-by-chapter reprint of the ghost story. The reader learns only what the fictional newsroom can responsibly report at that point. The opening should feel like ordinary local news. Keep a private reveal ledger with original story beats, proposed publication order, clues, witness/evidence status and what the reader has learned. Future installments are flexible and should coexist with the paper's other threads.
+
+### Issue 002 — proposed City Beat sidebar, copy seed only
+
+**SOMETHING STINKS IN BACK COVE**  
+*Recurring odor prompts more questions than answers.*
+
+The City Beat desk is looking into a recurring foul odor around Tukey's Bridge. Exposed mud and drainage are among the possible explanations, but the source remains uncertain. Does the smell seem worse at low tide?
+
+Readers familiar with the area are invited to leave observations at the staffed press drop. Please distinguish what you noticed from what you have heard. No one needs to investigate the shore or drainage openings on our behalf.
+
+*Illustration brief:* small atmospheric view of bridge and exposed tidal flats; clearly fictional illustration, not documentary evidence. No supernatural figure or visual clue that reveals later events.
+
+**Editorial gate:** verify real geography and historical names against the real-world policy before publication; distinguish invented in-world observations from documented real history. Do not introduce a real business's rumored bounty, fabricated quotation, claim of actual missing people, or purported endorsement. If a reward becomes useful, develop a clearly fictional advertiser or omit it. Keep existing anonymous credits; any reporter identity in later fiction requires editorial review. Maintain a visible fiction disclaimer and avoid presenting copy as an actual missing-person appeal. No public preview of the final reveal. No forced connection to the waterfront/crate case.
+
+## ADS-002 — fictional modular advertising library
+
+Owner direction: no real advertising or sponsorships. Build a reusable inventory, not a page-specific batch. Most ads are independent of SERIAL-001; at most occasional innocuous background details may be associated with a story, after reveal review. Existing advertiser artwork remains versioned and protected.
+
+| Format | Proposed width | Proposed height | Example fictional concept |
+|---|---|---|---|
+| Micro / classified | 1 column | 1 short unit | Lost & Found: Found one left mitten; owner describes right. |
+| Strip | 1–2 columns | 1 short unit | Ratline Paging: Leave a beep below. |
+| Square | 1 column | approx. same as width | Dead End Video: Be kind. Rewind. Tell nobody. |
+| Narrow tall | 1 column | 2–3 standard units | Basement Bargains: Everything must go downstairs. |
+| Horizontal | 2 columns | 1–2 standard units | Back Cove Bait & Tackle: Something's always biting. |
+| Vertical display | 1–2 columns | 3+ standard units | Munjoy Hill Radio Repair: We pick up things nobody else does. |
+| Wide banner | 2+ columns | 1 short unit | Midnight Donuts: Fresh when the rest of Portland sleeps. |
+| Large display | 2+ columns | 2–3 standard units | Sludge City Records: Music from the underground. Literally. |
+
+These are size classes, not fixed legal print dimensions. Derive actual widths, gutters and permitted heights from the existing `design-system/issue-production-v1/page_contract.json` and each accepted page grid (792 × 1224 pt, 14 pt safe margin). The contract's occupancy and empty-region gates remain unchanged. Do not invent a new grid or stretch artwork. Fit ads into measured vacancies after primary/secondary/discovery content and accessibility/reading space are secured. No placement in protected puzzle or answer-key areas.
+
+Use black ink, clear borders, legible type, varied typography and restrained halftone illustrations. Keep each separately reusable; inventory ID, version, fictional business, copy, size class, measured dimensions, editable master, original raster if applicable, rights/source status, proof, first appearance and rotation history. Reuse approved Crust Bucket ad frames if appropriate. Proposed new business names require fictional-world review and collision checks before acceptance; no real addresses, phone numbers or promotions. The earlier *Underground Press Classifieds Sheet.png* is a concept reference, not validated production artwork.
+
+## Back burner (not issue assignments)
+
+- FOLK-001 — Fnord: anonymous local graffiti folklore; preserve anonymity; timing and evidence unverified.
+- FOLK-002 — The Whistler: sympathetic treatment, satire directed at intolerance and bureaucracy; historical source material separate from fiction. Editorial sentiment approved by the owner: “Perhaps Portland needed fewer people telling others how to enjoy their day and a few more people enjoying their own.”
+- FOLK-003 — Old Port Festival: homage near its customary season; revisit around late May/early June 2027 in real editorial planning time, not a printed issue date. No automatic issue assignment.
+
+## Production progression and acceptance
+
+1. **Now — editorial candidate:** add the City Beat sidebar and new thread reference in an issue-specific revision; preserve Phase A. Review copy, source status and continuity manually. Record new claims as proposed.
+2. **Asset planning:** measure page gaps using the accepted framework; develop separately versioned fictional ad masters and No. 003 art. Review physical size and visual identity; don't initiate a production render from this roadmap.
+3. **Framework reuse:** separate implementation scope to make shared builders issue-parameterized, with explicit inputs, output isolation, asset binding and no writes to Issue 001. Use `C:\projects\underground-press\active` for fresh Windows checkouts and other approved directories per storage policy. Never use old Issue 001 runner to produce Issue 002.
+4. **Validation:** run Phase A continuity/replay and targeted tests, verify puzzle source/solutions/answer keys and no leaks, then full repository checks. After authorization, browser/layout checks, page contract, Windows production evidence, actual-size proof and human puzzle/print playtest. Maintain previous thresholds and archive proof revisions.
+5. **Review:** reconcile real outside feedback when received, source-bind final copy, get independent acceptance and explicit HQ print/publication decisions. Do not claim readiness on the basis of this plan.
+
+**Roadmap deliverable:** this document only; the existing Phase A editorial JSON, artwork, puzzle sources, tests, compiled draft and locked world rules remain untouched. Next bounded work is the source-level City Beat revision plus updated thread register.
