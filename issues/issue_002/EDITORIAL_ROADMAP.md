@@ -63,6 +63,10 @@ These are size classes, not fixed legal print dimensions. Derive actual widths, 
 
 Use black ink, clear borders, legible type, varied typography and restrained halftone illustrations. Keep each separately reusable; inventory ID, version, fictional business, copy, size class, measured dimensions, editable master, original raster if applicable, rights/source status, proof, first appearance and rotation history. Reuse approved Crust Bucket ad frames if appropriate. Proposed new business names require fictional-world review and collision checks before acceptance; no real addresses, phone numbers or promotions. The earlier *Underground Press Classifieds Sheet.png* is a concept reference, not validated production artwork.
 
+### ADS-002-HAMATO — Hamato's Italians
+
+Selected by owner for Issue 002 advertising rotation. Fictional Maine Italian sandwich shop; a playful local/turtle-lore homage, not a real business or sponsorship. **Approved slogan: “WE DON'T DO SUBS. WE DO ITALIANS.”** This supersedes “THE SUB BELOW.” Preserve the original illustration and earlier artwork version; use the revised tagline in the next layout candidate. Other copy: “MAINE ITALIANS • FRESH BREAD • PICKLES” and “PORTLAND BELOW.” Wide horizontal display; exact placement depends on measured space and actual-size print review. No real logo, address or contact details. May be considered as a fictional story-world location in later editorial development, without assigning unapproved story connections.
+
 ## Back burner (not issue assignments)
 
 - FOLK-001 — Fnord: anonymous local graffiti folklore; preserve anonymity; timing and evidence unverified.
