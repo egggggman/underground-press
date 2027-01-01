@@ -66,8 +66,18 @@ Use black ink, clear borders, legible type, varied typography and restrained hal
 ## Back burner (not issue assignments)
 
 - FOLK-001 — Fnord: anonymous local graffiti folklore; preserve anonymity; timing and evidence unverified.
-- FOLK-002 — The Whistler: sympathetic treatment, satire directed at intolerance and bureaucracy; historical source material separate from fiction. Editorial sentiment approved by the owner: “Perhaps Portland needed fewer people telling others how to enjoy their day and a few more people enjoying their own.”
+- FOLK-002 — The Whistler: **selected for future folklore development; not assigned to an issue.** Working title: *The Day Portland Went Quiet*. A respectful local-history tribute and a separate fictional investigative serial inspired by intolerance and disproportionate municipal enforcement. Editorial sentiment approved by the owner: “Perhaps Portland needed fewer people telling others how to enjoy their day and a few more people enjoying their own.”
 - FOLK-003 — Old Port Festival: homage near its customary season; revisit around late May/early June 2027 in real editorial planning time, not a printed issue date. No automatic issue assignment.
+
+## FOLK-002 — factual source and fiction boundary
+
+Real-life subject: Robert Michael Smith, Portland's Whistler (August 29, 1980 – May 23, 2024). His family memorial describes an unexpected death at age 43 and remembers his kindness and distinctive whistling. The memorial does not specify a cause of death. The 2013 Press Herald report documents complaints, legal proceedings and competing perspectives; it reports that whistling was already covered by the noise/disorderly conduct ordinance by at least 1993. Do not claim a special law was newly enacted for Smith, that enforcement caused his death, or that an actual cover-up occurred.
+
+Source register for editorial research (checked 2027-01-01; real-world chronology, not reader-facing Sliding Time):
+- [Family obituary, Ever Loved](https://everloved.com/life-of/robert-michael-smith/obituary/) — identity, life dates, family remembrance; no cause of death stated.
+- [Randy Billings, Portland Press Herald, February 24, 2013](https://www.pressherald.com/2013/02/24/court-order-walk-while-you-whistle-in-portland_2013-02-24/) — contemporary account of noise complaints, legal proceedings, ordinance history and Smith's stated wish to cheer people up.
+
+Creative direction: develop a sympathetic fictional character with an invented identity and invented municipal offices and officials. Open with a human-interest profile; gradually introduce an investigation of fictional records and administrative conduct, with room for institutional satire. No fictional wrongdoing attributed to the real Smith, actual officials, businesses or family; no suggestion that the real city caused his death. The fictional plot is not a claim about actual events. Keep the real tribute separate and obtain applicable permission/review before using personal quotations or images. Reserve detailed fictional plot beats outside the public roadmap. Do not assign an issue until the Tukey pacing and editorial capacity are reviewed.
 
 ## Production progression and acceptance
 
