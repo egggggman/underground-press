@@ -8,6 +8,7 @@ The first physical prototype has been printed and owner-reviewed (reported by Ni
 
 **A Place to Wait.** The previously requested bench is the proposed follow-up; the unresolved waterfront-door file and WRONG TURN note remain mysteries. Report on shared routines rather than inventing a perpetrator. New events and cap design are proposals, not new canon. All ten departments retain their order, the motto and anonymous attribution. New edition uses Sliding Time (no date/year). No outside-reader feedback or poll results are fabricated.
 
+- [Phase B editorial roadmap](EDITORIAL_ROADMAP.md) — continue the existing threads, introduce a small Back Cove investigation and develop fictional modular advertising; no production authorization.
 - [Continuity register](CONTINUITY_REGISTER.md) — human-readable facts, threads, source links and boundaries.
 - `editorial/continuity.json` — authoritative draft register with pin, evidence anchors, guards and open-thread dispositions.
 - `editorial/issue.json` — ten-page editorial copy seed, secondary packages, discovery lines, new claims and art briefs. These are editorial drafts, not final copy inventory.
@@ -23,7 +24,7 @@ Use the existing Python installation; this phase needs no additional packages fo
 ```powershell
 py -3.13 issues/issue_002/tools/validate_issue.py --replay
 py -3.13 issues/issue_002/tests/test_gate.py
-py -3.13 issues/issue_002/tools/build_draft.py --out C:\up-issue002-draft-a
+py -3.13 issues/issue_002/tools/build_draft.py --out C:\projects\underground-press\active\up-issue002-draft-a
 ```
 
 All commands must pass. Choose a fresh output directory outside the checkout. Output is a self-contained ten-page sized HTML editorial smoke preview plus a JSON validation summary; this uses the pinned front-page font declarations and house colors rather than modifying the accepted press masters. No outputs are committed. The preview intentionally uses brief boxes instead of commissioned artwork; don't treat it as the finished production layout or a playtest proof.
