@@ -55,7 +55,7 @@ Owner direction: no real advertising or sponsorships. Build a reusable inventory
 | Square | 1 column | approx. same as width | Dead End Video: Be kind. Rewind. Tell nobody. |
 | Narrow tall | 1 column | 2–3 standard units | Basement Bargains: Everything must go downstairs. |
 | Horizontal | 2 columns | 1–2 standard units | Back Cove Bait & Tackle: Something's always biting. |
-| Vertical display | 1–2 columns | 3+ standard units | Munjoy Hill Radio Repair: We pick up things nobody else does. |
+| Vertical display | 1–2 columns | 3+ standard units | Third Eye Radio Repair: We pick up things nobody else does. |
 | Wide banner | 2+ columns | 1 short unit | Midnight Donuts: Fresh when the rest of Portland sleeps. |
 | Large display | 2+ columns | 2–3 standard units | Sludge City Records: Music from the underground. Literally. |
 
@@ -66,6 +66,14 @@ Use black ink, clear borders, legible type, varied typography and restrained hal
 ### ADS-002-HAMATO — Hamato's Italians
 
 Selected by owner for Issue 002 advertising rotation. Fictional Maine Italian sandwich shop; a playful local/turtle-lore homage, not a real business or sponsorship. **Approved slogan: “WE DON'T DO SUBS. WE DO ITALIANS.”** This supersedes “THE SUB BELOW.” Preserve the original illustration and earlier artwork version; use the revised tagline in the next layout candidate. Other copy: “MAINE ITALIANS • FRESH BREAD • PICKLES” and “PORTLAND BELOW.” Wide horizontal display; exact placement depends on measured space and actual-size print review. No real logo, address or contact details. May be considered as a fictional story-world location in later editorial development, without assigning unapproved story connections.
+
+### ADS-002-THIRD-EYE — Third Eye Radio Repair
+
+Owner-selected name, superseding Munjoy Radio Repair and the exploratory Curtain Call name. Retain “WE PICK UP THINGS NOBODY ELSE DOES.” Emblem: a single large eye peeping between theatrical stage curtains, with a small vintage radio. Tall vertical display. Preserve earlier concepts; the revised name and artwork are preferred for further editorial/layout review, not print approval. The business can remain mysterious without requiring a plot connection.
+
+### ADS-002-NOWHERE — Nowhere Travel Agency
+
+Preferred concept: “GET LOST FOR LESS.” A wooden signpost with opposite-pointing arrows both saying NOWHERE replaces the cracked-compass emblem. Compact horizontal display; preserve the older variants. No placement or print approval implied.
 
 ## Back burner (not issue assignments)
 
