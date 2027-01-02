@@ -1,6 +1,6 @@
 # Issue 002 — Editorial roadmap, Phase B
 
-**Direction approved by the project owner in conversation, 2027-01-01.** Editorial development only. Copy, placement, artwork and new canon remain candidates for review. No production, print, publication or merge approval.
+**Direction approved by the project owner in conversation, 2027-01-01.** Editorial development only. Copy, placement, production artwork and new canon remain candidates for review except for explicitly recorded creative approvals below; creative approval is not physical print acceptance. No production, print, publication or merge approval.
 
 ## Foundation and boundaries
 
@@ -61,7 +61,7 @@ Owner direction: no real advertising or sponsorships. Build a reusable inventory
 
 These are size classes, not fixed legal print dimensions. Derive actual widths, gutters and permitted heights from the existing `design-system/issue-production-v1/page_contract.json` and each accepted page grid (792 × 1224 pt, 14 pt safe margin). The contract's occupancy and empty-region gates remain unchanged. Do not invent a new grid or stretch artwork. Fit ads into measured vacancies after primary/secondary/discovery content and accessibility/reading space are secured. No placement in protected puzzle or answer-key areas.
 
-Use black ink, clear borders, legible type, varied typography and restrained halftone illustrations. Keep each separately reusable; inventory ID, version, fictional business, copy, size class, measured dimensions, editable master, original raster if applicable, rights/source status, proof, first appearance and rotation history. Reuse approved Crust Bucket ad frames if appropriate. Proposed new business names require fictional-world review and collision checks before acceptance; no real addresses, phone numbers or promotions. The earlier *Underground Press Classifieds Sheet.png* is a concept reference, not validated production artwork.
+Use black ink, legible type, varied typography and restrained halftone illustrations. Owner-approved broad visual direction (2027-01-01): advertisements are independent expressions of fictional businesses and worldbuilding, not generic rectangular filler. Allow circular tokens, labels, receipts, matchbooks, luggage tags, stamped objects and irregular silhouettes as well as conventional boxes; protect readable whitespace and use the existing measured rectangular placement envelope. Favor varied period-credible engraving, woodcut, photocopy, hand lettering and stamp textures; never stretch artwork. Recurring advertisements may evolve subtly across issues, subject to continuity and reveal review. Keep each separately reusable; inventory ID, version, fictional business, copy, size class, measured dimensions, editable master, original raster if applicable, rights/source status, proof, first appearance and rotation history. Reuse approved Crust Bucket ad frames if appropriate. Proposed new business names require fictional-world review and collision checks before acceptance; no real addresses, phone numbers or promotions. The earlier *Underground Press Classifieds Sheet.png* is a concept reference, not validated production artwork.
 
 ### ADS-002-HAMATO — Hamato's Italians
 
@@ -69,11 +69,21 @@ Selected by owner for Issue 002 advertising rotation. Fictional Maine Italian sa
 
 ### ADS-002-THIRD-EYE — Third Eye Radio Repair
 
-Owner-selected name, superseding Munjoy Radio Repair and the exploratory Curtain Call name. Retain “WE PICK UP THINGS NOBODY ELSE DOES.” Emblem: a single large eye peeping between theatrical stage curtains, with a small vintage radio. Tall vertical display. Preserve earlier concepts; the revised name and artwork are preferred for further editorial/layout review, not print approval. The business can remain mysterious without requiring a plot connection.
+Owner-selected name, superseding Munjoy Radio Repair and the exploratory Curtain Call name. Retain “WE PICK UP THINGS NOBODY ELSE DOES.” Emblem: a single large eye peeping between theatrical stage curtains, with a small vintage radio. Tall vertical display. Preserve earlier concepts; the revised name and subtle hidden-detail artwork were creatively approved by the owner on 2027-01-01. Preserve the approved subtle-detail master; do not publish the hidden-detail key in the roadmap. Actual-size print verification and placement remain pending. The business can remain mysterious without requiring a plot connection.
 
 ### ADS-002-NOWHERE — Nowhere Travel Agency
 
 Preferred concept: “GET LOST FOR LESS.” A wooden signpost with opposite-pointing arrows both saying NOWHERE replaces the cracked-compass emblem. Compact horizontal display; preserve the older variants. No placement or print approval implied.
+
+### ADS-002-BASEMENT — Basement Bargains
+
+**Creative artwork direction approved by the owner, 2027-01-01.** Authentic vintage promotional wooden-nickel trade scrip: exposed wood grain, modest worn stamped lettering, simple staircase/chair/bare-bulb emblem, “EVERYTHING MUST GO DOWNSTAIRS!” and fictional 5¢ trade value. Preserve the approved single-sided and two-sided concept artwork; prefer the single circular face for compact newspaper placement, retain the two-face option for a wider space or later physical collectible. Earlier narrow boxed and modern circular-logo studies remain historical concepts. No real redemption, sponsor or physical token production is implied. Source artwork must be bound and verified at actual size before print approval.
+
+## FILLER-002 — The Stars Below (recurring horoscope column)
+
+**Editorial direction approved by the owner, 2027-01-01.** Introduce a recurring entertainment horoscope column in Issue 002, with all twelve zodiac signs, one short horoscope per sign and three lucky numbers each. Traditional engraved zodiac illustrations and a compact two-column layout within a measured available region; exact page and placement remain open. Mostly ordinary, humorous or encouraging predictions, with occasional odd local details and continuity Easter eggs only after reveal review. Lucky numbers may serve as puzzle clues in a later reviewed edition; do not imply real predictive or gambling value, or expose solutions prematurely. Preserve existing departments, story threads and puzzle areas.
+
+Fictional rotating sponsors are permitted as an editorial concept. Proposed first sponsor: Second Guess Fortune Cookies — “THE FUTURE IS SUBJECT TO CHANGE.” Sponsor name, ad artwork and exact horoscope copy remain candidates for separate review. This is a roadmap addition, not a source-level or layout implementation.
 
 ## Back burner (not issue assignments)
 
